@@ -90,14 +90,84 @@ export const menuByUserType = {
   USER: {
     items: [
       {
+        icon: "mdi-home-outline",
+        label: "Início",
+        url: "platform",
+      },
+      {
+        icon: "mdi-star-outline",
+        label: "Avaliar Empresa",
+        url: "survey",
+      },
+      {
+        icon: "mdi-account-group-outline",
+        label: "Banco de Talentos",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-calendar-account",
+        label: "Agendar Mentoria Individual",
+        url: "passos/agendar-mentoria",
+      },
+      {
+        icon: "mdi-account-multiple-outline",
+        label: "Mentorias Coletivas",
+        url: "passos/mentorias-coletivas",
+      },
+      {
+        icon: "mdi-calendar-check-outline",
+        label: "Minhas Mentorias",
+        url: "passos/minhas-mentorias",
+      },
+      {
         icon: "mdi-monitor",
-        label: "Simulador de entrevistas",
+        label: "Simulação de Entrevista",
         url: "interviewSimulatorPresentation",
+      },
+      {
+        icon: "mdi-message-question-outline",
+        label: "Dúvidas sobre a Rescisão",
+        url: "passos/duvidas-rescisao",
+      },
+      {
+        icon: "mdi-briefcase-outline",
+        label: "Autogestão da Carreira",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-alert-octagon-outline",
+        label: "Canal de Denúncia",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-briefcase-search-outline",
+        label: "Indicação de Vagas",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-book-open-variant",
+        label: "Dicas de Livros",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-debug-step-over",
+        label: "Meu Próximo Passo",
+        comingSoon: true,
+      },
+      {
+        icon: "mdi-account",
+        label: "Meu Perfil",
+        url: "profile",
       },
       {
         icon: "mdi-cart",
         label: "Meus Pedidos",
         url: "orders",
+      },
+      {
+        icon: "mdi-logout-variant",
+        label: "Sair",
+        action: "logout",
       },
     ],
   },

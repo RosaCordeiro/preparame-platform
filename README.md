@@ -15,6 +15,10 @@ quasar dev
 ```
 
 
+### Área do ex-colaborador
+
+O menu do usuário logado lista os passos de recolocação. O que cada item faz está em [Painel do ex-colaborador](docs/04-plataforma-logada/painel-do-ex-colaborador.md). A especificação desta entrega é [SPEC-002](docs/especificacoes/SPEC-002-passos-usuario.md).
+
 ### Lint the files
 ```bash
 yarn lint

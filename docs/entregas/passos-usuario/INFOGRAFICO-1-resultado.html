@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resultado — Passos da área do ex-colaborador</title>
+  <style>
+    :root {
+      --green: #1f7a4d;
+      --green-soft: #e8f5ee;
+      --ink: #1c1c1c;
+      --muted: #5c6560;
+      --line: #e4e7e4;
+      --bg: #f6f7f6;
+      --card: #ffffff;
+      --amber: #6b5a1e;
+      --amber-soft: #efe7c8;
+      --neutral: #5c6560;
+      --neutral-soft: #eef1ef;
+      --out: #8c3a3a;
+      --out-soft: #f8ecec;
+      --shadow: 0 10px 28px rgba(28, 28, 28, 0.05);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+    .hero {
+      background: linear-gradient(160deg, #f3faf6 0%, #ffffff 55%, #f7f6f1 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 28px 22px;
+      box-shadow: var(--shadow);
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .pill.estado { background: var(--amber-soft); color: var(--amber); border-color: #e2d3a4; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .pedido { margin: 14px 0 0; max-width: 46rem; font-size: 1.125rem; line-height: 1.45; }
+    .fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+    .fato {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .fato span, .kicker, .mini {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fato strong { font-weight: 600; font-size: 0.98rem; }
+    .legenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    section { margin-top: 36px; }
+    h2 { margin: 0 0 6px; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+    .sec-lead { margin: 0 0 14px; color: var(--muted); max-width: 46rem; }
+    .mark {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .mark.entregue, .mark.novo { background: var(--green-soft); color: var(--green); }
+    .mark.ambiente, .mark.alterado, .mark.risco { background: var(--amber-soft); color: var(--amber); }
+    .mark.semdado, .mark.neutro { background: var(--neutral-soft); color: var(--neutral); }
+    .mark.fora { background: var(--out-soft); color: var(--out); }
+    .mark.prometido { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .par {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: var(--radius);
+      padding: 14px 16px 12px;
+      box-shadow: var(--shadow);
+      margin-top: 10px;
+    }
+    .par.ok { border-left-color: var(--green); }
+    .par.amb { border-left-color: #c4a35a; }
+    .par.dado { border-left-color: #b7c0bb; }
+    .par header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .par h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+      flex: 0 0 auto;
+    }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cols p, .card p, .card li, .obj li { margin: 0; }
+    .cols p + p, .card p + p { margin-top: 8px; }
+    .grid { display: grid; gap: 12px; }
+    .c3 { grid-template-columns: repeat(3, 1fr); }
+    .c2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .ico { width: 28px; height: 28px; display: block; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat b, .grande {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--green);
+      margin: 6px 0;
+      font-weight: 700;
+    }
+    .stat.amb b { color: var(--amber); }
+    .stat.dado b, .col-nao .grande { color: var(--neutral); }
+    .stat.zero b { color: var(--green); }
+    .col-alt .grande { color: var(--amber); }
+    .stat span, .nota, .obj small { color: var(--muted); font-size: 0.92rem; }
+    .obj small, .nota { font-size: 0.86rem; }
+    .barra {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 8px;
+      background: var(--line);
+    }
+    .barra i { display: block; height: 100%; }
+    .barra .n, .barra .ok { background: var(--green); }
+    .barra .a, .barra .amb { background: #c4a35a; }
+    .barra .t, .barra .dado { background: #b7c0bb; }
+    .barra.val .ok { flex: 8; }
+    .barra.val .amb { flex: 2; }
+    .barra.val .dado { flex: 3; }
+    .barra.obj .n { flex: 5; }
+    .barra.obj .a { flex: 5; }
+    .barra.obj .t { flex: 6; }
+    .vals { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .vals li {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .vals li[data-val="ambiente"] { background: var(--amber-soft); color: var(--amber); }
+    .vals li[data-val="sem-dado"] { background: #e6e8ee; color: #3d4a57; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag, .chip {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .tag { background: #fff; border: 1px solid var(--line); }
+    .chip { background: var(--out-soft); color: var(--out); padding: 8px 12px; font-size: 0.92rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .objs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .obj { list-style: none; margin: 0; padding: 0; }
+    .obj li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+    code, .path {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+    .path {
+      display: block;
+      background: var(--green-soft);
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .camadas { display: flex; flex-direction: column; gap: 8px; }
+    .camada {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .nivel { font-size: 12px; font-weight: 800; color: var(--green); padding-top: 2px; }
+    .camada h3 { margin: 0 0 4px; font-size: 1rem; }
+    .mock { display: grid; grid-template-columns: 280px 1fr; gap: 12px; align-items: start; }
+    .wire {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .menu-app { list-style: none; margin: 0; padding: 8px; }
+    .menu-app li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .menu-app li.on { background: var(--green-soft); font-weight: 700; }
+    .menu-app .soon {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+    .telas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tela { padding: 12px; min-height: 148px; }
+    .tela h3 { margin: 8px 0; font-size: 0.98rem; }
+    .linha-campo {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      margin: 8px 0;
+    }
+    .linha-campo.curta { width: 62%; }
+    .frase {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--neutral-soft);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .passos { list-style: none; margin: 0; padding: 0; }
+    .passo {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .passo p { margin: 0; }
+    .decide {
+      margin-top: 36px;
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+    }
+    .opcoes { margin: 12px 0 0; padding: 0; list-style: none; }
+    .opcoes li {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 1.05rem;
+    }
+    .foot { margin-top: 22px; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+    .foot p { margin: 0 0 6px; }
+    .risco { border-top: 4px solid #c4a35a; }
+    @media (max-width: 860px) {
+      .fatos, .c3, .c2, .stats, .objs, .cols, .mock, .telas { grid-template-columns: 1fr; }
+      .hero, .decide { padding: 18px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .hero, .card, .par, .stat, .decide, .camada, .wire {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @page { margin: 14mm; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <ul class="meta">
+        <li class="pill">resultado</li>
+        <li class="pill">pacote v2</li>
+        <li class="pill estado">aprovado</li>
+      </ul>
+      <h1>Passos da área do ex-colaborador</h1>
+      <p class="pedido">O menu do perfil USER lista os passos e abre quatro páginas com o que o sistema já grava. Oito regras passaram por completo. Nenhuma falha de comportamento.</p>
+      <div class="fatos">
+        <div class="fato"><span>Quem testa</span><strong>Usuário USER, menu lateral</strong></div>
+        <div class="fato"><span>Onde</span><strong>http://localhost:8080</strong></div>
+        <div class="fato"><span>Falhas de comportamento</span><strong>0</strong></div>
+      </div>
+      <div class="legenda" aria-label="Marcas deste resultado">
+        <span class="mark entregue">Entregue</span>
+        <span class="mark ambiente">No que o ambiente permitiu</span>
+        <span class="mark semdado">Sem dado</span>
+        <span class="mark fora">Fora de propósito</span>
+      </div>
+    </header>
+
+    <section id="prometido">
+      <h2>Feito contra o prometido</h2>
+      <p class="sec-lead">Cada linha é um item do PACOTE-1-v2. O lado direito é o que a evidência e a revisão registraram.</p>
+
+      <article class="par ok">
+        <header>
+          <span class="num">1</span>
+          <h3>Menu e “Em breve”</h3>
+          <span class="mark entregue">Entregue</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>O menu lista os passos, na ordem do protótipo, e mantém Meus Pedidos. Seis itens mostram “Em breve” e não abrem página.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-01 passou. Menu do Colaborador Teste 1 na ordem da RN-01. Seis itens com “Em breve”.</p>
+            <p>VAL-02 passou. Clique em Banco de Talentos manteve <code>#/platform</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par amb">
+        <header>
+          <span class="num">2</span>
+          <h3>Mentorias coletivas</h3>
+          <span class="mark entregue">Entregue</span>
+          <span class="mark semdado">Sem dado</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Sessões reais: título, mentor, data. Participar só se tem empresa, a sessão não passou e a pessoa ainda não está inscrita. Sem vagas restantes.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-03 passou. A página listou título, mentor e data. O texto não traz “restantes”.</p>
+            <p>VAL-05 passou. Sessão passada: Participar com <code>disabled</code> e <code>aria-disabled=true</code>.</p>
+            <p>VAL-04 bloqueado. 31 sessões, a mais nova em 29/07/2026. POST não foi chamado.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par amb">
+        <header>
+          <span class="num">3</span>
+          <h3>Minhas mentorias</h3>
+          <span class="mark ambiente">No que o ambiente permitiu</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Horários individuais já marcados e coletivas da agenda. Sem download, nota ou cancelamento.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-06 passou no vazio. Colaborador 1 e 2: “Você ainda não tem mentorias marcadas.” Sem ação de download.</p>
+            <p>O ramo com itens individual e coletiva não tinha dado.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par dado">
+        <header>
+          <span class="num">4</span>
+          <h3>Agendar mentoria individual</h3>
+          <span class="mark entregue">Entregue</span>
+          <span class="mark semdado">Sem dado</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Produtos do pacote que se agendam. Sem horário, abre a grade que já existe. Com horário, o texto é “Agendamento realizado” e não abre de novo.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-09 passou. Texto “Não há produto para agendar.”</p>
+            <p>VAL-07 e VAL-08 bloqueados. Não houve produto livre para abrir a grade nem produto com horário marcado.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par amb">
+        <header>
+          <span class="num">5</span>
+          <h3>Dúvidas sobre a rescisão</h3>
+          <span class="mark entregue">Entregue</span>
+          <span class="mark ambiente">No que o ambiente permitiu</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Um pedido de contato. Se já foi feito, a página só avisa. Sucesso quando a API responde 204.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-11 passou. Colaborador 2 com <code>laborRiskAlert=ALERT</code>: só “Seu pedido de contato já foi registrado.” Sem botão Confirmar.</p>
+            <p>VAL-10 passou na tela. Colaborador 1, sem alerta: parágrafo e botão Confirmar em <code>#/passos/duvidas-rescisao</code>. O PUT não foi disparado, para não gravar alerta permanente.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par ok">
+        <header>
+          <span class="num">6</span>
+          <h3>Destinos de hoje e a home</h3>
+          <span class="mark entregue">Entregue</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Início, pesquisa, simulador, perfil, pedidos e sair continuam no destino de hoje. A home e os botões dela continuam.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>VAL-12 passou. Avaliar Empresa → <code>#/survey</code>. Simulação → <code>#/interviewSimulatorPresentation</code>. Perfil → <code>#/profile</code>. Pedidos → <code>#/orders</code>. Sair → <code>#/login</code>. Início já estava em <code>#/platform</code>.</p>
+            <p>VAL-13 passou. A home do Colaborador 1 manteve calendário de coletivas, outros serviços, trocar serviços, diálogo de dúvidas e os cartões de apoio.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="par amb">
+        <header>
+          <span class="num">7</span>
+          <h3>Textos de borda e o ajuste da revisão</h3>
+          <span class="mark ambiente">Revisão</span>
+        </header>
+        <div class="cols">
+          <div>
+            <span class="mini">Prometido</span>
+            <p>Sessão que não está na lista: “Esta sessão não está na lista.” O id compara como texto. Coletivas na ordem da API. Produtos na ordem depois de somar a quantidade. Enquanto a lista não chegou, só o indicador de espera. Contato já pedido: uma frase. Sem título: “N/A”. Sem nome de produto: “Serviço não identificado”. Sem id de produto, a linha não abre a agenda.</p>
+          </div>
+          <div>
+            <span class="mini">Visto</span>
+            <p>A revisão de código conferiu o id como texto, o indicador de espera antes do texto de lista vazia, e a frase única quando o contato já foi pedido.</p>
+            <p>Um nit foi corrigido. Lista vazia com <code>?sessao=</code> mostrava as duas frases de vazio. A frase da sessão ausente só aparece quando a lista tem itens. Nesse caso, sem Participar e sem POST.</p>
+            <p>A evidência de VAL não registra na tela “N/A”, “Serviço não identificado” nem a ordem das listas.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="objetos">
+      <h2>Objetos no disco</h2>
+      <p class="sec-lead">Cinco arquivos criados, cinco alterados, seis não tocados. A barra ilustra essa contagem. Os números saem da lista abaixo.</p>
+      <div class="stack" aria-label="Stack">
+        <span class="tag">Vue 2.6</span>
+        <span class="tag">Quasar 1</span>
+        <span class="tag">Options API</span>
+        <span class="tag">baseApiUrl</span>
+        <span class="tag">sem TypeScript</span>
+        <span class="tag">sem serviço novo</span>
+        <span class="tag">0 tabelas</span>
+      </div>
+      <div class="barra obj" role="img" aria-label="5 novos, 5 alterados, 6 não tocados">
+        <i class="n"></i><i class="a"></i><i class="t"></i>
+      </div>
+      <p class="nota">Ilustração da lista: 5 novos, 5 alterados, 6 não tocados. Banco à parte: nenhuma tabela e nenhuma coluna, como o pacote fechou.</p>
+
+      <div class="objs" id="lista-objetos">
+        <article class="card col-novo">
+          <span class="mark novo">Novo</span>
+          <div class="grande" id="n-novo">5</div>
+          <ul class="obj">
+            <li data-acao="novo"><code>src/utils/logoutPlatform.js</code><br /><small>Criado. Mesmas chaves que a barra já apaga, e volta para /login. VAL-12: Sair foi para #/login.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/CollectiveMentoringPage.vue</code><br /><small>Criado. Lista e detalhe da coletiva.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/MyMentoringsPage.vue</code><br /><small>Criado. Lista só leitura.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/ScheduleIndividualPage.vue</code><br /><small>Criado. Lista de produtos agendáveis.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/LaborRiskContactPage.vue</code><br /><small>Criado. Pedido de contato único.</small></li>
+          </ul>
+        </article>
+        <article class="card col-alt">
+          <span class="mark alterado">Alterado</span>
+          <div class="grande" id="n-alterado">5</div>
+          <ul class="obj">
+            <li data-acao="alterado"><code>src/components/platform/navMenu/menuConfig.js</code><br /><small>Alterado. Só a lista USER.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/navMenu/SideNavMenu.vue</code><br /><small>Alterado. Clique em “Em breve” não navega. Sair chama o logout único.</small></li>
+            <li data-acao="alterado"><code>src/router/platform/platform.route.js</code><br /><small>Alterado. Quatro rotas.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/toolbar/Toolbar.vue</code><br /><small>Alterado. Logout usa a função única.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/toolbar/ToolbarMobile.vue</code><br /><small>Alterado. O mesmo logout.</small></li>
+          </ul>
+        </article>
+        <article class="card col-nao">
+          <span class="mark neutro">Não tocado</span>
+          <div class="grande" id="n-nao">6</div>
+          <ul class="obj">
+            <li data-acao="nao-tocado">Home<br /><small>Não alterada por este fragmento. VAL-13 passou.</small></li>
+            <li data-acao="nao-tocado">Calendário<br /><small>Não alterado por este fragmento.</small></li>
+            <li data-acao="nao-tocado">Agenda<br /><small>Não alterada por este fragmento.</small></li>
+            <li data-acao="nao-tocado">Grade de horário<br /><small>Não alterada por este fragmento. Continua em /products/schedule/{id}.</small></li>
+            <li data-acao="nao-tocado">Menus dos outros perfis<br /><small>Fora dos dez arquivos deste fragmento. O menu alterado é a lista USER.</small></li>
+            <li data-acao="nao-tocado">Utils de API<br /><small>Fora dos dez arquivos deste fragmento.</small></li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Camadas</h2>
+      <div class="camadas">
+        <article class="camada">
+          <span class="nivel">01</span>
+          <div>
+            <h3>Páginas <span class="mark novo">Novo</span></h3>
+            <p>Quatro páginas em <code>src/components/platform/userSteps/</code>.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">02</span>
+          <div>
+            <h3>Menu e rotas <span class="mark alterado">Alterado</span></h3>
+            <p>Lista USER, “Em breve” sem navegar, quatro rotas.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">03</span>
+          <div>
+            <h3>Sair <span class="mark novo">Novo</span> <span class="mark alterado">Alterado</span></h3>
+            <p><code>logoutPlatform.js</code> e as duas barras. A revisão conferiu o logout único nas duas barras.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">04</span>
+          <div>
+            <h3>Permanece <span class="mark neutro">Não tocado</span></h3>
+            <p>Home, calendário, agenda, grade de horário, menus dos outros perfis, utils de API.</p>
+          </div>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Entra, processa, sai</h2>
+      <div class="grid c3" style="margin-top:12px">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Entra</h3>
+          <p>Menu lateral do USER. Rotas <code>/passos/mentorias-coletivas</code> (query <code>sessao</code>), <code>/passos/minhas-mentorias</code>, <code>/passos/agendar-mentoria</code>, <code>/passos/duvidas-rescisao</code>.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Processa</h3>
+          <p>A tela lê e grava o que a home já lê e grava. Sem serviço novo e sem tabela. API em <code>baseApiUrl</code>. Na evidência, <code>http://localhost:3334</code>.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Sai</h3>
+          <p>Destinos de hoje no VAL-12. Home intacta no VAL-13. Sair em <code>#/login</code>. Inscrição nova e alerta novo não foram gravados.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="numeros">
+      <h2>Números dos testes</h2>
+      <p class="sec-lead">VAL-01 a VAL-13. Fonte: EVIDENCIA-VAL-1, EVIDENCIA-TESTES-1, REVIEW-1-codigo e REVIEW-1-testes. 28/11/2026.</p>
+      <div class="barra val" role="img" aria-label="8 completos, 2 no limite do ambiente, 3 sem dado, 0 falhas">
+        <i class="ok"></i><i class="amb"></i><i class="dado"></i>
+      </div>
+      <p class="nota">Ilustração dos 13 VAL: 8 completos, 2 no que o ambiente permitiu, 3 sem dado. Nenhuma faixa de falha.</p>
+      <ul class="vals" id="vals">
+        <li data-val="completo">VAL-01</li>
+        <li data-val="completo">VAL-02</li>
+        <li data-val="completo">VAL-03</li>
+        <li data-val="sem-dado">VAL-04</li>
+        <li data-val="completo">VAL-05</li>
+        <li data-val="ambiente">VAL-06</li>
+        <li data-val="sem-dado">VAL-07</li>
+        <li data-val="sem-dado">VAL-08</li>
+        <li data-val="completo">VAL-09</li>
+        <li data-val="ambiente">VAL-10</li>
+        <li data-val="completo">VAL-11</li>
+        <li data-val="completo">VAL-12</li>
+        <li data-val="completo">VAL-13</li>
+      </ul>
+      <div class="stats" style="margin-top:12px" id="numeros-val">
+        <article class="stat">
+          <span>Passaram por completo</span>
+          <b id="n-val-ok">8</b>
+          <span>01, 02, 03, 05, 09, 11, 12, 13</span>
+        </article>
+        <article class="stat amb">
+          <span>No que o ambiente permitiu</span>
+          <b id="n-val-amb">2</b>
+          <span>VAL-06 no vazio. VAL-10 na tela, sem PUT.</span>
+        </article>
+        <article class="stat dado">
+          <span>Bloqueados por falta de dado</span>
+          <b id="n-val-sem">3</b>
+          <span>VAL-04, VAL-07, VAL-08. Sem sessão futura e sem produto para agendar.</span>
+        </article>
+        <article class="stat zero">
+          <span>Falhas de comportamento</span>
+          <b id="n-val-falha">0</b>
+          <span>Nenhum VAL reprovado.</span>
+        </article>
+        <article class="stat zero">
+          <span>Bloqueantes de código</span>
+          <b>0</b>
+          <span>Revisão pronta para testes de regra de negócio.</span>
+        </article>
+        <article class="stat amb">
+          <span>Nit corrigido</span>
+          <b>1</b>
+          <span>Duas frases com a lista vazia e <code>?sessao=</code>. Corrigido.</span>
+        </article>
+      </div>
+      <div class="grid c2" style="margin-top:12px">
+        <article class="card">
+          <span class="mark entregue">ESLint</span>
+          <h3>10 arquivos, exit 0</h3>
+          <p><code>npx eslint</code> em <code>logoutPlatform.js</code>, nas quatro páginas, em <code>menuConfig.js</code>, <code>SideNavMenu.vue</code>, <code>platform.route.js</code>, <code>Toolbar.vue</code> e <code>ToolbarMobile.vue</code>. Sem achado.</p>
+        </article>
+        <article class="card">
+          <span class="mark semdado">yarn test</span>
+          <h3>Exit 0, sem Jest</h3>
+          <p>Saída: “No test specified”. O repositório não tem suíte. A revisão de testes não pediu runner novo. Veredito: pronto para documentação. Bloqueante: não.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tela">
+      <h2>Tela conferida</h2>
+      <p class="sec-lead">Menu USER do arquivo alterado, na ordem em que VAL-01 passou. As quatro páginas mostram só as frases que a evidência registrou. Nomes de sessão não estão na evidência.</p>
+      <div class="mock">
+        <div class="wire">
+          <ol class="menu-app">
+            <li>Início</li>
+            <li>Avaliar Empresa</li>
+            <li>Banco de Talentos <span class="soon">Em breve</span></li>
+            <li class="on">Agendar Mentoria Individual</li>
+            <li class="on">Mentorias Coletivas</li>
+            <li class="on">Minhas Mentorias</li>
+            <li>Simulação de Entrevista</li>
+            <li class="on">Dúvidas sobre a Rescisão</li>
+            <li>Autogestão da Carreira <span class="soon">Em breve</span></li>
+            <li>Canal de Denúncia <span class="soon">Em breve</span></li>
+            <li>Indicação de Vagas <span class="soon">Em breve</span></li>
+            <li>Dicas de Livros <span class="soon">Em breve</span></li>
+            <li>Meu Próximo Passo <span class="soon">Em breve</span></li>
+            <li>Meu Perfil</li>
+            <li>Meus Pedidos</li>
+            <li>Sair</li>
+          </ol>
+        </div>
+        <div class="telas">
+          <article class="wire tela">
+            <span class="mark entregue">VAL-03 · VAL-05</span>
+            <h3>Mentorias coletivas</h3>
+            <code>#/passos/mentorias-coletivas</code>
+            <div class="linha-campo"></div>
+            <p class="nota">Campos vistos: título, mentor, data. Sem “restantes”.</p>
+            <p class="nota">Sessão passada: Participar desabilitado.</p>
+          </article>
+          <article class="wire tela">
+            <span class="mark ambiente">VAL-06</span>
+            <h3>Minhas mentorias</h3>
+            <code>#/passos/minhas-mentorias</code>
+            <p class="frase">Você ainda não tem mentorias marcadas.</p>
+            <p class="nota">Sem ação de download.</p>
+          </article>
+          <article class="wire tela">
+            <span class="mark semdado">VAL-09</span>
+            <h3>Agendar mentoria individual</h3>
+            <code>#/passos/agendar-mentoria</code>
+            <p class="frase">Não há produto para agendar.</p>
+            <p class="nota">A grade segue em /products/schedule/{id}. VAL-07 não a abriu.</p>
+          </article>
+          <article class="wire tela">
+            <span class="mark entregue">VAL-11</span>
+            <span class="mark ambiente">VAL-10</span>
+            <h3>Dúvidas sobre a rescisão</h3>
+            <code>#/passos/duvidas-rescisao</code>
+            <p class="frase">Seu pedido de contato já foi registrado.</p>
+            <p class="nota">Sem alerta: parágrafo e botão Confirmar. PUT não disparado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testar">
+      <h2>Como testar</h2>
+      <p class="sec-lead">Front em http://localhost:8080, com um usuário USER. Menu lateral. A evidência usou a API em http://localhost:3334 e não gravou inscrição nem alerta novo.</p>
+      <article class="card">
+        <ol class="passos">
+          <li class="passo"><span class="num">1</span><div><p>Abra <code>http://localhost:8080</code> e entre com um usuário USER.</p></div></li>
+          <li class="passo"><span class="num">2</span><div><p>Abra o menu lateral. A ordem conferida começa em Início e Avaliar Empresa, traz os seis “Em breve”, as quatro páginas novas, Meu Perfil, Meus Pedidos e Sair.</p></div></li>
+          <li class="passo"><span class="num">3</span><div><p>Abra <code>#/passos/mentorias-coletivas</code>, <code>#/passos/minhas-mentorias</code>, <code>#/passos/agendar-mentoria</code> e <code>#/passos/duvidas-rescisao</code>.</p></div></li>
+          <li class="passo"><span class="num">4</span><div><p>Clique num item “Em breve”. No VAL-02, Banco de Talentos ficou em <code>#/platform</code>.</p></div></li>
+          <li class="passo"><span class="num">5</span><div><p>Confira os destinos que já existiam: <code>#/survey</code>, <code>#/interviewSimulatorPresentation</code>, <code>#/profile</code>, <code>#/orders</code>, <code>#/login</code> e a home em <code>#/platform</code>.</p></div></li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="fora">
+      <h2>O que ficou de fora</h2>
+      <div class="grid c2">
+        <article class="card">
+          <span class="mark fora">Fora de propósito</span>
+          <h3>O pacote deixou de lado</h3>
+          <div class="chips" style="margin-top:10px">
+            <span class="chip">páginas dos seis itens “Em breve”</span>
+            <span class="chip">documentos da mentoria</span>
+            <span class="chip">fila de dúvidas com status</span>
+            <span class="chip">confirmação “Me Recoloquei”</span>
+            <span class="chip">backend novo</span>
+            <span class="chip">menu de admin, especialista e empresa</span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="mark semdado">Sem dado nesta rodada</span>
+          <h3>A evidência deixou em aberto</h3>
+          <ul class="obj">
+            <li>VAL-04. Sem sessão futura. 31 sessões, a mais nova em 29/07/2026. POST não chamado.</li>
+            <li>VAL-06. Só o texto de lista vazia. O ramo com itens não tinha dado.</li>
+            <li>VAL-07. Sem produto livre para abrir a grade.</li>
+            <li>VAL-08. Sem horário marcado para “Agendamento realizado”.</li>
+            <li>VAL-10. Tela de confirmar vista. PUT não disparado, para não gravar alerta permanente.</li>
+          </ul>
+          <p class="nota" style="margin-top:8px">A revisão de testes pede repetir esses cenários quando houver sessão futura, produto agendável e aval para gravar o alerta. Não criar Jest nesta entrega.</p>
+        </article>
+      </div>
+      <div class="grid c3" style="margin-top:12px">
+        <article class="card risco">
+          <span class="mark risco">Continua no plano</span>
+          <h3>“Agendamento realizado”</h3>
+          <p>Significa horário marcado, não mentoria já feita. A home e a página nova podem divergir se o campo vier noutro sentido. A home não entra nesta fatia.</p>
+        </article>
+        <article class="card risco">
+          <span class="mark risco">Continua no plano</span>
+          <h3>Data da coletiva</h3>
+          <p>Sessão “disponível” segue a conta de data do calendário atual, inclusive o ajuste de 3 horas. Lotação que a API mande continua ignorada.</p>
+        </article>
+        <article class="card risco">
+          <span class="mark risco">Continua no plano</span>
+          <h3>Plano de aposentadoria</h3>
+          <p>Esconde pesquisa e dúvidas na home. O menu não cria essa trava: o item abre a página mesmo assim.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="decide" id="decide">
+      <h2>O que você decide</h2>
+      <p>A resposta é num chat novo, com o briefing.</p>
+      <ul class="opcoes">
+        <li>O resultado confere</li>
+        <li>Há problema para voltar a este chat</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Estado deste infográfico: aprovado. Branch das revisões: feat/passos-area-usuario.</p>
+      <p>Fontes: docs/entregas/passos-usuario/PACOTE-1-v2.md, REVIEW-1-codigo.md, REVIEW-1-testes.md, EVIDENCIA-VAL-1.md, EVIDENCIA-TESTES-1.md.</p>
+      <p>Arquivos conferidos no disco: logoutPlatform.js e as quatro páginas em userSteps/ criados; menuConfig.js, SideNavMenu.vue, platform.route.js, Toolbar.vue e ToolbarMobile.vue alterados. Home, calendário, agenda e grade não foram alterados por este fragmento.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var root = document.getElementById("lista-objetos");
+      if (!root) return;
+      var novo = root.querySelectorAll("[data-acao='novo']").length;
+      var alterado = root.querySelectorAll("[data-acao='alterado']").length;
+      var nao = root.querySelectorAll("[data-acao='nao-tocado']").length;
+      function setText(id, valor) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = String(valor);
+      }
+      setText("n-novo", novo);
+      setText("n-alterado", alterado);
+      setText("n-nao", nao);
+      root.setAttribute("data-novo", String(novo));
+      root.setAttribute("data-alterado", String(alterado));
+      root.setAttribute("data-nao-tocado", String(nao));
+
+      var vals = document.getElementById("vals");
+      if (!vals) return;
+      setText("n-val-ok", vals.querySelectorAll("[data-val='completo']").length);
+      setText("n-val-amb", vals.querySelectorAll("[data-val='ambiente']").length);
+      setText("n-val-sem", vals.querySelectorAll("[data-val='sem-dado']").length);
+      setText("n-val-falha", vals.querySelectorAll("[data-val='falha']").length);
+    })();
+  </script>
+</body>
+</html>

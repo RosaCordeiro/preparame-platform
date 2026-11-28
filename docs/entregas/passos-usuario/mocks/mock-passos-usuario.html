@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock — passos do ex-colaborador</title>
+  <style>
+    :root { --green: #1f7a4d; --ink: #1c1c1c; --muted: #5c6560; --line: #e4e7e4; --bg: #f6f7f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Montserrat, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
+    .app { display: flex; min-height: 100vh; }
+    aside { width: 280px; background: #fff; border-right: 1px solid var(--line); padding: 16px 12px; }
+    aside h1 { font-size: 16px; margin: 0 0 12px; }
+    button.item, a.item { display: flex; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; font: inherit; cursor: pointer; align-items: center; gap: 8px; }
+    button.item[aria-current="page"], a.item[aria-current="page"] { background: #e8f5ee; font-weight: 600; }
+    button.item:disabled { color: var(--muted); cursor: default; }
+    .soon { margin-left: auto; font-size: 10px; background: #efe7c8; color: #6b5a1e; border-radius: 99px; padding: 2px 6px; }
+    main { flex: 1; padding: 24px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .cta { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: inherit; cursor: pointer; }
+    .cta:disabled { background: #b7c4bc; cursor: default; }
+    .tag { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>Olá</h1>
+      <nav id="menu"></nav>
+    </aside>
+    <main id="view"></main>
+  </div>
+  <script>
+    var items = [
+      ["inicio", "Início", false],
+      ["avaliar", "Avaliar Empresa", false],
+      ["talentos", "Banco de Talentos", true],
+      ["agendar", "Agendar Mentoria Individual", false],
+      ["coletivas", "Mentorias Coletivas", false],
+      ["minhas", "Minhas Mentorias", false],
+      ["simulacao", "Simulação de Entrevista", false],
+      ["duvidas", "Dúvidas sobre a Rescisão", false],
+      ["autogestao", "Autogestão da Carreira", true],
+      ["denuncia", "Canal de Denúncia", true],
+      ["vagas", "Indicação de Vagas", true],
+      ["livros", "Dicas de Livros", true],
+      ["passo", "Meu Próximo Passo", true],
+      ["perfil", "Meu Perfil", false],
+      ["pedidos", "Meus Pedidos", false],
+      ["sair", "Sair", false]
+    ];
+    var current = "coletivas";
+    var jaPediu = false;
+    var inscrito = false;
+
+    function menu() {
+      var nav = document.getElementById("menu");
+      nav.innerHTML = "";
+      items.forEach(function (item) {
+        var el = document.createElement("button");
+        el.className = "item";
+        el.type = "button";
+        el.textContent = item[1];
+        if (item[0] === current) el.setAttribute("aria-current", "page");
+        if (item[2]) {
+          el.disabled = true;
+          var tag = document.createElement("span");
+          tag.className = "soon";
+          tag.textContent = "Em breve";
+          el.appendChild(tag);
+        } else {
+          el.onclick = function () { current = item[0]; render(); };
+        }
+        nav.appendChild(el);
+      });
+    }
+
+    function render() {
+      menu();
+      var view = document.getElementById("view");
+      var html = {
+        inicio: "<h2>Início</h2><p class='muted'>Abre a home que já existe (/platform). Este mock não redesenha a home.</p>",
+        avaliar: "<h2>Avaliar Empresa</h2><p class='muted'>Abre a pesquisa que já existe (/survey).</p>",
+        agendar: "<h2>Agendar Mentoria Individual</h2><div class='card row'><div><strong>Orientação de Carreira</strong><div class='muted'>Ainda sem horário</div></div><button class='cta' type='button'>Escolher horário</button></div><div class='card row'><div><strong>Reconstrução de Currículo</strong><div class='muted'>Agendamento realizado</div></div><button class='cta' type='button' disabled>Agendamento realizado</button></div>",
+        coletivas: "<h2>Mentorias Coletivas</h2><p class='muted'>Sessões reais. Sem vagas restantes.</p><div class='card'><div class='row'><div><span class='tag'>Coletiva</span><h3>Currículo que abre portas</h3><div class='muted'>Quem: Carla Mendes · Quando: 02/12/2026 19:00</div></div><button class='cta' id='participar' type='button'>Participar</button></div></div>",
+        minhas: "<h2>Minhas Mentorias</h2><div class='card'><span class='tag'>Individual</span><h3>Orientação de Carreira</h3><div class='muted'>10/03/2026 · horário já marcado</div></div><div class='card'><span class='tag'>Coletiva</span><h3>Currículo que abre portas</h3><div class='muted'>02/12/2026 · inscrição</div></div><p class='muted'>Não há download de documento.</p>",
+        simulacao: "<h2>Simulação de Entrevista</h2><p class='muted'>Abre o simulador que já existe.</p>",
+        duvidas: "<h2>Dúvidas sobre a rescisão</h2><div class='card'><p>Ao confirmar, a equipe entra em contato sobre o encerramento do contrato. Não há fila de status.</p><button class='cta' id='contato' type='button'>Confirmar pedido de contato</button><p id='contato-msg' class='muted'></p></div>",
+        perfil: "<h2>Meu Perfil</h2><p class='muted'>Abre /profile.</p>",
+        pedidos: "<h2>Meus Pedidos</h2><p class='muted'>Abre /orders. Permanece no menu porque já funciona.</p>",
+        sair: "<h2>Sair</h2><p class='muted'>Encerra a sessão como a barra superior faz hoje.</p>"
+      };
+      view.innerHTML = html[current] || "";
+      var participar = document.getElementById("participar");
+      if (participar) {
+        if (inscrito) { participar.disabled = true; participar.textContent = "Você já está participando"; }
+        participar.onclick = function () { inscrito = true; render(); };
+      }
+      var contato = document.getElementById("contato");
+      if (contato) {
+        var msg = document.getElementById("contato-msg");
+        if (jaPediu) { contato.disabled = true; msg.textContent = "Pedido já feito."; }
+        contato.onclick = function () { jaPediu = true; msg.textContent = "Conversa sobre conciliação solicitada."; contato.disabled = true; };
+      }
+    }
+    render();
+  </script>
+  <p class="note" style="padding:16px">Mock de leitura da SPEC-002. Dados de exemplo. Itens “Em breve” não trocam a tela.</p>
+</body>
+</html>

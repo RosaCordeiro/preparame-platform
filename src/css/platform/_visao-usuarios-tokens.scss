@@ -1,0 +1,74 @@
+// Design system da visão de usuários — alinhado ao painel RH (DashBoardAnswers)
+// Importar somente nos <style> dos componentes da entrega (não em app.scss).
+
+$vu-font: "Montserrat", sans-serif;
+$vu-verde: #15aa7c;
+$vu-azul: #1a27b7;
+$vu-rosa: #ff4690;
+$vu-texto: #5b5b5b;
+$vu-texto-forte: #222222;
+$vu-texto-suave: #8a94a6;
+$vu-borda: #e6eaf0;
+$vu-fundo: #f3f5f7;
+$vu-card-radius: 8px;
+$vu-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+$vu-space: 16px;
+$vu-page-pad: 16px;
+$vu-sidebar-w: 300px;
+$vu-bp-tablet: 1024px;
+$vu-bp-mobile: 768px;
+
+@mixin vu-card {
+  background: #fff;
+  border-radius: $vu-card-radius;
+  border: 1px solid $vu-borda;
+  box-shadow: none;
+}
+
+@mixin vu-section-title {
+  font-family: $vu-font;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  color: $vu-azul;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@mixin vu-card-title {
+  font-family: $vu-font;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $vu-azul;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@mixin vu-body {
+  font-family: $vu-font;
+  color: $vu-texto;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@mixin vu-btn-primary {
+  background: $vu-verde !important;
+  color: #fff !important;
+  border-radius: 6px;
+  font-family: $vu-font;
+  font-weight: 700;
+  text-transform: none;
+  box-shadow: none;
+}
+
+@mixin vu-btn-ghost {
+  background: #fff !important;
+  color: $vu-azul !important;
+  border: 1px solid $vu-borda !important;
+  border-radius: 6px;
+  font-family: $vu-font;
+  font-weight: 600;
+  text-transform: none;
+}

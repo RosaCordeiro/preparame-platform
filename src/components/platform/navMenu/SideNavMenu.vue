@@ -42,7 +42,7 @@
                       clickable
                       v-ripple
                       class="side-nav-menu-item side-nav-menu-subitem"
-                      @click="goUrl(menuItem.url)"
+                      @click="goUrl(menuItem)"
                     >
                       <q-item-section avatar>
                         <q-icon :name="menuItem.icon"></q-icon>
@@ -71,7 +71,7 @@
                   clickable
                   v-ripple
                   class="side-nav-menu-item side-nav-menu-subitem"
-                  @click="goUrl(menuItem.url)"
+                  @click="goUrl(menuItem)"
                 >
                   <q-item-section avatar>
                     <q-icon :name="menuItem.icon"></q-icon>
@@ -90,13 +90,17 @@
             clickable
             v-ripple
             class="side-nav-menu-item"
-            @click="goUrl(menuItem.url)"
+            @click="goUrl(menuItem)"
           >
             <q-item-section avatar>
               <q-icon :name="menuItem.icon"></q-icon>
             </q-item-section>
             <q-item-section>
-              {{ menuItem.label }}
+              <q-item-label>{{ menuItem.label }}</q-item-label>
+              <q-item-label
+                v-if="menuItem.comingSoon && !isMiniMode"
+                class="side-nav-menu-coming-soon"
+              >Em breve</q-item-label>
             </q-item-section>
             <q-tooltip
               v-if="isMiniMode"
@@ -104,7 +108,11 @@
               self="center left"
               :offset="[10, 0]"
             >
-              {{ menuItem.label }}
+              {{
+                menuItem.comingSoon
+                  ? menuItem.label + " — Em breve"
+                  : menuItem.label
+              }}
             </q-tooltip>
           </q-item>
         </q-list>
@@ -115,6 +123,7 @@
 
 <script>
 import { menuByUserType } from "./menuConfig.js";
+import { logoutPlatform } from "src/utils/logoutPlatform";
 
 export default {
   props: ["sideNavMenuComponent"],
@@ -163,7 +172,22 @@ export default {
         this.drawerOpen = true;
       }
     },
-    goUrl(url) {
+    goUrl(menuItem) {
+      if (
+        !menuItem ||
+        menuItem.comingSoon ||
+        (!menuItem.url && !menuItem.action)
+      ) {
+        return;
+      }
+
+      if (menuItem.action === "logout") {
+        logoutPlatform(this.$router);
+        return;
+      }
+
+      const url = menuItem.url;
+
       if (String(url).startsWith("http")) {
         this.goBlank(url);
         if (this.isOverlayMode) {
@@ -224,6 +248,8 @@ export default {
 </script>
 
 <style lang="scss">
+@import "../../../css/platform/visao-usuarios-tokens";
+
 .side-nav-menu {
   height: 100%;
   background-color: #fff;
@@ -246,6 +272,11 @@ export default {
 
 .side-nav-menu-subitem {
   padding-left: 8px;
+}
+
+.side-nav-menu-item .side-nav-menu-coming-soon {
+  color: $vu-texto-suave;
+  font-family: "Montserrat", sans-serif;
 }
 
 .side-nav-menu-item:hover {

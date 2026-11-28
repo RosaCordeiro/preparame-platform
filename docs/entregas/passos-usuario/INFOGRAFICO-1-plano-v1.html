@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plano v1 — Passos da área do ex-colaborador</title>
+  <style>
+    :root {
+      --green: #1f7a4d;
+      --green-soft: #e8f5ee;
+      --ink: #1c1c1c;
+      --muted: #5c6560;
+      --line: #e4e7e4;
+      --bg: #f6f7f6;
+      --card: #ffffff;
+      --amber: #6b5a1e;
+      --amber-soft: #efe7c8;
+      --neutral: #5c6560;
+      --neutral-soft: #eef1ef;
+      --out: #8c3a3a;
+      --out-soft: #f8ecec;
+      --shadow: 0 10px 28px rgba(28, 28, 28, 0.05);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .hero {
+      background:
+        linear-gradient(160deg, #f3faf6 0%, #ffffff 55%, #f7f6f1 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 28px 22px;
+      box-shadow: var(--shadow);
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .pill.estado { background: var(--amber-soft); color: var(--amber); border-color: #e2d3a4; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .kicker {
+      margin: 18px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .pedido {
+      margin: 0;
+      max-width: 46rem;
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+    .fatos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .fato {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .fato span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fato strong { font-weight: 600; font-size: 0.98rem; }
+    .legenda { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    section { margin-top: 36px; }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sec-lead { margin: 0 0 14px; color: var(--muted); max-width: 44rem; }
+    .mark {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .mark.existe { background: var(--green-soft); color: var(--green); }
+    .mark.sera { background: var(--green); color: #fff; }
+    .mark.fora { background: var(--out-soft); color: var(--out); }
+    .mark.novo { background: var(--green-soft); color: var(--green); }
+    .mark.alterado { background: var(--amber-soft); color: var(--amber); }
+    .mark.neutro { background: var(--neutral-soft); color: var(--neutral); }
+    .mark.risco { background: var(--amber-soft); color: var(--amber); }
+    .mark.fechado { background: var(--neutral-soft); color: var(--neutral); }
+    .jornada {
+      display: grid;
+      grid-template-columns: 1fr 52px 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .coluna {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 8px;
+      box-shadow: var(--shadow);
+    }
+    .coluna header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .coluna h3 { margin: 0; font-size: 1.05rem; }
+    .passos { list-style: none; margin: 0; padding: 0; }
+    .passo {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .depois .num { background: var(--green); color: #fff; }
+    .passo p { margin: 4px 0 0; }
+    .ponte {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+    }
+    .grid { display: grid; gap: 12px; }
+    .c3 { grid-template-columns: repeat(3, 1fr); }
+    .c2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card h3 { margin: 10px 0 6px; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .card p, .card li { margin: 0; }
+    .card p + p { margin-top: 8px; }
+    .ico { width: 28px; height: 28px; display: block; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat b {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--green);
+      margin: 6px 0;
+    }
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+    .banco {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .banco-nao {
+      font-size: 3rem;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .banco p { margin: 8px 0 0; }
+    .zeros { display: flex; gap: 16px; margin-top: 10px; }
+    .zeros div { min-width: 88px; }
+    .zeros b { display: block; font-size: 1.5rem; line-height: 1; }
+    .mock {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 12px;
+    }
+    .wire {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      min-height: 180px;
+      overflow: hidden;
+    }
+    .wire aside, .wire .tela { padding: 12px; }
+    .wire aside { background: #fbfcfb; border-right: 1px solid var(--line); }
+    .wire .linha {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      margin-bottom: 8px;
+    }
+    .wire .linha.on { background: var(--green-soft); box-shadow: inset 0 0 0 1px #b7d7c6; }
+    .wire .linha.soon { width: 70%; background: var(--amber-soft); }
+    .path {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+      background: var(--green-soft);
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+    .risco { border-top: 4px solid #c4a35a; }
+    .fechado {
+      margin-top: 12px;
+      border-left: 4px solid var(--neutral);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--out-soft);
+      color: var(--out);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .barra {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+      background: var(--line);
+    }
+    .barra i { display: block; height: 100%; }
+    .barra .n { background: var(--green); flex: 5; }
+    .barra .a { background: #c4a35a; flex: 5; }
+    .barra .t { background: #b7c0bb; flex: 6; }
+    .objs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .objs .grande {
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin: 8px 0;
+      font-weight: 700;
+    }
+    .col-novo .grande { color: var(--green); }
+    .col-alt .grande { color: var(--amber); }
+    .col-nao .grande { color: var(--neutral); }
+    .obj {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .obj li {
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    .obj code, code.arq {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+    .obj small, .nota { color: var(--muted); font-size: 0.86rem; }
+    .camadas { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .camada {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .camada .nivel {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      padding-top: 2px;
+    }
+    .camada h3 { margin: 0 0 4px; font-size: 1rem; }
+    .contratos code, .rotas code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+    .decide {
+      margin-top: 36px;
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+    }
+    .decide h2 { margin-bottom: 8px; }
+    .opcoes { margin: 12px 0; padding: 0; list-style: none; }
+    .opcoes li {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 1.05rem;
+    }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+    .foot p { margin: 0 0 6px; }
+    @media (max-width: 860px) {
+      .fatos, .c3, .stats, .objs, .jornada, .mock, .banco { grid-template-columns: 1fr; }
+      .ponte { transform: rotate(90deg); height: 36px; }
+      .c2 { grid-template-columns: 1fr; }
+      .hero, .decide { padding: 18px; }
+    }
+    @media (min-width: 861px) and (max-width: 980px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .c3.muda { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .hero, .card, .coluna, .stat, .banco, .decide, .camada {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      section { break-inside: auto; }
+      a { color: inherit; text-decoration: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @page { margin: 14mm; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <ul class="meta">
+        <li class="pill">plano</li>
+        <li class="pill">v1</li>
+        <li class="pill estado">para aprovar</li>
+      </ul>
+      <h1>Passos da área do ex-colaborador</h1>
+      <p class="kicker">Pedido</p>
+      <p class="pedido">O ex-colaborador não acha os próximos passos — o menu só tem simulador e pedidos, e o resto está em botões da home — e esta fatia organiza esses passos no menu, na ordem do protótipo, usando o que o sistema já grava, sem copiar os dados de exemplo.</p>
+      <div class="fatos">
+        <div class="fato"><span>Quem</span><strong>Ex-colaborador, perfil USER</strong></div>
+        <div class="fato"><span>Onde entra</span><strong>/platform</strong></div>
+        <div class="fato"><span>O que usa</span><strong>O que o sistema já grava</strong></div>
+      </div>
+      <div class="legenda" aria-label="Marcas deste plano">
+        <span class="mark existe">já existe</span>
+        <span class="mark sera">será feito</span>
+        <span class="mark fora">fora de propósito</span>
+      </div>
+    </header>
+
+    <section id="numeros" aria-label="Números desta fatia">
+      <div class="stats">
+        <div class="stat"><span>Páginas próprias</span><b>4</b><span>coletivas, minhas mentorias, agendar, dúvidas</span></div>
+        <div class="stat"><span>Itens “Em breve”</span><b>6</b><span>no menu, sem abrir página</span></div>
+        <div class="stat"><span>Rotas novas</span><b>4</b><span>a grade de horário permanece</span></div>
+        <div class="stat"><span>Tabelas ou colunas</span><b>0</b><span>nenhuma alteração de banco</span></div>
+      </div>
+    </section>
+
+    <section id="fluxo">
+      <h2>Fluxo</h2>
+      <p class="sec-lead">O caminho de hoje continua. O menu passa a listar os passos.</p>
+      <div class="jornada">
+        <article class="coluna">
+          <header>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Hoje</h3>
+            <span class="mark existe">já existe</span>
+          </header>
+          <ol class="passos">
+            <li class="passo"><span class="num">1</span><div><p>A pessoa entra em <code class="arq">/platform</code>.</p></div></li>
+            <li class="passo"><span class="num">2</span><div><p>Avalia a empresa, abre o calendário de coletivas, agenda um produto ou pede contato sobre a rescisão por botões da home.</p></div></li>
+            <li class="passo"><span class="num">3</span><div><p>Perfil e sair ficam na barra de cima.</p></div></li>
+          </ol>
+        </article>
+        <div class="ponte" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <article class="coluna depois">
+          <header>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Depois</h3>
+          </header>
+          <ol class="passos">
+            <li class="passo"><span class="num">1</span><div><span class="mark sera">será feito</span><p>O menu lista os passos, na ordem do protótipo, e mantém Meus Pedidos.</p></div></li>
+            <li class="passo"><span class="num">2</span><div><span class="mark sera">será feito</span><p>Seis itens mostram “Em breve” e não abrem página.</p></div></li>
+            <li class="passo"><span class="num">3</span><div><span class="mark sera">será feito</span><p>Coletivas, minhas mentorias, agendar individual e dúvidas abrem página própria.</p></div></li>
+            <li class="passo"><span class="num">4</span><div><span class="mark existe">já existe</span><p>Início, pesquisa, simulador, perfil, pedidos e sair continuam no destino de hoje.</p></div></li>
+            <li class="passo"><span class="num">5</span><div><span class="mark existe">já existe</span><p>A home e os botões dela continuam.</p></div></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="muda">
+      <h2>O que muda</h2>
+      <p class="sec-lead">Menu só do perfil USER. Quatro páginas leem e gravam o que a home já usa.</p>
+      <div class="grid c3 muda">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mark sera">será feito</span>
+          <h3>Menu do usuário USER</h3>
+          <p>Só esse perfil. Os outros menus ficam como estão.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mark sera">será feito</span>
+          <h3>Mentorias coletivas</h3>
+          <p>Sessões reais: título, mentor, data. Participar só se tem empresa, a sessão não passou e a pessoa ainda não está inscrita. Sem vagas restantes.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mark sera">será feito</span>
+          <h3>Minhas mentorias</h3>
+          <p>Horários individuais já marcados e coletivas da agenda. Sem download, nota ou cancelamento.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M4 10h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mark sera">será feito</span>
+          <span class="mark existe">já existe</span>
+          <h3>Agendar mentoria individual</h3>
+          <p>Produtos do pacote que se agendam. Sem horário, abre a grade que já existe. Com horário, o texto é “Agendamento realizado” e não abre de novo.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18V8l6-3 6 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 18v-4h6v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="mark sera">será feito</span>
+          <h3>Dúvidas sobre a rescisão</h3>
+          <p>Um pedido de contato. Se já foi feito, a página só avisa.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mark sera">será feito</span>
+          <span class="mark fora">fora de propósito</span>
+          <h3>Itens “Em breve”, sem rota</h3>
+          <p>Banco de Talentos, Autogestão da Carreira, Canal de Denúncia, Indicação de Vagas, Dicas de Livros, Meu Próximo Passo. O rótulo entra no menu. A página de cada um fica de fora.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="banco">
+      <h2>Banco de dados</h2>
+      <div class="banco">
+        <div>
+          <div class="banco-nao">Não</div>
+          <span class="mark existe">já existe</span>
+        </div>
+        <div>
+          <p>Nenhuma tabela e nenhuma coluna. A tela lê e grava o que a home já lê e grava.</p>
+          <div class="zeros">
+            <div><b>0</b><span class="nota">tabelas</span></div>
+            <div><b>0</b><span class="nota">colunas</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mock">
+      <h2>Mock</h2>
+      <p class="sec-lead">Leitura do arquivo. Os dados de exemplo ficam nele e não entram nesta fatia.</p>
+      <div class="mock">
+        <article class="card">
+          <p class="path">docs/entregas/passos-usuario/mocks/mock-passos-usuario.html</p>
+          <p style="margin-top:12px">Menu, quatro páginas novas e destinos que já existem. Dados de exemplo. Itens “Em breve” não trocam a tela.</p>
+        </article>
+        <div class="wire" aria-hidden="true">
+          <aside>
+            <div class="linha on"></div>
+            <div class="linha"></div>
+            <div class="linha soon"></div>
+            <div class="linha"></div>
+            <div class="linha soon"></div>
+            <div class="linha"></div>
+          </aside>
+          <div class="tela">
+            <div class="linha" style="width:46%"></div>
+            <div class="linha"></div>
+            <div class="linha" style="width:72%"></div>
+            <p class="nota" style="margin-top:18px">Esquema do arquivo: menu ao lado, páginas à direita. Sem os dados de exemplo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="riscos">
+      <h2>Riscos</h2>
+      <p class="sec-lead">Três pontos de leitura. Nenhuma pergunta de negócio aberta.</p>
+      <div class="grid c3">
+        <article class="card risco">
+          <span class="mark risco">risco</span>
+          <h3>“Agendamento realizado”</h3>
+          <p>Significa horário marcado, não mentoria já feita. A home e a página nova podem divergir se o campo vier noutro sentido. A home não será ajustada nesta fatia.</p>
+        </article>
+        <article class="card risco">
+          <span class="mark risco">risco</span>
+          <h3>Coletiva disponível</h3>
+          <p>Segue a conta de data do calendário atual: passado não inscreve, inclusive o ajuste de 3 horas. Lotação que a API mande continua ignorada, como hoje.</p>
+        </article>
+        <article class="card risco">
+          <span class="mark risco">risco</span>
+          <h3>Plano de aposentadoria</h3>
+          <p>Esconde pesquisa e dúvidas na home. O menu não cria essa trava: o item abre a página mesmo assim.</p>
+        </article>
+      </div>
+      <article class="card fechado">
+        <span class="mark fechado">fechado</span>
+        <h3>Perguntas de negócio</h3>
+        <p>Perguntas de negócio desta fatia estão fechadas. Não há pergunta aberta bloqueante.</p>
+      </article>
+    </section>
+
+    <section id="fora">
+      <h2>O que fica de fora</h2>
+      <p class="sec-lead"><span class="mark fora">fora de propósito</span></p>
+      <div class="chips">
+        <span class="chip">páginas dos seis itens “Em breve”</span>
+        <span class="chip">documentos da mentoria</span>
+        <span class="chip">fila de dúvidas com status</span>
+        <span class="chip">confirmação “Me Recoloquei”</span>
+        <span class="chip">backend novo</span>
+        <span class="chip">menu de admin, especialista e empresa</span>
+      </div>
+    </section>
+
+    <section id="tecnologia">
+      <h2>Tecnologia e objetos</h2>
+      <p class="sec-lead">Vue 2.6, Quasar 1, Options API. API em <code class="arq">baseApiUrl</code> (em desenvolvimento, <code class="arq">http://localhost:3334</code>). Sem TypeScript e sem serviço novo.</p>
+      <div class="stack" aria-label="Stack">
+        <span class="tag">Vue 2.6</span>
+        <span class="tag">Quasar 1</span>
+        <span class="tag">Options API</span>
+        <span class="tag">baseApiUrl</span>
+        <span class="tag">sem TypeScript</span>
+        <span class="tag">sem serviço novo</span>
+      </div>
+
+      <div class="barra" role="img" aria-label="5 novos, 5 alterados, 6 não tocados">
+        <i class="n"></i><i class="a"></i><i class="t"></i>
+      </div>
+      <p class="nota">Proporção dos objetos desta fatia: 5 novos, 5 alterados, 6 não tocados. Banco à parte: 0 tabelas e 0 colunas.</p>
+
+      <div class="objs" id="objetos">
+        <article class="card col-novo">
+          <span class="mark novo">Novo</span>
+          <div class="grande" id="n-novo">5</div>
+          <ul class="obj">
+            <li data-acao="novo"><code>src/utils/logoutPlatform.js</code><br /><small>Mesmas chaves que a barra já apaga, e volta para /login.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/CollectiveMentoringPage.vue</code><br /><small>Lista e detalhe da coletiva.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/MyMentoringsPage.vue</code><br /><small>Lista só leitura.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/ScheduleIndividualPage.vue</code><br /><small>Lista de produtos agendáveis.</small></li>
+            <li data-acao="novo"><code>src/components/platform/userSteps/LaborRiskContactPage.vue</code><br /><small>Pedido de contato único.</small></li>
+          </ul>
+        </article>
+        <article class="card col-alt">
+          <span class="mark alterado">Alterado</span>
+          <div class="grande" id="n-alterado">5</div>
+          <ul class="obj">
+            <li data-acao="alterado"><code>src/components/platform/navMenu/menuConfig.js</code><br /><small>Só a lista USER.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/navMenu/SideNavMenu.vue</code><br /><small>Clique em “Em breve” não navega; Sair chama o logout único.</small></li>
+            <li data-acao="alterado"><code>src/router/platform/platform.route.js</code><br /><small>Quatro rotas.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/toolbar/Toolbar.vue</code><br /><small>Logout usa a função única.</small></li>
+            <li data-acao="alterado"><code>src/components/platform/toolbar/ToolbarMobile.vue</code><br /><small>O mesmo logout.</small></li>
+          </ul>
+        </article>
+        <article class="card col-nao">
+          <span class="mark neutro">Não tocado</span>
+          <div class="grande" id="n-nao">6</div>
+          <p class="nota">Seis nomes da linha “Não tocar” do pacote.</p>
+          <ul class="obj">
+            <li data-acao="nao-tocado">Home</li>
+            <li data-acao="nao-tocado">calendário</li>
+            <li data-acao="nao-tocado">agenda</li>
+            <li data-acao="nao-tocado">grade de horário</li>
+            <li data-acao="nao-tocado">menus dos outros perfis</li>
+            <li data-acao="nao-tocado">utils de API</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Camadas</h2>
+      <div class="camadas">
+        <article class="camada">
+          <span class="nivel">01</span>
+          <div>
+            <h3>Páginas <span class="mark novo">Novo</span></h3>
+            <p>Coletivas, minhas mentorias, agendar individual, dúvidas sobre a rescisão.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">02</span>
+          <div>
+            <h3>Menu e rotas <span class="mark alterado">Alterado</span></h3>
+            <p>Lista USER, “Em breve” sem navegar, quatro rotas. Sair chama o logout único.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">03</span>
+          <div>
+            <h3>Sessão <span class="mark novo">Novo</span> <span class="mark alterado">Alterado</span></h3>
+            <p><code class="arq">logoutPlatform.js</code> apaga as mesmas chaves da barra e volta para /login. As duas barras passam a usar essa função.</p>
+          </div>
+        </article>
+        <article class="camada">
+          <span class="nivel">04</span>
+          <div>
+            <h3>Permanece <span class="mark neutro">Não tocado</span></h3>
+            <p>Home, calendário, agenda, grade de horário, menus dos outros perfis, utils de API.</p>
+          </div>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Entra, processa, sai</h2>
+      <div class="grid c3" style="margin-top:12px">
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <h3>Entra</h3>
+          <p>Menu USER e as rotas <code class="arq">/passos/mentorias-coletivas</code> (detalhe na query <code class="arq">sessao</code>), <code class="arq">/passos/minhas-mentorias</code>, <code class="arq">/passos/agendar-mentoria</code>, <code class="arq">/passos/duvidas-rescisao</code>. Seis itens “Em breve” não abrem página.</p>
+        </article>
+        <article class="card">
+          <span class="mark existe">já existe</span>
+          <h3>Processa</h3>
+          <p>A tela lê e grava o que a home já lê e grava. Sem serviço novo, sem TypeScript, sem tabela nova. API em <code class="arq">baseApiUrl</code>.</p>
+        </article>
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <h3>Sai</h3>
+          <p>Participar da coletiva, abrir a grade que já existe, pedido de contato com sucesso no 204, ou sair para <code class="arq">/login</code>.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Contratos</h2>
+      <p class="sec-lead">Quem chama. A página nova não cria serviço.</p>
+      <div class="grid c2 contratos">
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <h3>Coletivas</h3>
+          <p><code>GET /mentoring</code> — página de coletivas.</p>
+          <p><code>POST /mentoring/addParticipant</code> com e-mail e id da sessão — só ao participar.</p>
+        </article>
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <h3>Minhas mentorias</h3>
+          <p><code>GET /specialists/schedule</code> com usuário, status indisponível e intervalo de datas — lado individual.</p>
+          <p><code>GET /mentoring/schedule-list</code> com os mesmos filtros — lado coletivo.</p>
+        </article>
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <span class="mark existe">já existe</span>
+          <h3>Agendar</h3>
+          <p><code>GET /users/products</code> — lista de produtos para agendar. Já existe na home.</p>
+          <p><code>GET /specialists/schedule-to-user</code> — continua só na grade que já existe. A página nova não chama.</p>
+        </article>
+        <article class="card">
+          <span class="mark sera">será feito</span>
+          <h3>Dúvidas</h3>
+          <p><code>PUT /users/updateLaborRiskAlert</code> com <code>laborRiskAlert: ALERT</code> — pedido de contato. Sucesso quando a API responde 204.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top:28px">Rotas</h2>
+      <div class="grid c2 rotas">
+        <article class="card"><span class="mark sera">será feito</span><h3>Coletivas</h3><p><code>/passos/mentorias-coletivas</code> — detalhe na query <code>sessao</code>.</p></article>
+        <article class="card"><span class="mark sera">será feito</span><h3>Minhas mentorias</h3><p><code>/passos/minhas-mentorias</code></p></article>
+        <article class="card"><span class="mark sera">será feito</span><h3>Agendar</h3><p><code>/passos/agendar-mentoria</code></p></article>
+        <article class="card"><span class="mark sera">será feito</span><h3>Dúvidas</h3><p><code>/passos/duvidas-rescisao</code></p></article>
+      </div>
+      <article class="card" style="margin-top:12px">
+        <span class="mark existe">já existe</span>
+        <span class="mark neutro">Não tocado</span>
+        <h3>Grade</h3>
+        <p>Continua em <code class="arq">/products/schedule/{id}</code>.</p>
+      </article>
+    </section>
+
+    <section class="decide" id="decide">
+      <h2>O que você decide</h2>
+      <p>Pergunta: este plano segue?</p>
+      <ul class="opcoes">
+        <li>Aprovar e implementar</li>
+        <li>Ajustar</li>
+        <li>Voltar para preparação</li>
+      </ul>
+      <p>A resposta é no chat.</p>
+    </section>
+
+    <footer class="foot">
+      <p>Fonte única: docs/entregas/passos-usuario/PACOTE-1-v1.md. Estado: para aprovar.</p>
+      <p>Descoberta: docs/entregas/passos-usuario/RESUMO-DESCOBERTA.md (conferência OK). Especificação: docs/especificacoes/SPEC-002-passos-usuario.md (conferência OK). Desenho: docs/arquitetura/ARCH-002-passos-usuario.md (conferência OK). Estado: docs/entregas/passos-usuario/ESTADO-1.md.</p>
+      <p>Código de origem: menuConfig.js, ExternalUserMentoringSchedule.vue, home/templates/Schedule.vue, UserCard.vue, scheduleProducts/ScheduleSpecialistsList.vue, Toolbar.vue.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var root = document.getElementById("objetos");
+      if (!root) return;
+      root.setAttribute("data-novo", String(root.querySelectorAll("[data-acao='novo']").length));
+      root.setAttribute("data-alterado", String(root.querySelectorAll("[data-acao='alterado']").length));
+      root.setAttribute("data-nao-tocado", String(root.querySelectorAll("[data-acao='nao-tocado']").length));
+    })();
+  </script>
+</body>
+</html>

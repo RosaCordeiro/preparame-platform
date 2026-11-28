@@ -3,7 +3,10 @@
     <q-header elevated class="platform-toolbar-header">
       <q-toolbar>
         <q-btn flat @click="toogleMenu()" round dense icon="menu"></q-btn>
-        <q-toolbar-title>Prepara.me</q-toolbar-title>
+        <q-toolbar-title
+          class="platform-toolbar-title"
+          @click="goHome()"
+        >Prepara.me</q-toolbar-title>
         <q-btn-dropdown stretch flat label="Perfil">
           <q-list class="toolbar-perfil">
             <q-item>
@@ -17,6 +20,20 @@
               </q-item-section>
             </q-item>
             <q-separator></q-separator>
+            <q-item
+              v-if="canAccessProfile"
+              @click="goToProfile()"
+              clickable
+              v-close-popup
+              tabindex="0"
+            >
+              <q-item-section avatar>
+                <q-icon color="icon" name="mdi-account"></q-icon>
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>Meu perfil</q-item-label>
+              </q-item-section>
+            </q-item>
             <q-item @click="logout()" clickable v-close-popup tabindex="0">
               <q-item-section avatar>
                 <q-icon color="icon" name="mdi-logout-variant"></q-icon>
@@ -33,6 +50,8 @@
 </template>
 
 <script>
+import { logoutPlatform } from "src/utils/logoutPlatform";
+
 export default {
   data() {
     return {
@@ -41,32 +60,40 @@ export default {
       userType: "",
     };
   },
+  computed: {
+    canAccessProfile() {
+      return ["ADMIN", "USER", "SPECIALIST"].includes(this.userType);
+    },
+  },
   methods: {
     toogleMenu: function () {
       this.$parent.$parent.toogleMenu();
     },
+    goHome: function () {
+      if (this.$router.currentRoute.path !== "/platform") {
+        this.$router.push({ path: "/platform" });
+      }
+    },
+    goToProfile: function () {
+      this.$router.push({ path: "/profile" });
+    },
+    onProfileUpdated: function (payload) {
+      if (payload && payload.name) {
+        this.userName = payload.name;
+      }
+    },
     logout: function () {
-      localStorage.removeItem("token");
-      localStorage.removeItem("refresh_token");
-      localStorage.removeItem("userAvatarUrl");
-      localStorage.removeItem("userName");
-      localStorage.removeItem("userType");
-      localStorage.removeItem("userEmail");
-      localStorage.removeItem("userId");
-      localStorage.removeItem("surveyAnswered");
-      localStorage.removeItem("laborRiskAlert");
-      localStorage.removeItem("companyId");
-      localStorage.removeItem("createdAt");
-      localStorage.removeItem("expiresDate");
-      localStorage.removeItem("periodTest");
-
-      this.$router.push({ path: "/login" });
+      logoutPlatform(this.$router);
     },
   },
   created() {
     this.userAvatarUrl = localStorage.getItem("userAvatarUrl");
     this.userName = localStorage.getItem("userName");
     this.userType = localStorage.getItem("userType");
+    this.$root.$on("profile-updated", this.onProfileUpdated);
+  },
+  beforeDestroy() {
+    this.$root.$off("profile-updated", this.onProfileUpdated);
   },
 };
 </script>
@@ -82,8 +109,11 @@ export default {
   color: $text-grey;
 }
 
-.q-toolbar__title {
+.q-toolbar__title,
+.platform-toolbar-title {
   color: $prepara-me-blue;
   font-weight: 700;
+  cursor: pointer;
+  user-select: none;
 }
 </style>

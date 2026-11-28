@@ -12,9 +12,25 @@ O painel do ex-colaborador é a **tela inicial** após login (`/platform`). Cent
 
 Após login → Painel inicial (`/platform`)
 
-Menu lateral:
-- Simulador de entrevistas
+Menu lateral, nesta ordem:
+- Início
+- Avaliar Empresa
+- Banco de Talentos (Em breve, não abre página)
+- Agendar Mentoria Individual
+- Mentorias Coletivas
+- Minhas Mentorias
+- Simulação de Entrevista
+- Dúvidas sobre a Rescisão
+- Autogestão da Carreira (Em breve, não abre página)
+- Canal de Denúncia (Em breve, não abre página)
+- Indicação de Vagas (Em breve, não abre página)
+- Dicas de Livros (Em breve, não abre página)
+- Meu Próximo Passo (Em breve, não abre página)
+- Meu Perfil
 - Meus Pedidos
+- Sair
+
+Os itens “Em breve” ficam visíveis e não trocam de página. Agendar mentoria individual, Mentorias coletivas, Minhas mentorias e Dúvidas sobre a rescisão abrem página própria e usam os mesmos serviços que a home já usava. Início, pesquisa, simulador, perfil, pedidos e sair continuam nos destinos de antes. Os botões da home não foram removidos.
 
 ## Componentes do painel
 
@@ -61,6 +77,10 @@ Resumo dos produtos/serviços ativos — mentorias disponíveis, revisões pende
 | Mentorias coletivas | Ver calendário, trocar horário |
 | Meus Pedidos | Ver histórico e status de compras |
 | Perfil | Atualizar dados pessoais |
+| Mentorias coletivas (menu) | Ver sessões reais e participar, quando a sessão ainda não passou |
+| Minhas mentorias | Ver horários já marcados, sem baixar documento |
+| Agendar mentoria individual | Abrir a grade do produto que ainda não tem horário |
+| Dúvidas sobre a rescisão | Pedir contato uma vez sobre o encerramento |
 
 ## Variações de experiência
 
