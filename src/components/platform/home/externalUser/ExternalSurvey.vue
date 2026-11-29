@@ -92,31 +92,23 @@ export default {
 };
 </script>
 
-<style>
+<style lang="scss">
+@import "../../../../css/platform/visao-usuarios-tokens";
+
 .external-user-talent-bank-card {
   width: 100%;
-}
 
-.external-user-talent-bank-card-container {
-  border-radius: 15px;
-  background: linear-gradient(
-    90deg,
-    rgba(180, 184, 231, 1) 12%,
-    rgba(250, 194, 219, 1) 96%
-  );
-}
+  .external-user-talent-bank-card-container.q-card,
+  .external-user-talent-bank-card-container {
+    @include vu-card;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
 
-.external-user-talent-bank-card-title {
-  font-weight: 700;
-  font-size: 1.5rem;
-  font-family: "Nunito";
-  font-style: normal;
-  background: #1a27b7;
-  opacity: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-align: center;
+  .external-user-talent-bank-card-title {
+    @include vu-card-title;
+    text-align: left;
+  }
 }
 
 .external-user-talent-bank-card-img {

@@ -15,19 +15,7 @@
           <div class="external-user-welcome-card-third-msg q-mt-sm" v-if="!isRetirementPlan">
             Trecho da poesia Recomece, do Bráulio Bessa
           </div>
-          <q-btn
-            v-show="false"
-            color="accent"
-            label="ABRIR BISCOITO DA SORTE"
-            class="col self-center q-mt-md"
-            size="sm"
-          />
-        </div>
-        <div
-          v-show="false"
-          class="column external-user-welcome-card-fortune-cookie-container col-6"
-        >
-          <div class="external-user-welcome-card-fortune-cookie-img"></div>
+          <HomeUserEngagementActions class="q-mt-md" />
         </div>
       </q-card-section>
     </q-card>
@@ -36,8 +24,12 @@
 
 <script>
 import { saveCrud } from "../../../general/crud/utils/saveCrud.js";
+import HomeUserEngagementActions from "../engagement/HomeUserEngagementActions.vue";
 
 export default {
+  components: {
+    HomeUserEngagementActions,
+  },
   props: ["products", "interviewSimulator", "isRetirementPlan"],
   data() {
     return {
@@ -101,52 +93,44 @@ export default {
 </script>
 
 <style lang="scss">
+@import "../../../../css/platform/visao-usuarios-tokens";
+
+/* Mesmas classes do desktop — estilos alinhados para não conflitar no bundle */
 .external-user-welcome-card {
-  width: 98vw;
-  padding: 20px;
-  margin-left: auto;
-  margin-right: auto;
-}
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
 
-.external-user-welcome-card-container {
-  border-radius: 15px;
-}
+  .external-user-welcome-card-container.q-card,
+  .external-user-welcome-card-container {
+    @include vu-card;
+    border-left: 4px solid $vu-verde;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible;
+  }
 
-.external-user-welcome-card-container {
-  background: linear-gradient(90deg, #c4c7de 0%, #ebc6d5 100%);
-}
+  .external-user-welcome-card-first-msg {
+    font-family: $vu-font;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: $vu-azul;
+    background: none;
+    -webkit-text-fill-color: unset;
+  }
 
-.external-user-welcome-card-first-msg {
-  font-weight: 700;
-  font-size: 1.2rem;
-  font-family: "Nunito";
-  font-style: normal;
-  background: linear-gradient(90deg, #1a27b7 0%, #ff4690 40%);
-  opacity: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+  .external-user-welcome-card-second-msg {
+    @include vu-body;
+    font-weight: 500;
+  }
 
-.external-user-welcome-card-second-msg {
-  font-weight: 700;
-  font-size: 0.9rem;
-  font-family: "Nunito";
-  font-style: normal;
-  color: $text-dark-grey;
-}
-
-.external-user-welcome-card-fortune-cookie-img {
-  height: 150px;
-  width: 95%;
-  margin-left: 10px;
-  background-color: #ff4690;
-}
-
-.text-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0px 5px;
+  .external-user-welcome-card-third-msg {
+    font-family: $vu-font;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: $vu-texto-suave;
+  }
 }
 </style>

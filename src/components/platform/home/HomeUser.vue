@@ -1,7 +1,7 @@
 <template>
   <div id="q-app" class="home-external-user">
     <q-page>
-      <div>
+      <div class="home-user-page">
         <ExternalUserWelcomeCard
           v-if="loadUserCard && !mobile && !loadingPlanData"
           :products="products"
@@ -15,38 +15,23 @@
           :isRetirementPlan="isRetirementPlan"
         />
         <div v-if="loadingPlanData" class="skeleton-container">
-          <q-skeleton height="200px" class="q-mb-md" />
+          <q-skeleton height="200px" />
         </div>
-        <div :class="{ row: !mobile }">
-          <UserCard
-            v-if="loadUserCard"
-            :class="{
-              'col-3': !mobile,
-              'col-12': mobile,
-              'q-mb-md': mobile,
-            }"
-            :products="products"
-            :interviewSimulator="interviewSimulator"
-            :isRetirementPlan="isRetirementPlan"
-            @open-mentoring-calendar="showMentoringCalendar = true"
-            @close-mentoring-calendar="showMentoringCalendar = false"
-          />
-          <div
-            :class="{
-              col: true,
-              'q-px-md': !mobile,
-              'q-px-sm': mobile,
-              'col-8': !mobile,
-              'col-12': mobile,
-            }"
-          >
-            <div
-              :class="{
-                'q-col-gutter-md': !mobile,
-                'q-col-gutter-lg': mobile,
-                'external-user-options': true,
-              }"
-            >
+        <div class="home-user-layout">
+          <section class="disponivel-agora">
+            <h2 class="home-user-section-title">Disponível agora</h2>
+            <UserCard
+              v-if="loadUserCard"
+              :products="products"
+              :interviewSimulator="interviewSimulator"
+              :isRetirementPlan="isRetirementPlan"
+              @open-mentoring-calendar="showMentoringCalendar = true"
+              @close-mentoring-calendar="showMentoringCalendar = false"
+            />
+          </section>
+          <div class="home-user-main">
+            <section class="agenda">
+              <h2 class="home-user-section-title">Agenda</h2>
               <Schedule
                 :homeType="'USER'"
                 ref="schedule"
@@ -57,62 +42,29 @@
                   @update-schedule="updateSchedule"
                 />
               </div>
-              <div
-                v-else
-                :class="{
-                  'q-col-gutter-md': !mobile,
-                  'q-col-gutter-lg': mobile,
-                  'external-user-options': true,
-                }"
-              >
-                <ExternalSurvey
-                  :class="{ 'col-12': true }"
-                  v-if="!surveyAnswered && !isRetirementPlan"
-                />
-                <div class="justify-around q-mb-sm">
-                  <q-card class="row external-user-card-container q-pa-sm">
-                    <ExternalUserInterviewSimulatorCard
-                      :class="{
-                        'col-6': !mobile,
-                        'col-12': mobile,
-                      }"
-                    />
-                    <ExternalUserMostCommonQuestions
-                      :class="{
-                        'col-6': !mobile,
-                        'col-12': mobile,
-                      }"
-                    />
-                  </q-card>
+            </section>
+            <section v-if="!showMentoringCalendar" class="apoio">
+              <h2 class="home-user-section-title">Apoio</h2>
+              <ExternalSurvey
+                v-if="!surveyAnswered && !isRetirementPlan"
+                class="apoio-survey"
+              />
+              <div class="apoio-grid">
+                <div class="apoio-cell apoio-cell--flush">
+                  <ExternalUserInterviewSimulatorCard />
                 </div>
-                <!--  <ExternalUserKitRealocationProCard
-                  v-if="!kitPro"
-                <ExternalUserKitRealocationProCard
-                  v-if="!kitPro && !isRetirementPlan"
-                  :class="{ 'col-12': true }"
-                /> -->
-                <ExternalUserIndividualMentorshipCard
-                  v-if="false"
-                  :class="{ 'col-12': true }"
-                />
-                <div class="justify-around q-mb-sm" v-if="!isRetirementPlan">
-                  <q-card class="row external-user-card-container q-pa-sm">
-                    <ExternalUserResumeCreatorCard
-                      :class="{
-                        'col-6': !mobile,
-                        'col-12': mobile,
-                      }"
-                    />
-                    <ExternalUserLinkedinCover
-                      :class="{
-                        'col-6': !mobile,
-                        'col-12': mobile,
-                      }"
-                    />
-                  </q-card>
+                <div class="apoio-cell">
+                  <ExternalUserMostCommonQuestions />
+                </div>
+                <div class="apoio-cell" v-if="!isRetirementPlan">
+                  <ExternalUserResumeCreatorCard />
+                </div>
+                <div class="apoio-cell" v-if="!isRetirementPlan">
+                  <ExternalUserLinkedinCover />
                 </div>
               </div>
-            </div>
+              <ExternalUserIndividualMentorshipCard v-if="false" />
+            </section>
           </div>
         </div>
       </div>
@@ -192,7 +144,8 @@ export default {
     Schedule,
   },
   mounted() {
-    this.mobile = window.mobileAndTabletCheck();
+    this.updateViewport();
+    window.addEventListener("resize", this.updateViewport);
 
     this.b2cUser = localStorage.getItem("companyId") ? true : false;
     this.surveyAnswered = localStorage.getItem("surveyAnswered") == "true";
@@ -219,6 +172,9 @@ export default {
         console.log(err);
         showError(err);
       });
+  },
+  beforeDestroy() {
+    window.removeEventListener("resize", this.updateViewport);
   },
   async created() {
     const filters = [
@@ -250,6 +206,13 @@ export default {
   },
   methods: {
     ...mapActions("users", ["setUserDates"]),
+    updateViewport() {
+      const byWidth = window.innerWidth <= 768;
+      const byUa =
+        typeof window.mobileAndTabletCheck === "function" &&
+        window.mobileAndTabletCheck();
+      this.mobile = byWidth || byUa;
+    },
     goUrl: function (url) {
       this.$router.push({ path: `${url}/${this.product.id}` });
     },
@@ -365,187 +328,254 @@ export default {
 </script>
 
 <style lang="scss">
-h2 {
-  font-size: 50px;
-  color: black;
-  text-align: center;
-}
-
-h2 span {
-  background-color: #16a085;
-  padding: 8px 30px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  border-radius: 25px;
-  line-height: 1.3;
-}
-
-h2 span:last-child {
-  border-radius: 0 0 25px 25px;
-  position: relative;
-}
-
-h2 span:last-child:before {
-  z-index: -1;
-  content: "";
-  position: absolute;
-  left: -30px;
-  top: -11px;
-  width: 50px;
-  height: 50px;
-  background-color: #16a085;
-  border-radius: 25px;
-  -webkit-mask-image: radial-gradient(
-    circle 1px at 0px 50px,
-    transparent 0,
-    transparent 30px,
-    black 21px
-  );
-  mask-image: radial-gradient(
-    circle 1px at 0px 50px,
-    transparent 0,
-    transparent 30px,
-    black 21px
-  );
-}
-
-h2 span:last-child:after {
-  z-index: -1;
-  content: "";
-  position: absolute;
-  right: -30px;
-  top: -11px;
-  width: 50px;
-  height: 50px;
-  background-color: #16a085;
-  border-radius: 25px;
-  -webkit-mask-image: radial-gradient(
-    circle 1px at 50px 50px,
-    transparent 0,
-    transparent 30px,
-    black 21px
-  );
-  mask-image: radial-gradient(
-    circle 1px at 50px 50px,
-    transparent 0,
-    transparent 30px,
-    black 21px
-  );
-}
+@import "../../../css/platform/visao-usuarios-tokens";
 
 .home-external-user {
+  min-height: 100%;
   height: 100%;
-}
+  font-family: $vu-font;
+  color: $vu-texto;
+  background: $vu-fundo;
+  box-sizing: border-box;
 
-.popup-recent-demission {
-  background-color: $prepara-me;
-  height: 45vh;
-  width: 60vw;
-  background-repeat: no-repeat;
-  background-size: contain;
-  display: flex;
-  flex-direction: row;
-
-  .container-img {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 50%;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
-  .container-img img {
-    height: 80%;
-    width: 80%;
-    object-fit: contain;
+  .home-user-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: $vu-page-pad;
   }
 
-  .container-info {
+  .external-user-welcome-card {
+    padding: 0;
+    margin: 0 0 $vu-space;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-user-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, $vu-sidebar-w) minmax(0, 1fr);
+    gap: $vu-space;
+    align-items: start;
+    padding: 0;
+    margin: 0;
+  }
+
+  .home-user-section-title {
+    @include vu-section-title;
+    margin-bottom: 12px;
+  }
+
+  .disponivel-agora,
+  .agenda,
+  .apoio {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .home-user-main {
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    gap: $vu-space;
+  }
+
+  .schedule {
+    margin-top: 0;
+  }
+
+  .schedule-container {
+    @include vu-card;
+    background: #fff;
+    padding: $vu-space;
+  }
+
+  .apoio-survey {
+    margin-bottom: $vu-space;
+    width: 100%;
+  }
+
+  .apoio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $vu-space;
+    align-items: stretch;
+  }
+
+  .apoio-cell {
+    @include vu-card;
+    background: #fff;
+    padding: $vu-space;
+    min-width: 0;
     height: 100%;
-    background-color: white;
-    width: 50%;
-    justify-content: center;
-    padding: 10px;
+    display: flex;
+    flex-direction: column;
 
-    .title {
-      font-weight: bold;
-      font-size: 1.8rem;
-      text-align: center;
-      width: 80%;
-      margin: 0 auto 0 auto;
-      background-color: $prepara-me;
-      border-radius: 20px;
-      margin-bottom: 20px;
+    &--flush {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      box-shadow: none;
     }
 
-    .sub-title {
-      font-weight: bold;
-      font-size: 1.1rem;
-      text-align: center;
-      width: 80%;
-      margin: 0 auto 0 auto;
+    > * {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
     }
 
-    .detail {
-      font-weight: bold;
-      font-size: 0.8rem;
-      text-align: center;
-      width: 80%;
-      margin: 0 auto 10px auto;
+    .q-ma-md,
+    .q-ma-sm,
+    .q-mt-sm,
+    .q-mb-sm {
+      margin: 0 !important;
     }
 
-    .buton {
+    .q-my-sm {
+      margin-top: 12px !important;
+      margin-bottom: 0 !important;
+    }
+
+    .row {
+      margin: 0;
+      width: 100%;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  .skeleton-container {
+    width: 100%;
+    padding: 0;
+    margin-bottom: $vu-space;
+  }
+
+  .popup-recent-demission {
+    background-color: $vu-verde;
+    height: 45vh;
+    width: 60vw;
+    display: flex;
+    flex-direction: row;
+
+    .container-img {
       display: flex;
       flex-direction: column;
+      height: 100%;
+      width: 50%;
       justify-content: center;
-      align-content: center;
-      font-weight: bold;
-      font-size: 1.3rem;
-      text-align: center;
-      width: 80%;
-      margin: 0 auto 0 auto;
-      background-color: $accent;
-      border-radius: 20px;
-      height: 8vh;
-      cursor: pointer;
-      user-select: none;
-    }
-  }
+      align-items: center;
+      padding: $vu-space;
 
-  @media screen and (max-width: 750px) {
-    .container-img {
-      height: auto;
-      width: 100%;
+      img {
+        height: 80%;
+        width: 80%;
+        object-fit: contain;
+      }
     }
+
     .container-info {
-      width: 100%;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background-color: #fff;
+      width: 50%;
+      justify-content: center;
+      padding: $vu-space;
+
+      .sub-title {
+        font-family: $vu-font;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-align: center;
+        width: 80%;
+        margin: 0 auto;
+        color: $vu-texto-forte;
+      }
+
+      .detail {
+        font-family: $vu-font;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
+        width: 80%;
+        margin: 0 auto 10px;
+        color: $vu-texto;
+      }
+
+      .buton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: $vu-font;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-align: center;
+        width: 80%;
+        margin: 0 auto;
+        background-color: $vu-azul;
+        color: #fff;
+        border-radius: 8px;
+        height: 8vh;
+        cursor: pointer;
+        user-select: none;
+      }
     }
   }
-}
 
-@media screen and (max-width: 750px) {
-  .popup-recent-demission {
-    height: 80vh;
-    flex-direction: column;
-    width: 90%;
+  @media screen and (max-width: $vu-bp-tablet) {
+    .home-user-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .disponivel-agora {
+      order: 1;
+    }
+
+    .home-user-main {
+      order: 2;
+    }
   }
-}
 
-.external-user-options {
-  display: flex;
-  flex-direction: column;
-}
+  @media screen and (max-width: $vu-bp-mobile) {
+    .home-user-page {
+      padding: 12px;
+    }
 
-.external-user-card-container {
-  border-radius: 15px;
-}
+    .apoio-grid {
+      grid-template-columns: 1fr;
+    }
 
-.skeleton-container {
-  width: 100%;
-  padding: 20px;
+    .apoio-cell {
+      padding: 14px;
+    }
+
+    .popup-recent-demission {
+      height: 80vh;
+      flex-direction: column;
+      width: 90%;
+
+      .container-img,
+      .container-info {
+        width: 100%;
+      }
+
+      .container-img {
+        height: auto;
+      }
+    }
+  }
 }
 </style>

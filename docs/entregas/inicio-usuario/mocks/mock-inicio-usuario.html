@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock — Início usuário (biscoito / recoloquei / empreendendo)</title>
+  <style>
+    :root {
+      --azul: #1a27b7;
+      --verde: #15aa7c;
+      --texto: #5b5b5b;
+      --fundo: #f5f6fa;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Montserrat, Nunito, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      padding: 24px;
+    }
+    .page { max-width: 920px; margin: 0 auto; }
+    h1 { color: var(--azul); font-size: 1.6rem; margin: 0 0 4px; }
+    .lead { margin: 0 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    button {
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+    }
+    button.primary { background: var(--verde); color: #fff; border-color: var(--verde); }
+    button.amber { color: var(--amber); border-color: #f59e0b; }
+    button:disabled { opacity: 0.7; cursor: not-allowed; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 4px rgba(0,0,0,.08);
+      margin-bottom: 16px;
+    }
+    .note { font-size: .85rem; color: #888; }
+    dialog { border: 0; border-radius: 12px; padding: 20px; max-width: 420px; }
+    dialog::backdrop { background: rgba(0,0,0,.35); }
+    .fortune {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 16px;
+      font-style: italic;
+      color: #78350f;
+    }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Olá, bem-vindo de volta</h1>
+    <p class="lead">O que você gostaria de fazer hoje?</p>
+    <div class="actions">
+      <button id="btnFortune" class="amber" type="button">Biscoito da Sorte</button>
+      <button id="btnJob" class="primary" type="button">Me Recoloquei</button>
+      <button id="btnBiz" type="button">Estou Empreendendo</button>
+    </div>
+    <div class="card">
+      <strong>Home existente continua abaixo</strong>
+      <p class="note">Disponível agora · Agenda · Apoio — fora deste mock (não reescrever nesta entrega).</p>
+    </div>
+  </div>
+
+  <dialog id="dlgFortune">
+    <h3>Biscoito da Sorte</h3>
+    <div class="fortune" id="fortuneText"></div>
+    <p class="note">Amanhã tem mais sorte</p>
+    <div class="row"><button type="button" onclick="dlgFortune.close()">Fechar</button></div>
+  </dialog>
+
+  <dialog id="dlgJob">
+    <h3 id="jobTitle">Que ótima notícia!</h3>
+    <div id="jobStepChoose">
+      <p>Como você quer compartilhar?</p>
+      <button type="button" onclick="showJobForm()">Informar empresa, cargo e setor</button>
+      <button type="button" onclick="confirmJob(false)">Prefiro não informar</button>
+      <button type="button" onclick="dlgJob.close()">Cliquei por engano</button>
+    </div>
+    <div id="jobStepForm" hidden>
+      <label>Empresa</label><input id="jobCompany" />
+      <label>Cargo</label><input id="jobRole" />
+      <label>Setor</label><input id="jobSector" />
+      <div class="row">
+        <button type="button" onclick="backJob()">Voltar</button>
+        <button class="primary" type="button" onclick="confirmJob(true)">Comemorar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlgBiz">
+    <h3>Estou empreendendo</h3>
+    <p class="note">Isso não marca como empregado, mas conta na métrica de retorno.</p>
+    <label>No que você está empreendendo?</label>
+    <textarea id="bizText" rows="3"></textarea>
+    <div class="row">
+      <button type="button" onclick="dlgBiz.close()">Cancelar</button>
+      <button class="primary" type="button" onclick="confirmBiz()">Comemorar</button>
+    </div>
+  </dialog>
+
+  <script>
+    const phrases = [
+      "A sorte favorece quem se prepara.",
+      "Você não precisa ver a escada inteira, apenas dar o próximo passo."
+    ];
+    let used = false;
+    const btnFortune = document.getElementById("btnFortune");
+    const dlgFortune = document.getElementById("dlgFortune");
+    const dlgJob = document.getElementById("dlgJob");
+    const dlgBiz = document.getElementById("dlgBiz");
+
+    btnFortune.onclick = () => {
+      if (used) return;
+      document.getElementById("fortuneText").textContent =
+        '"' + phrases[Math.floor(Math.random() * phrases.length)] + '"';
+      used = true;
+      btnFortune.disabled = true;
+      btnFortune.textContent = "Amanhã tem mais sorte";
+      dlgFortune.showModal();
+    };
+    document.getElementById("btnJob").onclick = () => {
+      document.getElementById("jobStepChoose").hidden = false;
+      document.getElementById("jobStepForm").hidden = true;
+      dlgJob.showModal();
+    };
+    document.getElementById("btnBiz").onclick = () => dlgBiz.showModal();
+
+    function showJobForm() {
+      document.getElementById("jobStepChoose").hidden = true;
+      document.getElementById("jobStepForm").hidden = false;
+    }
+    function backJob() {
+      document.getElementById("jobStepChoose").hidden = false;
+      document.getElementById("jobStepForm").hidden = true;
+    }
+    function confirmJob() {
+      dlgJob.close();
+      alert("Persistir REALOCATED + evento emprego (mock)");
+    }
+    function confirmBiz() {
+      const t = document.getElementById("bizText").value.trim();
+      if (!t) { alert("Descrição obrigatória"); return; }
+      dlgBiz.close();
+      alert("Persistir empreendimento SEM REALOCATED + evento métrica (mock)");
+    }
+  </script>
+</body>
+</html>

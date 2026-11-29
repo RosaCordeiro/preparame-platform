@@ -512,6 +512,21 @@
         </div>
       </div>
 
+      <div
+        v-if="hasReturnToWorkMetric"
+        class="box__two-columns"
+      >
+        <div class="box__two-columns-item">
+          <IconInfo label="Retorno ao trabalho (emprego + empreender)" />
+
+          <RowChartNoEmojiString
+            :title="'Sua Empresa'"
+            :data="returnToWorkDisplay"
+            :lessThanFive="lessThanFive"
+          />
+        </div>
+      </div>
+
       <div class="box__two-columns">
         <div class="box__two-columns-item">
           <IconInfo label="Cálculos da rescisão estão corretos?" />
@@ -731,12 +746,28 @@ export default {
       selectAllState: false,
       selectAllCity: false,
       realocatedCount: 0,
+      returnToWorkCount: null,
+      returnToWorkPercent: null,
       companyQuestions: [],
       isLoading: false,
     };
   },
   props: ["companyId"],
   computed: {
+    hasReturnToWorkMetric() {
+      return (
+        this.returnToWorkCount != null || this.returnToWorkPercent != null
+      );
+    },
+    returnToWorkDisplay() {
+      if (this.returnToWorkPercent != null && this.returnToWorkPercent !== "") {
+        return String(this.returnToWorkPercent);
+      }
+      if (this.returnToWorkCount != null) {
+        return String(this.returnToWorkCount);
+      }
+      return "";
+    },
     disableFilters() {
       return (
         this.companyId === "TUDO" ||
@@ -1317,6 +1348,16 @@ export default {
       this.shutDown = npsSurveyReport.shutDown;
       this.feelingMap = npsSurveyReport.feelingMap;
       this.realocatedCount = npsSurveyReport.realocatedCount;
+      this.returnToWorkCount =
+        npsSurveyReport.returnToWorkCount != null
+          ? npsSurveyReport.returnToWorkCount
+          : null;
+      this.returnToWorkPercent =
+        npsSurveyReport.returnToWorkPercent != null
+          ? npsSurveyReport.returnToWorkPercent
+          : npsSurveyReport.returnToWork != null
+          ? npsSurveyReport.returnToWork
+          : null;
 
       if (npsSurveyReport.lessThanFive) {
         this.nps = "Sem informações";

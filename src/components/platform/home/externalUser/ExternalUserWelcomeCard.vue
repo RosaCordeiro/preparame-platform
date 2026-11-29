@@ -2,39 +2,27 @@
   <div class="row external-user-welcome-card">
     <q-card class="row col-12 external-user-welcome-card-container q-pa-md">
       <q-card-section class="col-12 row external-user-welcome-card-header">
-        <div class="external-user-welcome-card-info col-9">
-          <div class="row">
-            <div class="external-user-welcome-card-first-msg">
-              Olá, {{ userName }}, aqui no Prepara.me, orientação de carreira é
-              pra todo mundo!
-            </div>
-            <div class="text-icon">&#128522;</div>
+        <div class="external-user-welcome-card-info col-12">
+          <div class="external-user-welcome-card-first-msg">
+            Olá, {{ userName }}
           </div>
-          <div class="external-user-welcome-card-second-msg q-mt-sm" v-if="!isRetirementPlan">
+          <div class="external-user-welcome-card-lead">
+            Aqui no Prepara.me, orientação de carreira é pra todo mundo.
+          </div>
+          <div
+            class="external-user-welcome-card-second-msg q-mt-sm"
+            v-if="!isRetirementPlan"
+          >
             É preciso de um final pra poder recomeçar, como é preciso cair pra
             poder se levantar. Nem sempre engatar a ré significa voltar.
           </div>
-          <div class="external-user-welcome-card-third-msg q-mt-sm" v-if="!isRetirementPlan">
+          <div
+            class="external-user-welcome-card-third-msg q-mt-sm"
+            v-if="!isRetirementPlan"
+          >
             Trecho da poesia Recomece, do Bráulio Bessa
           </div>
-        </div>
-        <div
-          v-show="false"
-          class="row external-user-welcome-card-fortune-cookie-container col-3 q-gutter-x-md"
-        >
-          <div
-            class="external-user-welcome-card-fortune-cookie-img col-5"
-          ></div>
-          <div
-            class="row external-user-welcome-card-fortune-cookie-btn-container col-6"
-          >
-            <q-btn
-              color="accent"
-              label="ABRIR BISCOITO DA SORTE"
-              class="col self-center"
-              size="md"
-            />
-          </div>
+          <HomeUserEngagementActions class="q-mt-md" />
         </div>
       </q-card-section>
     </q-card>
@@ -43,8 +31,12 @@
 
 <script>
 import { saveCrud } from "../../../general/crud/utils/saveCrud.js";
+import HomeUserEngagementActions from "../engagement/HomeUserEngagementActions.vue";
 
 export default {
+  components: {
+    HomeUserEngagementActions,
+  },
   props: ["products", "interviewSimulator", "isRetirementPlan"],
   data() {
     return {
@@ -108,75 +100,50 @@ export default {
 </script>
 
 <style lang="scss">
+@import "../../../../css/platform/visao-usuarios-tokens";
+
 .external-user-welcome-card {
   width: 100%;
-  max-width: 98vw;
-  padding: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
-}
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
 
-.external-user-welcome-card-container {
-  border-radius: 15px;
-  background: linear-gradient(90deg, #c4c7de 0%, #ebc6d5 100%);
-  overflow: hidden;
-}
-
-.external-user-welcome-card-first-msg {
-  font-weight: 700;
-  font-size: 2rem;
-  font-family: "Nunito";
-  font-style: normal;
-  background: linear-gradient(90deg, #1a27b7 0%, #ff4690 40%);
-  opacity: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  word-wrap: break-word;
-  line-height: 1.2;
-}
-
-@media screen and (max-width: 768px) {
-  .external-user-welcome-card {
-    padding: 10px;
+  .external-user-welcome-card-container.q-card {
+    @include vu-card;
+    border-left: 4px solid $vu-verde;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible;
   }
-  
+
   .external-user-welcome-card-first-msg {
-    font-size: 1.5rem;
+    font-family: $vu-font;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.25;
+    color: $vu-azul;
+    max-width: 100%;
   }
-  
-  .external-user-welcome-card-info {
-    width: 100% !important;
+
+  .external-user-welcome-card-lead {
+    @include vu-body;
+    margin-top: 6px;
+    font-weight: 600;
+    color: $vu-texto-forte;
+  }
+
+  .external-user-welcome-card-second-msg {
+    @include vu-body;
+    font-weight: 500;
+    max-width: 52rem;
+  }
+
+  .external-user-welcome-card-third-msg {
+    font-family: $vu-font;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: $vu-texto-suave;
   }
 }
 
-.external-user-welcome-card-second-msg {
-  font-weight: 700;
-  font-size: 1.2rem;
-  font-family: "Nunito";
-  font-style: normal;
-  color: $text-dark-grey;
-}
-
-.external-user-welcome-card-third-msg {
-  font-weight: 500;
-  font-size: 0.8rem;
-  font-family: "Nunito";
-  font-style: normal;
-  color: $text-dark-grey;
-}
-
-.external-user-welcome-card-fortune-cookie-img {
-  height: 125px;
-  width: 50%;
-  background-color: #ff4690;
-}
-
-.text-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0px 5px;
-}
 </style>

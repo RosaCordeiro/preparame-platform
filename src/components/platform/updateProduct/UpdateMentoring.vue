@@ -1,7 +1,6 @@
 <template>
   <q-page>
-    <Toolbar class="platform-toolbar" />
-    <MentoringExchange/>
+    <MentoringExchange />
   </q-page>
 </template>
 
@@ -9,20 +8,10 @@
 import MentoringExchange from "./MentoringExchange.vue";
 
 export default {
-  data() {
-    return {
-    };
-  },
   components: {
     MentoringExchange,
-    Toolbar: () => {
-      const component = window.mobileAndTabletCheck()
-        ? import("../toolbar/ToolbarMobile.vue")
-        : import("../toolbar/Toolbar.vue");
-      return component;
-    },
   },
-}
+};
 </script>
 
 <style lang="scss">

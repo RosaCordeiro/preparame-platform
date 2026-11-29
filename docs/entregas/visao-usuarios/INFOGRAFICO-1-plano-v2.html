@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infográfico do plano — Visão de usuários v2</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --verde: #15aa7c;
+      --ambar: #d97706;
+      --neutro: #7b8794;
+      --azul: #1a27b7;
+      --rosa: #ff4690;
+      --roxo: #5c31ac;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --out: #9b1c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .page { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(26,39,183,.08), rgba(255,70,144,.10) 45%, rgba(21,170,124,.12));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .pill.state { background: #fff7ed; color: var(--warn); border-color: #fed7aa; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; }
+    .lede { font-family: system-ui, sans-serif; color: var(--muted); margin: 0; max-width: 46rem; }
+    section { margin-top: 28px; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .card p, .card li { font-family: system-ui, sans-serif; font-size: 0.92rem; color: var(--muted); }
+    .card ol { margin: 0; padding-left: 1.2rem; }
+    .mark {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .mark.exists { background: #ecfdf5; color: var(--ok); }
+    .mark.todo { background: #eff6ff; color: var(--azul); }
+    .mark.out { background: #fef2f2; color: var(--out); }
+    .mark.risk { background: #fff7ed; color: var(--warn); }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .flow { grid-template-columns: 1fr; }
+      .arrow { display: none; }
+    }
+    .arrow {
+      align-self: center;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--verde);
+    }
+    .objs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .objs { grid-template-columns: 1fr; } }
+    .objs .num {
+      font-family: system-ui, sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 4px 0 8px;
+    }
+    .novo .num { color: var(--verde); }
+    .alt .num { color: var(--ambar); }
+    .nao .num { color: var(--neutro); }
+    .objs ul { margin: 0; padding-left: 1.1rem; font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); }
+    .mock {
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 16px;
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      font-family: system-ui, sans-serif;
+    }
+    .mock .row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+    @media (max-width: 720px) { .mock .row { grid-template-columns: 1fr; } }
+    .mock .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 0.8rem; }
+    .mock .box strong { display: block; margin-bottom: 4px; }
+    .decide {
+      margin-top: 32px;
+      border: 2px solid var(--azul);
+      border-radius: 18px;
+      padding: 20px;
+      background: #fff;
+    }
+    .decide h2 { border: 0; padding: 0; }
+    .decide ul { font-family: system-ui, sans-serif; color: var(--muted); }
+    .foot {
+      margin-top: 18px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--neutro);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="meta">
+        <span class="pill">Visão de usuários</span>
+        <span class="pill">Infográfico do plano</span>
+        <span class="pill">v2</span>
+        <span class="pill state">para aprovar</span>
+      </div>
+      <h1>Deixar a visão de usuários clara, prática e no visual do RH</h1>
+      <p class="lede">Home do ex-colaborador reorganizada, perfil pessoal utilizável e admin `/users` mais legível — sem mudar as funcionalidades.</p>
+    </header>
+
+    <section>
+      <h2>O que mudou nesta versão</h2>
+      <div class="card">
+        <p>Fechou lacunas da leitura zero-contexto: seções sem conflito de CTAs, inventário de arquivos, polish admin em 5 bullets, shape do save e wiring SCSS. Fonte: PACOTE-1-v2 + ARCH §13.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pedido</h2>
+      <div class="card">
+        <span class="mark exists">já existe a dor</span>
+        <p>Layout inconsistente, falta de padrão, pouca clareza do disponível e pouca praticidade para ex-colaboradores. Referência visual: painel do RH.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fluxo — hoje e depois</h2>
+      <div class="flow">
+        <div class="card">
+          <h3>Hoje</h3>
+          <ol>
+            <li>Home misturada (banners + cards + agenda).</li>
+            <li>Difícil ver o que pode fazer agora.</li>
+            <li>`/profile` existe, mas está vazio.</li>
+            <li>Admin `/users` funciona, visual denso.</li>
+          </ol>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <h3>Depois</h3>
+          <ol>
+            <li>Seções: Boas-vindas, Disponível agora (UserCard), Agenda, Apoio.</li>
+            <li>Mesmas ações, hierarquia clara (radius 12px).</li>
+            <li>Meu perfil com nome, e-mail e documento.</li>
+            <li>Admin: só os 5 bullets de polish.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>O que muda</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="mark todo">será feito</span>
+          <h3>Home ex-colaborador</h3>
+          <p>Reorganizar e reestilizar no padrão RH. Sem ação nova.</p>
+        </div>
+        <div class="card">
+          <span class="mark todo">será feito</span>
+          <h3>Meu perfil + toolbar</h3>
+          <p>Formulário dos 3 campos pessoais e link “Meu perfil”.</p>
+        </div>
+        <div class="card">
+          <span class="mark todo">será feito</span>
+          <h3>Admin usuários</h3>
+          <p>Só clareza visual. Mesmos filtros e campos.</p>
+        </div>
+        <div class="card">
+          <span class="mark out">fora de propósito</span>
+          <h3>Dashboard RH</h3>
+          <p>Não redesenhar — é a referência. Blocos desligados permanecem desligados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Banco de dados</h2>
+      <div class="card">
+        <h3>Não</h3>
+        <p>Sem DDL. Persistência na API já existente (`GET/POST /users`).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tecnologia e objetos</h2>
+      <div class="card" style="margin-bottom:12px">
+        <p><strong>Stack:</strong> Vue 2.6 + Quasar 1. Abordagem: refino in-place + perfil standalone.</p>
+      </div>
+      <div class="objs">
+        <div class="card novo">
+          <span class="mark todo">Novo</span>
+          <div class="num">~1</div>
+          <ul>
+            <li>Partial SCSS de tokens</li>
+          </ul>
+        </div>
+        <div class="card alt">
+          <span class="mark todo">Alterado</span>
+          <div class="num">~10</div>
+          <ul>
+            <li>HomeUser, UserCard, welcome, apoio</li>
+            <li>UserProfile, Toolbars</li>
+            <li>usersCrud (só visual)</li>
+          </ul>
+        </div>
+        <div class="card nao">
+          <span class="mark exists">Não tocado</span>
+          <div class="num">vários</div>
+          <ul>
+            <li>Dashboard RH</li>
+            <li>userTypes da rota</li>
+            <li>Kit Pro / mentoria desligada</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mock</h2>
+      <div class="mock">
+        <p style="margin-top:0">Arquivo: <code>docs/entregas/visao-usuarios/mocks/mock-home-user-e-perfil.html</code></p>
+        <div class="row">
+          <div class="box"><strong>Disponível agora</strong>Agendar · Simulador · Mentorias</div>
+          <div class="box"><strong>Agenda + Apoio</strong>Compromissos e materiais, com títulos de seção</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Riscos</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="mark risk">risco</span>
+          <h3>Shape do save na API</h3>
+          <p>Mitigação: carregar o usuário e reenviar o registro completo alterando só os 3 campos.</p>
+        </div>
+        <div class="card">
+          <span class="mark risk">risco</span>
+          <h3>Polish admin</h3>
+          <p>Diff precisa garantir que filtros e colunas não mudem de conjunto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="decide">
+      <h2>O que você decide</h2>
+      <p class="lede" style="margin-bottom:8px">Responda no chat (não neste arquivo):</p>
+      <ul>
+        <li><strong>Aprovar e implementar</strong></li>
+        <li><strong>Ajustar</strong></li>
+        <li><strong>Voltar para preparação</strong></li>
+      </ul>
+    </section>
+
+    <p class="foot">Fonte: PACOTE-1-v2.md · SPEC-001 · ARCH-001 v1.1 · estado: para aprovar</p>
+  </div>
+</body>
+</html>

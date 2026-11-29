@@ -284,4 +284,18 @@ export default {
 };
 </script>
 
-<style></style>
+<style lang="scss">
+@import "../../../css/platform/visao-usuarios-tokens";
+
+.user-crud {
+  padding: 16px 20px;
+  font-family: $vu-font;
+  color: $vu-texto;
+  background: $vu-fundo;
+  min-height: 100%;
+
+  .crud-title {
+    @include vu-section-title;
+  }
+}
+</style>

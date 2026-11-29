@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock — Visão do ex-colaborador (dados fictícios)</title>
+<style>
+:root{--primary:#15aa7c;--secondary:#1a27b7;--accent:#ff4690;--negative:#cc0101;--bg:#f5f6fa;--text:#454545;--grey:#888}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.note{background:#fff8e1;border-bottom:1px solid #f2c037;padding:8px 16px;font-size:13px}
+h2.sec{margin:28px 16px 8px;color:var(--secondary);font-size:18px}
+.frame{margin:0 16px 24px;border:1px solid #d9dbf1;border-radius:6px;overflow:hidden;background:var(--bg)}
+.app{display:flex;min-height:560px}
+.top{height:50px;background:#fff;display:flex;align-items:center;padding:0 12px;gap:12px;box-shadow:0 2px 4px rgba(0,0,0,.15);position:relative;z-index:2}
+.top .brand{font-weight:700;color:var(--secondary);text-decoration:underline dotted;cursor:pointer}
+.top .sp{flex:1}
+.top .perfil{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grey)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--secondary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.side{width:230px;background:#fff;border-right:1px solid #e0e0e0;padding:8px 0;flex:none}
+.side.mini{width:57px}
+.item{display:flex;align-items:center;gap:14px;padding:12px 18px;font-weight:700;font-size:14px;color:var(--text)}
+.item.on{background:linear-gradient(90deg,#d2d4ea,#d9dbf1);border-right:4px solid #c1c3d6;color:var(--secondary)}
+.item i{font-style:normal;width:20px;text-align:center}
+.mini .item span{display:none}
+.main{flex:1;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:20px}
+.card{background:#fff;border-radius:5px;padding:20px;box-shadow:0 4px 4px rgba(0,0,0,.25);margin-bottom:20px}
+.card h3{margin:0 0 12px;font-size:24px;font-weight:700;color:var(--secondary)}
+.card p{margin:0 0 12px;font-size:15px;line-height:1.4}
+.btn{display:inline-block;background:var(--secondary);color:#fff;border-radius:4px;padding:8px 16px;font-weight:700;font-size:14px}
+.btn.ghost{background:#fff;color:var(--secondary);border:1px solid var(--secondary)}
+.action{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #eee}
+.action:first-of-type{border-top:0;padding-top:0}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.dot.pend{background:var(--accent)}.dot.done{background:var(--primary)}.dot.info{background:var(--secondary)}
+.action b{display:block;font-size:15px}.action small{color:var(--grey);font-size:13px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;font-weight:700}
+.tag.pend{background:var(--accent)}.tag.done{background:var(--primary)}.tag.info{background:var(--secondary)}.tag.neg{background:var(--negative)}
+.empty{color:var(--grey);font-style:italic}
+.order{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #eee;font-size:14px}
+.order div small{display:block;color:var(--grey);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 16px;font-size:15px}
+.kv dt{color:var(--grey)}.kv dd{margin:0;font-weight:700}
+.phone{width:360px;max-width:100%}
+.phone .app{display:block;min-height:0}
+.phone .grid,.phone .row2{grid-template-columns:1fr}
+.legend{margin:0 16px;font-size:13px;color:var(--grey)}
+@media(max-width:800px){.grid,.row2{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Mock ilustrativo com dados fictícios. Mostra o padrão proposto na SPEC-1 (cartão, título 24px, cores de estado, menu de 5 itens). Não é a tela final pixel a pixel.</div>
+
+<h2 class="sec">1. Painel inicial (desktop) — menu expandido</h2>
+<div class="frame">
+ <div class="top"><span>☰</span><span class="brand">Prepara.me</span><span class="sp"></span><span class="perfil"><span class="avatar">MS</span> Perfil ▾</span></div>
+ <div class="app">
+  <div class="side">
+   <div class="item on"><i>⌂</i><span>Início</span></div>
+   <div class="item"><i>▣</i><span>Simulador de entrevistas</span></div>
+   <div class="item"><i>🛒</i><span>Meus pedidos</span></div>
+   <div class="item"><i>★</i><span>Conhecer serviços</span></div>
+   <div class="item"><i>☺</i><span>Meu perfil</span></div>
+  </div>
+  <div class="main">
+   <div class="card" style="background:linear-gradient(90deg,#fff,#fff)"><h3>Olá, Maria!</h3><p>A Empresa Exemplo e a Prepara.me estão com você nesta transição.</p></div>
+   <div class="grid">
+    <div>
+     <div class="card">
+      <h3>O que fazer agora</h3>
+      <div class="action"><span class="dot pend">!</span><div><b>Agendar mentoria individual</b><small>Você tem 1 sessão disponível</small></div></div>
+      <div class="action"><span class="dot done">✓</span><div><b>Revisão de currículo agendada</b><small>Agendamento realizado</small></div></div>
+      <div class="action"><span class="dot info">i</span><div><b>Calendário de mentorias coletivas</b><small>Veja os horários em grupo</small></div></div>
+      <div class="action"><span class="dot info">i</span><div><b>Dúvidas sobre o encerramento do contrato</b><small>Fale com a equipe</small></div></div>
+     </div>
+    </div>
+    <div>
+     <div class="card"><h3>Minha agenda</h3>
+       <div class="order" style="border-top:0"><div><small>Mentoria individual</small>Ter, 25/11 às 14:00</div><span class="tag info">Confirmada</span></div>
+       <p class="empty" style="margin-top:8px">Exemplo do estado vazio: “Você não tem compromissos agendados.”</p>
+     </div>
+     <div class="card"><h3>Avalie sua antiga empresa</h3><p>Sua opinião ajuda a melhorar a transição de outras pessoas.</p><span class="btn">Responder pesquisa</span></div>
+     <div class="row2">
+      <div class="card"><h3>Simulador de entrevistas</h3><p>Treine suas respostas com vídeos.</p><span class="btn">Acessar simulador</span></div>
+      <div class="card"><h3>Perguntas frequentes</h3><p>Prepare-se para processos seletivos.</p><span class="btn ghost">Baixar e-book</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<p class="legend">Cores de estado: rosa = pendente / ação; verde = concluído; azul = informação; vermelho = erro/expirado.</p>
+
+<h2 class="sec">2. Menu recolhido (desktop) — só ícones, com dica de texto ao passar o mouse</h2>
+<div class="frame"><div class="app" style="min-height:260px"><div class="side mini">
+ <div class="item on"><i>⌂</i><span>Início</span></div><div class="item"><i>▣</i><span>Simulador</span></div><div class="item"><i>🛒</i><span>Pedidos</span></div><div class="item"><i>★</i><span>Serviços</span></div><div class="item"><i>☺</i><span>Perfil</span></div></div>
+ <div class="main"><div class="card"><h3>Conteúdo</h3><p>Menu recolhido por padrão no desktop, como já ocorre hoje.</p></div></div></div></div>
+
+<h2 class="sec">3. Meu perfil (novo conteúdo; somente leitura)</h2>
+<div class="frame"><div class="main">
+ <div style="font-size:13px;color:var(--grey);margin-bottom:8px">Início › Meu perfil</div>
+ <div class="card" style="max-width:640px"><div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><span class="avatar" style="width:64px;height:64px;font-size:22px">MS</span><div><h3 style="margin:0">Maria Souza</h3><small style="color:var(--grey)">Ex-colaboradora</small></div></div>
+ <dl class="kv"><dt>E-mail</dt><dd>maria@exemplo.com</dd><dt>Empresa</dt><dd>Empresa Exemplo</dd><dt>Cliente desde</dt><dd>10/03/2026</dd><dt>Kit expira em</dt><dd>10/03/2027</dd></dl></div>
+</div></div>
+
+<h2 class="sec">4. Meus pedidos (status em português)</h2>
+<div class="frame"><div class="main"><div class="card"><h3>Meus pedidos</h3>
+ <div class="order" style="border-top:0"><div><small>Pedido</small>A1B2C3</div><div><small>Data</small>12/11/2026</div><div><small>Valor</small>R$ 199,00</div><span class="tag pend">Aguardando pagamento</span><span class="btn">Pagar</span></div>
+ <div class="order"><div><small>Pedido</small>D4E5F6</div><div><small>Data</small>02/10/2026</div><div><small>Valor</small>R$ 89,00</div><span class="tag done">Pago</span></div>
+ <div class="order"><div><small>Pedido</small>G7H8I9</div><div><small>Data</small>01/08/2026</div><div><small>Valor</small>R$ 49,00</div><span class="tag neg">Expirado</span></div>
+</div></div></div>
+
+<h2 class="sec">5. Painel no celular (menu fechado; abre pelo ☰)</h2>
+<div class="frame phone"><div class="top"><span>☰</span><span class="brand">Prepara.me</span><span class="sp"></span><span class="avatar">MS</span></div>
+ <div class="app"><div class="main">
+  <div class="card"><h3>Olá, Maria!</h3><p>A Empresa Exemplo e a Prepara.me estão com você.</p></div>
+  <div class="card"><h3>O que fazer agora</h3><div class="action"><span class="dot pend">!</span><div><b>Agendar mentoria individual</b><small>1 sessão disponível</small></div></div></div>
+  <div class="card"><h3>Minha agenda</h3><p class="empty">Você não tem compromissos agendados.</p></div>
+ </div></div></div>
+</body>
+</html>

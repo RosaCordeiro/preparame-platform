@@ -1,174 +1,114 @@
 <template>
-  <div class="row user-card q-mx-lg q-mb-md">
+  <div class="row user-card q-mb-md">
     <q-card class="row col-12 user-card-container q-py-md">
       <q-card-section class="col-12 user-card-profile-level-info">
-        <q-banner
-          v-if="!surveyAnswered && !isRetirementPlanProp"
-          rounded
-          class="q-ma-sm text-white bg-prepara-me-blue"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="Avalie sua antiga empresa"
-              class="col-12"
-              @click="goUrl(`survey`)"
-            />
-          </div>
-        </q-banner>
+        <div class="user-card-actions">
+          <button
+            v-if="!surveyAnswered && !isRetirementPlanProp"
+            type="button"
+            class="user-card-action user-card-action--primary"
+            @click="goUrl(`survey`)"
+          >
+            Avalie sua antiga empresa
+          </button>
 
-        <q-banner
-          rounded
-          class="q-ma-sm text-white bg-prepara-me-pink"
-          v-if="this.productsSchedulables.length > 0"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="PREENCHA SEUS OBJETIVOS PROFISSIONAIS"
-              class="col-12"
-              @click="goBlank(`https://forms.gle/jy5ymxH7X6j7Lr5Z7`)"
-            />
-          </div>
-        </q-banner>
+          <button
+            v-if="productsSchedulables.length > 0"
+            type="button"
+            class="user-card-action user-card-action--primary"
+            @click="goBlank(`https://forms.gle/jy5ymxH7X6j7Lr5Z7`)"
+          >
+            Preencha seus objetivos profissionais
+          </button>
 
-        <q-banner
-          rounded
-          class="q-ma-sm text-white"
-          style="background-color: #15aa7c"
-          v-if="
-            userId !== '757a3d7b-d07a-4971-ab36-d4714d955e9a' &&
-            userId !== '3b41ceb9-9466-42a4-b043-2e819194979c'
-          "
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="CALENDÁRIO DE MENTORIAS COLETIVAS"
-              class="col-12"
-              @click="$emit('open-mentoring-calendar')"
-            />
-          </div>
-        </q-banner>
+          <button
+            v-if="
+              userId !== '757a3d7b-d07a-4971-ab36-d4714d955e9a' &&
+              userId !== '3b41ceb9-9466-42a4-b043-2e819194979c'
+            "
+            type="button"
+            class="user-card-action user-card-action--primary"
+            @click="$emit('open-mentoring-calendar')"
+          >
+            Calendário de mentorias coletivas
+          </button>
 
-        <q-banner
-          v-if="simulator"
-          rounded
-          class="q-ma-sm text-white bg-prepara-me"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="Usar Simulador de Entrevistas"
-              class="col-12"
-              @click="goUrl(`interviewSimulatorPresentation`)"
-            />
-          </div>
-        </q-banner>
+          <button
+            v-if="simulator"
+            type="button"
+            class="user-card-action user-card-action--primary"
+            @click="goUrl(`interviewSimulatorPresentation`)"
+          >
+            Usar simulador de entrevistas
+          </button>
 
-        <q-banner
-          rounded
-          :class="{
-            'q-ma-sm': true,
-            'text-white': true,
-            'bg-green': product.scheduled,
-            'bg-prepara-me': !product.scheduled,
-          }"
-          v-for="(product, index) in productsSchedulables"
-          :key="index"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
+          <template v-for="(product, index) in productsSchedulables">
+            <button
               v-if="!product.scheduled"
-              flat
-              color="white"
-              :label="`Agendar ${product.name}`"
-              class="col-12 tooltip"
+              :key="'sched-' + index"
+              type="button"
+              class="user-card-action user-card-action--primary tooltip"
               @click="goUrl(`products/schedule/${product.id}`)"
             >
+              Agendar {{ product.name }}
               <span
                 class="tooltiptext"
                 v-if="product.name === 'Orientação de Carreira'"
                 ><img src="~assets/imgs/orientacao.png" alt=""
               /></span>
-            </q-btn>
-            <div v-else class="text-uppercase text-center text-weight-medium">
+              <span class="badge">{{ product.availableQuantity * 1 }}</span>
+            </button>
+            <div
+              v-else
+              :key="'done-' + index"
+              class="user-card-action user-card-action--done"
+            >
               Agendamento {{ product.name }} realizado
+              <span class="badge">{{ product.availableQuantity * 1 }}</span>
             </div>
+          </template>
 
-            <div class="badge">
-              {{ product.availableQuantity * 1 }}
-            </div>
+          <button
+            type="button"
+            class="user-card-action user-card-action--ghost"
+            @click="goUrl(`ProductList`)"
+          >
+            Conheça outros serviços
+          </button>
+
+          <button
+            type="button"
+            class="user-card-action user-card-action--ghost"
+            @click="goUrl(`mentoring/update`)"
+          >
+            Trocar algum dos seus serviços
+          </button>
+
+          <section
+            class="section__companyName"
+            v-if="showCompanySponsor"
+          >
+            <p>Mentoria coletiva é um patrocínio da:</p>
+            <img :src="companyNameSignInLogo" alt="" />
+          </section>
+
+          <button
+            v-if="
+              !laborRiskAlert && companyId != 'null' && !isRetirementPlanFinal
+            "
+            type="button"
+            class="user-card-action user-card-action--ghost"
+            @click="laborRiskAlertDialog = true"
+          >
+            Dúvidas sobre encerramento de contrato
+          </button>
+
+          <div class="terms">
+            Ver
+            <a @click="goUrl('PrivacyTerms')">Políticas de Privacidade</a>
+            e
+            <a @click="goUrl('UseTerms')">Termos de uso</a>
           </div>
-        </q-banner>
-
-        <q-banner rounded class="q-ma-sm text-white bg-prepara-me-blue">
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="Conheça outros serviços"
-              class="col-12"
-              @click="goUrl(`productList`)"
-            />
-          </div>
-        </q-banner>
-
-        <q-banner
-          rounded
-          class="q-ma-sm text-white"
-          style="background-color: #667998"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="GOSTARIA DE TROCAR ALGUM DOS SEUS SERVIÇOS? CLIQUE AQUI!"
-              class="col-12"
-              @click="goUrl(`mentoring/update`)"
-            />
-          </div>
-        </q-banner>
-
-        <section
-          class="section__companyName"
-          v-if="
-            companyNameSignIn !== '' &&
-            companyNameSignIn !== null &&
-            companyNameSignIn !== 'null'
-          "
-        >
-          <p>Mentoria Coletiva é um patrocínio da:</p>
-          <img :src="companyNameSignInLogo" alt="" />
-        </section>
-
-        <q-banner
-          v-if="
-            !laborRiskAlert && companyId != 'null' && !isRetirementPlanFinal
-          "
-          rounded
-          class="q-ma-sm text-white bg-negative"
-        >
-          <div class="user-card-banner-content row">
-            <q-btn
-              flat
-              color="white"
-              label="Tenho dúvidas sobre meu encerramento de contrato"
-              class="col-12"
-              @click="laborRiskAlertDialog = true"
-            />
-          </div>
-        </q-banner>
-
-        <div class="terms row q-pa-sm">
-          Ver
-          <a @click="goUrl('PrivacyTerms')">Políticas de Privacidade</a>
-          e
-          <a @click="goUrl('useTerms')">Termo de uso</a>
         </div>
       </q-card-section>
     </q-card>
@@ -260,6 +200,19 @@ export default {
         return this.isRetirementPlan === "true";
       }
       return false;
+    },
+
+    showCompanySponsor() {
+      const name = this.companyNameSignIn;
+      const logo = this.companyNameSignInLogo || "";
+      const hasName =
+        name && name !== "null" && String(name).trim() !== "";
+      const hasLogo =
+        logo &&
+        logo !== "null" &&
+        !String(logo).includes("undefined") &&
+        /^https?:\/\//i.test(logo);
+      return hasName && hasLogo;
     },
 
     isRetirementPlanComputed() {
@@ -411,163 +364,164 @@ export default {
 </script>
 
 <style lang="scss">
-.tooltip {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-}
+@import "../../../../css/platform/visao-usuarios-tokens";
 
-.tooltip .tooltiptext {
-  visibility: hidden;
-  width: 400px;
-  color: #fff;
-  text-align: center;
-  border-radius: 6px;
-  padding: 5px;
-  position: absolute;
-  z-index: 100;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.tooltip:hover .tooltiptext {
-  visibility: visible;
-  opacity: 1;
-}
-
-.tooltiptext img {
+.user-card {
   width: 100%;
-}
+  max-width: 100%;
+  margin: 0 !important;
 
-.user-card-container {
-  border-radius: 15px;
-}
+  .user-card-container.q-card {
+    @include vu-card;
+    width: 100%;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
 
-.user-card-picture {
-  height: 10vh;
-}
+  .user-card-profile-level-info.q-card__section--vert {
+    padding: 16px;
+    width: 100%;
+  }
 
-.user-card-picture > img {
-  height: 10vh;
-  border-radius: 50%;
-}
+  .user-card-actions {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
 
-.user-card-name {
-  font-weight: 700;
-  font-size: 1.5rem;
-}
+  .user-card-action {
+    position: relative;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-family: $vu-font;
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease;
+  }
 
-.user-card-access-profile {
-  cursor: pointer;
-}
+  .user-card-action--primary {
+    @include vu-btn-primary;
+    text-align: center;
+    border: 0;
+  }
 
-.user-card-profile-level-label {
-  font-weight: 200;
-  font-size: 1rem;
-  text-align: center;
-}
+  .user-card-action--ghost {
+    @include vu-btn-ghost;
+    text-align: left;
+  }
 
-.user-card-header.q-card__section--vert {
-  padding: 16px 16px 0 16px;
-}
+  .user-card-action--ghost:hover {
+    border-color: $vu-verde !important;
+    color: $vu-verde !important;
+  }
 
-.user-card-profile-level-info.q-card__section--vert {
-  padding: 0 16px;
-}
+  .user-card-action--done {
+    background: #f3fbf7;
+    color: $vu-verde;
+    border: 1px solid rgba(21, 170, 124, 0.25);
+    cursor: default;
+    font-size: 0.85rem;
+    text-align: center;
+  }
 
-.user-card-profile-level-progress-percent {
-  text-align: center;
-}
+  .tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
 
-.user-card-profile-level-progress-percent {
-  line-height: 20px;
-}
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: min(400px, 70vw);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 100;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
 
-.user-card-profile-level-info {
-  width: 100%;
-}
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+  }
 
-.user-card-charts-profile-complete {
-  height: auto;
-}
+  .tooltiptext img {
+    width: 100%;
+  }
 
-.user-card-charts-profile-complete-chart {
-  border-radius: 5px;
-}
+  .section__companyName {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0 4px;
+    padding: 12px;
+    border: 1px dashed $vu-borda;
+    border-radius: $vu-card-radius;
 
-.echarts {
-  width: 100%;
-  height: 100%;
-}
+    > p {
+      font-family: $vu-font;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      text-align: center;
+      width: 100%;
+      color: $vu-texto;
+    }
 
-.user-card-charts-profile-complete-chart-title {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  padding: 10px 5px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: $back-dis;
-}
+    > img {
+      width: 100%;
+      max-width: 180px;
+    }
+  }
 
-.section__companyName {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  flex-direction: column;
-}
+  .terms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-family: $vu-font;
+    font-size: 0.8rem;
+    color: $vu-texto;
+    margin-top: 8px;
 
-.section__companyName > p {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 10px;
-  text-align: center;
-  width: 100%;
-  max-width: 250px;
-}
+    a {
+      color: $vu-azul;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
 
-.section__companyName > img {
-  width: 100%;
-  max-width: 250px;
-}
-
-.terms {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1rem;
-}
-
-.terms a {
-  color: #667998;
-  cursor: pointer;
-  margin-left: 3px;
-  margin-right: 3px;
-}
-
-.user-card-banner-content {
-  position: relative;
-}
-
-.badge {
-  position: absolute;
-  top: -4px;
-  right: -12px;
-  border-radius: 50%;
-  background-color: #fff;
-  color: #1a27b7;
-  font-size: 0.7rem;
-  padding: 5px;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: bold;
-  z-index: 100;
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border-radius: 999px;
+    background-color: rgba(21, 170, 124, 0.12);
+    color: $vu-verde;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    z-index: 2;
+    border: 0;
+  }
 }
 </style>

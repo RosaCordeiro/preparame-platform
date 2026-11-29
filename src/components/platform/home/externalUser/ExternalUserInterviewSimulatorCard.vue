@@ -1,12 +1,43 @@
 <template>
-  <div>
-    <div v-if="expired" class="bg-negative text-white">
-      <div>
-        O uso do Simulador de Entrevista está expirado. Caso necessite contrate
-        mais dias para continuar seu uso.
+  <div class="simulator-card-root">
+    <div class="simulator-card-body">
+      <div class="external-user-interview-simulator-card-title">
+        SIMULADOR DE ENTREVISTA
+      </div>
+      <div class="row col-12 simulator-card-content">
+        <div class="col-9">
+          Simule uma entrevista com perguntas reais que você encontrará em suas
+          próximas entrevistas.
+          <div>
+            <b><br />Perca o medo e aumente sua confiança!</b>
+          </div>
+          <div class="q-my-sm">
+            <q-btn
+              color="secondary"
+              label="ACESSAR SIMULADOR"
+              @click="goURL()"
+              :disable="expired"
+            />
+          </div>
+        </div>
+        <img
+          class="external-user-interview-simulator-card-img col-3"
+          src="./../../../../assets/imgs/mentorshipGirl.png"
+        />
       </div>
     </div>
-    <div v-else-if="expiring" class="bg-prepara-me-expiring text-white">
+
+    <div
+      v-if="expired"
+      class="simulator-alert simulator-alert--expired"
+    >
+      O uso do Simulador de Entrevista está expirado. Caso necessite contrate
+      mais dias para continuar seu uso.
+    </div>
+    <div
+      v-else-if="expiring"
+      class="simulator-alert simulator-alert--expiring"
+    >
       <div v-if="daysToExpireUse > 0">
         {{
           `Faltam ${daysToExpireUse.toFixed(
@@ -20,48 +51,6 @@
             0
           )} dia(s) para o período de teste do seu Simulador de Entrevistas finalizar.`
         }}
-      </div>
-    </div>
-    <div>
-      <div class="q-ma-md">
-        <div class="external-user-most-common-questions-card-title">
-          SIMULADOR DE ENTREVISTA
-        </div>
-        <div class="row col-12">
-          <div class="q-mt-sm col-9">
-            Simule uma entrevista com perguntas reais que você encontrará em
-            suas próximas entrevistas.
-            <div>
-              <b><br />Perca o medo e aumente sua confiança!</b>
-            </div>
-            <div v-if="!mobile" class="q-my-sm">
-              <q-btn
-                color="secondary"
-                label="ACESSAR SIMULADOR"
-                @click="goURL()"
-                :disable="expired"
-              />
-            </div>
-            <div v-if="mobile" class="q-my-sm">
-              <q-btn
-                color="secondary"
-                label="ACESSAR SIMULADOR"
-                @click="goURL()"
-                :disable="expired"
-              />
-            </div>
-          </div>
-          <img
-            v-if="!mobile"
-            class="external-user-most-common-questions-card-img col-3"
-            src="./../../../../assets/imgs/mentorshipGirl.png"
-          />
-          <img
-            v-if="mobile"
-            class="external-user-most-common-questions-card-img col-3"
-            src="./../../../../assets/imgs/mentorshipGirl.png"
-          />
-        </div>
       </div>
     </div>
   </div>
@@ -121,20 +110,60 @@ export default {
 };
 </script>
 
-<style>
-.external-user-interview-simulator-card-title {
-  font-weight: 700;
-  font-size: 1.5rem;
-  font-family: "Nunito";
-  font-style: normal;
-  background: linear-gradient(90deg, #1a27b7 0%, #ff4690 40%);
-  opacity: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+<style lang="scss">
+@import "../../../../css/platform/visao-usuarios-tokens";
+
+.simulator-card-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
 }
 
-.external-user-interview-simulator-card-img {
+.simulator-card-body {
+  @include vu-card;
+  background: #fff;
+  padding: $vu-space;
+  flex: 1 1 auto;
+}
+
+.external-user-interview-simulator-card-title,
+.external-user-most-common-questions-card-title,
+.external-user-linkedin-cover-card-title {
+  @include vu-card-title;
+}
+
+.simulator-card-content {
+  margin-top: 8px;
+  align-items: center;
+}
+
+.external-user-interview-simulator-card-img,
+.external-user-most-common-questions-card-img,
+.external-user-linkedin-cover-card-img {
   height: 100px;
+  object-fit: contain;
+}
+
+.simulator-alert {
+  border-radius: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  font-family: $vu-font;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.simulator-alert--expired {
+  background: #f7f8fa;
+  color: $vu-texto;
+  border: 1px solid $vu-borda;
+}
+
+.simulator-alert--expiring {
+  background: #fff8ef;
+  color: #8a5a00;
+  border: 1px solid #f0dfc0;
 }
 </style>

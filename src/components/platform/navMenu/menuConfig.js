@@ -67,6 +67,11 @@ export const menuByUserType = {
             label: "Materiais Gratuitos",
             url: "materials",
           },
+          {
+            icon: "mdi-cookie",
+            label: "Frases do Biscoito",
+            url: "fortune-cookie-phrases",
+          },
         ],
       },
       {

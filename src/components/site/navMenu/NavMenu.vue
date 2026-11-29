@@ -42,7 +42,7 @@
       stretch
       flat
       :label="mobile ? 'Acessar' : 'Acessar plataforma'"
-      to="/login"
+      :to="platformAccessPath"
       no-caps
       class="nav-menu-item-name"
     />
@@ -64,6 +64,11 @@ export default {
   },
   components: {
     NavMenuItem,
+  },
+  computed: {
+    platformAccessPath() {
+      return localStorage.getItem("token") ? "/platform" : "/login";
+    },
   },
   mounted() {
     this.mobile = window.mobileAndTabletCheck();

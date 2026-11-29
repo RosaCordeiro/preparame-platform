@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock — Home USER e Perfil (SPEC-001)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde: #15aa7c;
+      --roxo: #5c31ac;
+      --azul: #1a27b7;
+      --rosa: #ff4690;
+      --texto: #5b5b5b;
+      --card-radius: 12px;
+      --shadow: 0 4px 4px rgba(0,0,0,.15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      background: #f3f5f7;
+      color: var(--texto);
+    }
+    header.app {
+      background: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    header.app .brand {
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--azul), var(--rosa));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tabs { display: flex; gap: 8px; padding: 16px 20px 0; }
+    .tabs button {
+      border: 0;
+      background: #fff;
+      padding: 10px 16px;
+      border-radius: 8px 8px 0 0;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .tabs button.active { background: var(--verde); color: #fff; }
+    .panel { display: none; padding: 20px; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: #222;
+    }
+    .welcome {
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(92,49,172,.08), rgba(22,171,125,.12));
+    }
+    .actions { display: grid; gap: 12px; }
+    .action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: rgba(21,170,124,.12);
+      border: 1px solid rgba(21,170,124,.35);
+      font-weight: 600;
+      color: #0f6b4d;
+    }
+    .action.secondary { background: #f7f7fb; border-color: #ddd; color: var(--texto); }
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--verde);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin: 0 0 10px;
+      color: #333;
+    }
+    .agenda-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .agenda-item:last-child { border-bottom: 0; }
+    form.profile label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 12px 0 6px;
+    }
+    form.profile input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .btn {
+      margin-top: 20px;
+      background: var(--verde);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .note {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #777;
+    }
+    .legend {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .legend span {
+      font-size: 0.75rem; padding: 4px 8px; border-radius: 6px; background: #e8e8e8;
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="brand">Prepara.me</div>
+    <div>Ana Silva · <strong>Meu perfil</strong> · Sair</div>
+  </header>
+
+  <div class="tabs">
+    <button class="active" type="button" data-tab="home">Home ex-colaborador</button>
+    <button type="button" data-tab="profile">Meu perfil</button>
+  </div>
+
+  <section id="home" class="panel active">
+    <div class="legend">
+      <span>Mock SPEC-001</span>
+      <span>Dados fictícios</span>
+      <span>Mesmas ações de hoje, nova hierarquia</span>
+    </div>
+    <div class="card welcome">
+      <h2>Olá, Ana</h2>
+      <p>Aqui está o que você pode fazer agora na sua jornada de recolocação.</p>
+    </div>
+    <div class="grid">
+      <aside class="card">
+        <div class="section-title">Disponível agora</div>
+        <div class="actions">
+          <div class="action">Agendar Orientação de Carreira <span class="chip">Ação</span></div>
+          <div class="action">Simulador de entrevistas <span class="chip">Ação</span></div>
+          <div class="action secondary">Calendário de mentorias coletivas</div>
+          <div class="action secondary">Avaliar antiga empresa</div>
+        </div>
+      </aside>
+      <main>
+        <div class="card" style="margin-bottom:20px">
+          <div class="section-title">Agenda</div>
+          <div class="agenda-item"><strong>Mentoria individual</strong><br />Qui 28/11 · 15:00</div>
+          <div class="agenda-item"><strong>Entrega revisão de LinkedIn</strong><br />Prazo em 5 dias</div>
+        </div>
+        <div class="card">
+          <div class="section-title">Apoio</div>
+          <div class="actions">
+            <div class="action secondary">Perguntas frequentes em entrevistas</div>
+            <div class="action secondary">Construtor de currículo</div>
+            <div class="action secondary">Capa LinkedIn</div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <p class="note">Fora deste mock (permanecem desligados como hoje): Kit Pro comentado e mentoria individual com v-if false.</p>
+  </section>
+
+  <section id="profile" class="panel">
+    <div class="card" style="max-width:520px">
+      <h2>Meu perfil</h2>
+      <p>Atualize apenas seus dados pessoais. Tipo de conta e vínculos administrativos não aparecem aqui.</p>
+      <form class="profile" onsubmit="return false">
+        <label>Nome</label>
+        <input value="Ana Silva" />
+        <label>E-mail</label>
+        <input value="ana.silva@email.com" />
+        <label>Documento</label>
+        <input value="123.456.789-00" />
+        <button class="btn" type="button">Salvar</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('.tabs button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

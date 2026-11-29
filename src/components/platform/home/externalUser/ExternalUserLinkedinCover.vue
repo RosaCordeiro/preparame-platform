@@ -62,21 +62,18 @@ export default {
 };
 </script>
 
-<style>
-.external-user-linkedin-cover-card-title {
-  font-weight: 700;
-  font-size: 1.5rem;
-  font-family: "Nunito";
-  font-style: normal;
-  background: linear-gradient(90deg, #1a27b7 0%, #ff4690 40%);
-  opacity: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+<style lang="scss">
+@import "../../../../css/platform/visao-usuarios-tokens";
+
+.external-user-linkedin-cover-card-title,
+.external-user-most-common-questions-card-title {
+  @include vu-card-title;
 }
 
-.external-user-linkedin-cover-card-img {
+.external-user-linkedin-cover-card-img,
+.external-user-most-common-questions-card-img {
   height: 100px;
   margin: 10px auto;
+  object-fit: contain;
 }
 </style>

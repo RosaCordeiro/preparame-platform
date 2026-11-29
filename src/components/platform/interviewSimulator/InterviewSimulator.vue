@@ -1,6 +1,35 @@
 <template>
+  <div>
+  <div v-if="expired" class="interview-simulator-empty">
+    <Breadcrumbs :breadcrumbs="breadcrumbs" />
+    <q-card flat bordered class="interview-simulator-empty-card q-pa-md">
+      <div class="interview-simulator-empty-title">
+        Simulador indisponível
+      </div>
+      <p class="interview-simulator-empty-text">
+        O uso do Simulador de Entrevista está expirado. Caso necessite,
+        contrate mais dias para continuar seu uso.
+      </p>
+      <div class="interview-simulator-empty-actions">
+        <q-btn
+          unelevated
+          no-caps
+          color="secondary"
+          label="Voltar para a apresentação"
+          @click="goToPresentation()"
+        />
+        <q-btn
+          flat
+          no-caps
+          color="primary"
+          label="Ir para o início"
+          @click="goHome()"
+        />
+      </div>
+    </q-card>
+  </div>
   <div
-    v-if="simulatorVideos.length > 0 && !expired"
+    v-else-if="simulatorVideos.length > 0"
     :class="{ 'interview-simulator': true, column: !mobile }"
   >
     <Breadcrumbs :breadcrumbs="breadcrumbs" />
@@ -166,6 +195,22 @@
 
     <InterviewDialog ref="modal" />
   </div>
+  <div v-else class="interview-simulator-empty">
+    <Breadcrumbs :breadcrumbs="breadcrumbs" />
+    <q-card flat bordered class="interview-simulator-empty-card q-pa-md">
+      <div class="interview-simulator-empty-title">Carregando simulador...</div>
+      <div class="interview-simulator-empty-actions">
+        <q-btn
+          flat
+          no-caps
+          color="primary"
+          label="Ir para o início"
+          @click="goHome()"
+        />
+      </div>
+    </q-card>
+  </div>
+  </div>
 </template>
 
 <script>
@@ -197,7 +242,7 @@ export default {
       breadcrumbs: [
         {
           title: "Apresentação do Simulador de Entrevistas",
-          to: "interviewSimulatorPresentation",
+          to: "/interviewSimulatorPresentation",
         },
         {
           title: "Simulador de Entrevistas",
@@ -216,6 +261,33 @@ export default {
     },
   },
   methods: {
+    goHome: function () {
+      this.$router.push({ path: "/platform" });
+    },
+    goToPresentation: function () {
+      this.$router.push({ path: "/interviewSimulatorPresentation" });
+    },
+    checkExpiration: function () {
+      this.daysToExpirePeriodTest =
+        ((new Date() - new Date(localStorage.getItem("periodTest"))) /
+          1000 /
+          60 /
+          60 /
+          24) *
+        -1;
+
+      this.daysToExpireUse =
+        ((new Date() - new Date(localStorage.getItem("expiresDate"))) /
+          1000 /
+          60 /
+          60 /
+          24) *
+        -1;
+
+      if (!(this.daysToExpireUse > 0) && !(this.daysToExpirePeriodTest > 0)) {
+        this.expired = true;
+      }
+    },
     showTipDialog: function () {
       this.pauseVideo();
 
@@ -401,30 +473,19 @@ export default {
     },
   },
   async created() {
+    this.mobile = window.mobileAndTabletCheck();
+    this.checkExpiration();
+
+    if (this.expired) {
+      return;
+    }
+
     await this.loadGroupVideos();
     this.loadVideos();
   },
   mounted() {
-    this.mobile = window.mobileAndTabletCheck();
-
-    this.daysToExpirePeriodTest =
-      ((new Date() - new Date(localStorage.getItem("periodTest"))) /
-        1000 /
-        60 /
-        60 /
-        24) *
-      -1;
-
-    this.daysToExpireUse =
-      ((new Date() - new Date(localStorage.getItem("expiresDate"))) /
-        1000 /
-        60 /
-        60 /
-        24) *
-      -1;
-
-    if (!(this.daysToExpireUse > 0) && !(this.daysToExpirePeriodTest > 0)) {
-      this.expired = true;
+    if (this.expired) {
+      return;
     }
 
     this.initiateWebCam();
@@ -434,6 +495,33 @@ export default {
 </script>
 
 <style lang="scss">
+.interview-simulator-empty {
+  padding: 16px 24px 32px;
+}
+
+.interview-simulator-empty-card {
+  max-width: 640px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.interview-simulator-empty-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.interview-simulator-empty-text {
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.interview-simulator-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .interview-simulator {
   height: 94vh;
   padding: 0 40px 0 40px;

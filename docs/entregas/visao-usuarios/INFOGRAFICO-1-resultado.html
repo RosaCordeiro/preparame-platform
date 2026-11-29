@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infográfico do resultado — Visão de usuários</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --verde: #15aa7c;
+      --ambar: #d97706;
+      --neutro: #7b8794;
+      --azul: #1a27b7;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --out: #9b1c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .page { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(26,39,183,.08), rgba(21,170,124,.12));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .pill.state { background: #ecfdf5; color: var(--ok); border-color: #a7f3d0; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; }
+    .lede { font-family: system-ui, sans-serif; color: var(--muted); margin: 0; max-width: 46rem; }
+    section { margin-top: 28px; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .card p, .card li { font-family: system-ui, sans-serif; font-size: 0.92rem; color: var(--muted); }
+    .card ul, .card ol { margin: 0; padding-left: 1.2rem; }
+    .mark {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .mark.ok { background: #ecfdf5; color: var(--ok); }
+    .mark.done { background: #eff6ff; color: var(--azul); }
+    .mark.out { background: #fef2f2; color: var(--out); }
+    .mark.risk { background: #fff7ed; color: var(--warn); }
+    .objs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .objs { grid-template-columns: 1fr 1fr; } }
+    .objs .num {
+      font-family: system-ui, sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 4px 0 8px;
+      color: var(--verde);
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .flow { grid-template-columns: 1fr; }
+      .arrow { display: none; }
+    }
+    .arrow {
+      align-self: center;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--verde);
+    }
+    .decide {
+      margin-top: 32px;
+      border: 2px solid var(--azul);
+      border-radius: 18px;
+      padding: 20px;
+      background: #fff;
+    }
+    .decide h2 { border: 0; padding: 0; }
+    .decide ul { font-family: system-ui, sans-serif; color: var(--muted); }
+    .foot {
+      margin-top: 18px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--neutro);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="meta">
+        <span class="pill">Visão de usuários</span>
+        <span class="pill">Infográfico do resultado</span>
+        <span class="pill">v1</span>
+        <span class="pill state">para validar</span>
+      </div>
+      <h1>Entrega pronta para validar: home clean, perfil útil e idas/voltas estáveis</h1>
+      <p class="lede">O prometido no plano foi implementado, smoke visual passou, e os bugs de navegação encontrados no browser foram corrigidos.</p>
+    </header>
+
+    <section>
+      <h2>Prometido × entregue</h2>
+      <div class="flow">
+        <div class="card">
+          <h3>Plano (PACOTE-1-v2)</h3>
+          <ol>
+            <li>Home USER com seções claras no visual RH</li>
+            <li>Meu perfil (nome, e-mail, documento)</li>
+            <li>Toolbar com link Meu perfil</li>
+            <li>Polish visual admin `/users`</li>
+            <li>Sem mudar funcionalidades</li>
+          </ol>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <h3>Resultado</h3>
+          <ol>
+            <li>Home com tokens, grid estável, mobile e cards alinhados</li>
+            <li>`UserProfile` completo + breadcrumb Início</li>
+            <li>Item Meu perfil + clique no título Prepara.me → home</li>
+            <li>CRUD users com tipografia/agrupamento</li>
+            <li>Extras: navegação e simulador expirado corrigidos no smoke</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Números</h2>
+      <div class="objs">
+        <div class="card">
+          <span class="mark ok">VAL</span>
+          <div class="num">6</div>
+          <p>PASS estático (débito auto front documentado)</p>
+        </div>
+        <div class="card">
+          <span class="mark ok">lint</span>
+          <div class="num">0</div>
+          <p>erros ESLint nos arquivos da entrega</p>
+        </div>
+        <div class="card">
+          <span class="mark ok">review</span>
+          <div class="num">0</div>
+          <p>bloqueantes em código e testes</p>
+        </div>
+        <div class="card">
+          <span class="mark done">smoke</span>
+          <div class="num">OK</div>
+          <p>visual + navegação aprovados no browser</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Antes × depois (visual / UX)</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="mark risk">antes</span>
+          <h3>Home</h3>
+          <ul>
+            <li>CSS legado (`h2` 50px) + tokens misturados</li>
+            <li>Margens e cards desalinhados</li>
+            <li>Mobile frágil no resize</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="mark ok">depois</span>
+          <h3>Home</h3>
+          <ul>
+            <li>Tokens RH (Montserrat, verde CTA, cards brancos)</li>
+            <li>Grid com gap único + apoio 2×2</li>
+            <li>Resize escuta viewport ≤768</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="mark risk">antes</span>
+          <h3>Navegação</h3>
+          <ul>
+            <li>Toolbar duplicada em trocar serviços</li>
+            <li>“Acessar plataforma” voltava via login</li>
+            <li>Simulador expirado = tela vazia</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="mark ok">depois</span>
+          <h3>Navegação</h3>
+          <ul>
+            <li>Uma toolbar só</li>
+            <li>Com token → `/platform` direto</li>
+            <li>Empty state + voltar / início</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>O que ficou de fora</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="mark out">fora</span>
+          <h3>Suite Jest/Cypress</h3>
+          <p>O projeto não tem specs Vue; `yarn test` é placeholder. Débito documentado.</p>
+        </div>
+        <div class="card">
+          <span class="mark risk">débito</span>
+          <h3>VAL-03 runtime</h3>
+          <p>Save de perfil + nome na toolbar em homolog/API real — smoke do usuário.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Como testar agora</h2>
+      <div class="card">
+        <ol>
+          <li>Front: `http://localhost:8080` · API: `:3334`</li>
+          <li>Login rápido: colaborador (`Teste@123`) e admin</li>
+          <li>Home: seções, resize mobile, cards de Apoio</li>
+          <li>Perfil: editar nome → salvar → ver toolbar</li>
+          <li>Idas/voltas: ProductList → Acessar plataforma; Trocar serviços; Início no breadcrumb; título Prepara.me</li>
+        </ol>
+        <p>Roteiro detalhado: <code>docs/entregas/visao-usuarios/ROTEIRO-SMOKE-1.md</code></p>
+      </div>
+    </section>
+
+    <div class="decide">
+      <h2>O que você decide</h2>
+      <ul>
+        <li>Abrir um <strong>chat novo</strong>, colar o briefing e validar com contexto zerado.</li>
+        <li>Se achar problema: lista curta neste chat (`FALHA: tela — o que vi`).</li>
+        <li>Se bater com o esperado: diga que o resultado está <strong>aprovado</strong> para documentar e encerrar.</li>
+      </ul>
+    </div>
+
+    <p class="foot">
+      Fonte: PACOTE-1-v2 · REVIEW-1-codigo · REVIEW-1-testes · EVIDENCIA-TESTES-1 · smoke 2026-11-23 ·
+      branch <code>feat/visao-usuarios-ex-colaborador</code>
+    </p>
+  </div>
+</body>
+</html>
