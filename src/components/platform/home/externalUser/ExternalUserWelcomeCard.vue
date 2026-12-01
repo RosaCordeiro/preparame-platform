@@ -110,26 +110,29 @@ export default {
 
   .external-user-welcome-card-container.q-card {
     @include vu-card;
-    border-left: 4px solid $vu-verde;
+    border-radius: 16px !important;
+    border: 1px solid $vu-borda !important;
+    border-left: 4px solid $vu-verde !important;
     background: #fff !important;
-    box-shadow: none !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
     overflow: visible;
   }
 
   .external-user-welcome-card-first-msg {
     font-family: $vu-font;
     font-weight: 700;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    line-height: 1.25;
-    color: $vu-azul;
+    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: $vu-texto-forte;
     max-width: 100%;
   }
 
   .external-user-welcome-card-lead {
     @include vu-body;
     margin-top: 6px;
-    font-weight: 600;
-    color: $vu-texto-forte;
+    font-weight: 500;
+    color: $vu-texto-suave;
   }
 
   .external-user-welcome-card-second-msg {

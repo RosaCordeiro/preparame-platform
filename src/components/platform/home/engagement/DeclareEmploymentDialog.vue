@@ -233,26 +233,43 @@ export default {
   position: relative;
   overflow: hidden;
   font-family: $vu-font;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12) !important;
 
   &__title {
     font-weight: 700;
-    font-size: 1.15rem;
-    color: $vu-azul;
+    font-size: 1.25rem;
+    color: $vu-texto-forte;
+    letter-spacing: -0.02em;
   }
 
   &__lead {
-    @include vu-body;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: $vu-texto-suave;
   }
 
   &__stack {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+
+    .q-btn {
+      border-radius: 12px !important;
+      min-height: 48px !important;
+      justify-content: flex-start !important;
+      padding-left: 14px !important;
+      font-weight: 600 !important;
+      text-transform: none !important;
+    }
   }
 
   &__primary {
-    @include vu-btn-primary;
+    background: $vu-verde !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
   }
 
   &__confetti {

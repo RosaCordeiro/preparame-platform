@@ -38,27 +38,35 @@ export default {
 
 .fortune-cookie-dialog {
   font-family: $vu-font;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12) !important;
 
   &__title {
     font-weight: 700;
-    font-size: 1.15rem;
-    color: $vu-azul;
+    font-size: 1.25rem;
+    text-align: center;
+    color: $vu-texto-forte;
+    letter-spacing: -0.02em;
   }
 
   &__phrase {
     background: #fffbeb;
     border: 1px solid #fde68a;
-    border-radius: 12px;
-    padding: 16px;
+    border-radius: 14px;
+    padding: 22px 18px;
     font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 500;
     color: #78350f;
-    line-height: 1.45;
+    line-height: 1.55;
+    text-align: center;
   }
 
   &__note {
-    margin: 12px 0 0;
-    font-size: 0.85rem;
+    margin: 14px 0 0;
+    font-size: 0.8rem;
     color: $vu-texto-suave;
+    text-align: center;
   }
 }
 </style>

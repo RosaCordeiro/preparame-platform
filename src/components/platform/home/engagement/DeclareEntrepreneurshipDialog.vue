@@ -183,11 +183,14 @@ export default {
   position: relative;
   overflow: hidden;
   font-family: $vu-font;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12) !important;
 
   &__title {
     font-weight: 700;
-    font-size: 1.15rem;
-    color: $vu-azul;
+    font-size: 1.25rem;
+    color: $vu-texto-forte;
+    letter-spacing: -0.02em;
   }
 
   &__note {
@@ -197,7 +200,12 @@ export default {
   }
 
   &__primary {
-    @include vu-btn-primary;
+    background: $vu-verde !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    min-height: 40px !important;
   }
 
   &__confetti {

@@ -1,28 +1,42 @@
 <template>
   <div class="home-user-engagement">
-    <p class="home-user-engagement__lead">
-      O que você gostaria de fazer hoje?
-    </p>
-    <div class="home-user-engagement__actions">
-      <q-btn
-        outline
-        class="home-user-engagement__btn home-user-engagement__btn--fortune"
-        :label="fortuneButtonLabel"
-        :disable="!fortuneAvailable"
-        :loading="fortuneLoading"
-        @click="openFortune"
-      />
-      <q-btn
-        class="home-user-engagement__btn home-user-engagement__btn--job"
-        label="Me Recoloquei"
-        @click="employmentOpen = true"
-      />
-      <q-btn
-        outline
-        class="home-user-engagement__btn home-user-engagement__btn--biz"
-        label="Estou Empreendendo"
-        @click="entrepreneurshipOpen = true"
-      />
+    <div class="home-user-engagement__bar">
+      <p class="home-user-engagement__lead">
+        O que você gostaria de fazer hoje?
+      </p>
+      <div class="home-user-engagement__actions">
+        <q-btn
+          outline
+          no-caps
+          unelevated
+          class="home-user-engagement__btn home-user-engagement__btn--fortune"
+          :disable="!fortuneAvailable"
+          :loading="fortuneLoading"
+          @click="openFortune"
+        >
+          <q-icon name="mdi-cookie" size="18px" class="q-mr-sm" />
+          <span>{{ fortuneButtonLabel }}</span>
+        </q-btn>
+        <q-btn
+          no-caps
+          unelevated
+          class="home-user-engagement__btn home-user-engagement__btn--job"
+          @click="employmentOpen = true"
+        >
+          <q-icon name="mdi-party-popper" size="18px" class="q-mr-sm" />
+          <span>Me Recoloquei</span>
+        </q-btn>
+        <q-btn
+          outline
+          no-caps
+          unelevated
+          class="home-user-engagement__btn home-user-engagement__btn--biz"
+          @click="entrepreneurshipOpen = true"
+        >
+          <q-icon name="mdi-rocket-launch-outline" size="18px" class="q-mr-sm" />
+          <span>Estou Empreendendo</span>
+        </q-btn>
+      </div>
     </div>
 
     <FortuneCookieDialog
@@ -163,39 +177,101 @@ export default {
 
 .home-user-engagement {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 16px;
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
   &__lead {
-    @include vu-body;
-    font-weight: 600;
-    color: $vu-texto-forte;
-    margin: 0 0 10px;
+    margin: 0;
+    font-family: $vu-font;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $vu-texto-suave;
+    letter-spacing: -0.01em;
   }
 
   &__actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: center;
     gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
   }
 
   &__btn {
-    font-family: $vu-font;
-    font-weight: 700;
-    text-transform: none;
-    border-radius: 8px;
+    font-family: $vu-font !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.2 !important;
+    border-radius: 12px !important;
+    padding: 0 14px !important;
+    min-height: 40px !important;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease, box-shadow 0.15s ease;
 
     &--fortune {
       color: #d97706 !important;
-      border-color: #f59e0b !important;
+      border: 1px solid #f59e0b !important;
+      background: #fff !important;
+
+      &:hover:not(.disabled) {
+        background: #fffbeb !important;
+      }
+
+      &.disabled,
+      &[disabled] {
+        opacity: 1 !important;
+        color: #b45309 !important;
+        border-color: #fbbf24 !important;
+        background: #fffbeb !important;
+      }
     }
 
     &--job {
-      @include vu-btn-primary;
+      background: $vu-verde !important;
+      color: #fff !important;
+      border: 1px solid transparent !important;
+
+      &:hover {
+        filter: brightness(0.96);
+        box-shadow: 0 4px 12px rgba(21, 170, 124, 0.28);
+      }
     }
 
     &--biz {
       color: $vu-azul !important;
-      border-color: $vu-borda !important;
+      border: 1px solid rgba(26, 39, 183, 0.35) !important;
+      background: #fff !important;
+
+      &:hover {
+        background: rgba(26, 39, 183, 0.06) !important;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $vu-bp-mobile) {
+  .home-user-engagement {
+    &__bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__actions {
+      width: 100%;
+    }
+
+    &__btn {
+      flex: 1 1 auto;
     }
   }
 }
