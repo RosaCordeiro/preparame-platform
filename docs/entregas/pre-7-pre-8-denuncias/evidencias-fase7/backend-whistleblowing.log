@@ -1,0 +1,23 @@
+
+> prepara-me-backend@1.0.0 test
+> cross-env NODE_ENV=test NODE_OPTIONS=--max_old_space_size=4096 jest --runInBand --detectOpenHandles --forceExit "src/modules/whistleblowing"
+
+ts-jest[main] (WARN) Replace any occurrences of "ts-jest/utils" with just "ts-jest".
+PASS src/modules/whistleblowing/http/WhistleblowingAuth.contract.spec.ts (15.367 s)
+PASS src/modules/whistleblowing/useCases/companyReport/CompanyReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/createReport/CreateReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/resolveReport/ResolveReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/getMyReport/GetMyReportUseCase.spec.ts
+
+=============================== Coverage summary ===============================
+Statements   : 1.54% ( 163/10555 )
+Branches     : 5.57% ( 16/287 )
+Functions    : 2.94% ( 8/272 )
+Lines        : 1.54% ( 163/10555 )
+================================================================================
+
+Test Suites: 5 passed, 5 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        19.553 s
+Ran all test suites matching /src\/modules\/whistleblowing/i.

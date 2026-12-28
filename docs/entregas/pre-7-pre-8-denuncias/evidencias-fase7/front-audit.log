@@ -1,0 +1,128 @@
+# npm audit report
+
+@babel/runtime  <7.26.10
+Severity: moderate
+Babel has inefficient RegExp complexity in generated code with .replace when transpiling named capturing groups - https://github.com/advisories/GHSA-968p-4wvh-cqc8
+fix available via `npm audit fix`
+node_modules/@babel/runtime
+
+axios  <=0.35.0
+Severity: high
+Axios Cross-Site Request Forgery Vulnerability - https://github.com/advisories/GHSA-wf5p-g6vw-rhxx
+axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL - https://github.com/advisories/GHSA-jr5f-v2jv-69x6
+Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig - https://github.com/advisories/GHSA-43fc-jf86-j433
+Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain - https://github.com/advisories/GHSA-fvcv-3m26-pcqx
+Axios: unbounded recursion in toFormData causes DoS via deeply nested request data - https://github.com/advisories/GHSA-62hf-57xw-28j9
+Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection - https://github.com/advisories/GHSA-hfxv-24rg-xrqf
+axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge - https://github.com/advisories/GHSA-3g43-6gmg-66jw
+Axios: Prototype pollution gadgets can alter axios request construction - https://github.com/advisories/GHSA-mmx7-hfxf-jppx
+Axios: Nested axios option objects can consume polluted prototype values - https://github.com/advisories/GHSA-7q8q-rj6j-mhjq
+Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL - https://github.com/advisories/GHSA-26pv-57r2-4g6r
+fix available via `npm audit fix --force`
+Will install axios@1.23.0, which is a breaking change
+node_modules/axios
+
+canvg  <3.0.11
+Severity: high
+canvg Prototype Pollution vulnerability - https://github.com/advisories/GHSA-v2mw-5mch-w8c5
+fix available via `npm audit fix`
+node_modules/canvg
+
+dompurify  <=3.4.18
+Severity: high
+DOMPurify allows Cross-site Scripting (XSS) - https://github.com/advisories/GHSA-vhxf-7vqr-mrjg
+DOMPurify: FORBID_TAGS bypassed by function-based ADD_TAGS predicate (asymmetry with FORBID_ATTR fix) - https://github.com/advisories/GHSA-h7mw-gpvr-xq4m
+DOMPurify has a SAFE_FOR_TEMPLATES bypass in RETURN_DOM mode - https://github.com/advisories/GHSA-crv5-9vww-q3g8
+DOMPurify: Cross-realm IN_PLACE sanitization leaves executable markup intact via realm-bound `instanceof` checks - https://github.com/advisories/GHSA-hpcv-96wg-7vj8
+DOMPurify IN_PLACE Sanitization Bypass via Attached Shadow Root Inside <template>.content - https://github.com/advisories/GHSA-rp9w-3fw7-7cwq
+DOMPurify: Permanent `ALLOWED_ATTR` pollution via `setConfig()` bypassing the hook clone-guard (incomplete fix of the 3.4.7 hook-pollution patch) - https://github.com/advisories/GHSA-cmwh-pvxp-8882
+DOMPurify: Trusted Types policy survives `clearConfig()` and can poison later `RETURN_TRUSTED_TYPE` output - https://github.com/advisories/GHSA-vxr8-fq34-vvx9
+DOMPurify: Hook mutation of `data.allowedTags` / `data.allowedAttributes` permanently pollutes `DEFAULT_ALLOWED_TAGS` / `DEFAULT_ALLOWED_ATTR` - https://github.com/advisories/GHSA-76mc-f452-cxcm
+DOMPurify's ADD_TAGS function form bypasses FORBID_TAGS due to short-circuit evaluation - https://github.com/advisories/GHSA-39q2-94rc-95cp
+DOMPurify ADD_ATTR predicate skips URI validation - https://github.com/advisories/GHSA-cjmm-f4jc-qw8r
+DOMPurify is vulnerable to mutation-XSS via Re-Contextualization  - https://github.com/advisories/GHSA-h8r8-wccr-v5f2
+DOMPurify: IN_PLACE hook removal leaves a detached subtree executable, causing XSS - https://github.com/advisories/GHSA-55q2-fjhq-7xh7
+DOMPurify: `CUSTOM_ELEMENT_HANDLING` bypasses `afterSanitizeElements` for allowed custom elements. - https://github.com/advisories/GHSA-c2j3-45gr-mqc4
+DOMPurify: IN_PLACE returns a force-removed rawtext root whose text carries attacker markup — pure HTML reparse executes - https://github.com/advisories/GHSA-6688-9rhm-gjv2
+DOMPurify: SMIL attributeName=href guard is skipped when PARSER_MEDIA_TYPE is application/xhtml+xml - https://github.com/advisories/GHSA-c6gr-qvv4-5v3f
+DOMPurify allows tampering by prototype pollution - https://github.com/advisories/GHSA-mmhx-hmjr-r674
+DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags) - https://github.com/advisories/GHSA-qm7q-q8h9-jg8q
+DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed - https://github.com/advisories/GHSA-hrxw-jjj6-2g2j
+fix available via `npm audit fix --force`
+Will install jspdf@4.2.1, which is a breaking change
+node_modules/dompurify
+  jspdf  <=4.2.0
+  Depends on vulnerable versions of dompurify
+  node_modules/jspdf
+    html2pdf.js  <=0.13.0
+    Depends on vulnerable versions of jspdf
+    node_modules/html2pdf.js
+
+fflate  0.4.5 - 0.4.8
+Severity: moderate
+fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives - https://github.com/advisories/GHSA-px8p-9vwx-vf98
+fix available via `npm audit fix`
+node_modules/fflate
+
+follow-redirects  <=1.15.11
+Severity: moderate
+follow-redirects' Proxy-Authorization header kept across hosts - https://github.com/advisories/GHSA-cxjh-pqwp-8mfp
+Follow Redirects improperly handles URLs in the url.parse() function - https://github.com/advisories/GHSA-jchw-25xp-jwwc
+follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets - https://github.com/advisories/GHSA-r4q5-vmmm-2653
+fix available via `npm audit fix`
+node_modules/follow-redirects
+
+html2pdf.js  <=0.13.0
+Severity: high
+html2pdf.js contains a cross-site scripting vulnerability - https://github.com/advisories/GHSA-w8x4-x68c-m6fc
+Depends on vulnerable versions of jspdf
+fix available via `npm audit fix --force`
+Will install html2pdf.js@0.14.0, which is a breaking change
+node_modules/html2pdf.js
+
+jspdf  <=4.2.0
+Severity: critical
+jsPDF Bypass Regular Expression Denial of Service (ReDoS) - https://github.com/advisories/GHSA-w532-jxjh-hjhj
+jsPDF Denial of Service (DoS) - https://github.com/advisories/GHSA-8mvj-3j78-4qmw
+jsPDF has Local File Inclusion/Path Traversal vulnerability - https://github.com/advisories/GHSA-f8cm-6447-x5h2
+jsPDF has PDF Injection in AcroFormChoiceField that allows Arbitrary JavaScript Execution - https://github.com/advisories/GHSA-pqxr-3g65-p328
+jsPDF has a PDF Object Injection via Unsanitized Input in addJS Method - https://github.com/advisories/GHSA-9vjf-qc39-jprp
+jsPDF has a PDF Object Injection via FreeText color - https://github.com/advisories/GHSA-7x6v-j9x4-qf24
+Depends on vulnerable versions of dompurify
+fix available via `npm audit fix --force`
+Will install jspdf@4.2.1, which is a breaking change
+node_modules/jspdf
+  html2pdf.js  <=0.13.0
+  Depends on vulnerable versions of jspdf
+  node_modules/html2pdf.js
+
+quasar  <=2.32.1
+Severity: critical
+Quasar: Prototype pollution in the extend() utility - https://github.com/advisories/GHSA-3r53-75j5-3g7j
+Quasar Framework: Super-linear regex backtracking on User-Agent lets one request stall a Quasar SSR server - https://github.com/advisories/GHSA-68jq-fhch-4xq4
+Quasar Framework: Stored/Reflected XSS via unescaped SSR meta tag rendering in getHead() - https://github.com/advisories/GHSA-pq96-jpmf-w254
+Quasar Framework: DOM Clobbering in Quasar openURL() SafariViewController Integration Causes Client-Side Denial of Service - https://github.com/advisories/GHSA-89vp-x45c-52cq
+fix available via `npm audit fix --force`
+Will install quasar@2.37.0, which is a breaking change
+node_modules/quasar
+
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+fix available via `npm audit fix --force`
+Will install uuid@14.0.3, which is a breaking change
+node_modules/uuid
+
+vue  2.0.0-alpha.1 - 2.7.16
+ReDoS vulnerability in vue package that is exploitable through inefficient regex evaluation in the parseHTML function - https://github.com/advisories/GHSA-5j4c-8p2g-v4jx
+fix available via `npm audit fix --force`
+Will install vue@3.5.48, which is a breaking change
+node_modules/vue
+
+11 vulnerabilities (1 low, 4 moderate, 4 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

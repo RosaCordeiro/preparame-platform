@@ -1,0 +1,5 @@
+
+> prepara-me-platform@0.0.1 test
+> echo "No test specified" && exit 0
+
+No test specified

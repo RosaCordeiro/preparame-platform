@@ -1,0 +1,3 @@
+yarn run v1.22.19
+$ eslint --ext .js,.vue ./
+Done in 4.14s.

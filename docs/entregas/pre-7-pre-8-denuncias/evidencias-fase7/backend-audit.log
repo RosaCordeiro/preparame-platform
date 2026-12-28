@@ -1,0 +1,442 @@
+# npm audit report
+
+@babel/core  <=7.29.0
+@babel/core: Arbitrary File Read via sourceMappingURL Comment - https://github.com/advisories/GHSA-4x5r-pxfx-6jf8
+fix available via `npm audit fix`
+node_modules/@babel/core
+
+@babel/plugin-transform-modules-systemjs  7.12.0 - 7.29.0
+Severity: high
+@babel/plugin-transform-modules-systemjs generates arbitrary code when compiling malicious input - https://github.com/advisories/GHSA-fv7c-fp4j-7gwp
+fix available via `npm audit fix`
+node_modules/@babel/plugin-transform-modules-systemjs
+
+@xmldom/xmldom  <=0.8.14
+Severity: high
+xmldom: XML injection via unsafe CDATA serialization allows attacker-controlled markup insertion - https://github.com/advisories/GHSA-wh4c-j3r5-mjhp
+xmldom: Uncontrolled recursion in XML serialization leads to DoS - https://github.com/advisories/GHSA-2v35-w6hq-6mfw
+xmldom: XML fragment injection via invalid EntityReference.nodeName during requireWellFormed serialization - https://github.com/advisories/GHSA-6gmq-8vp8-gcm6
+xmldom: Element name injection via createElement() bypasses requireWellFormed - https://github.com/advisories/GHSA-w2rr-34g9-rvrj
+fix available via `npm audit fix`
+node_modules/@xmldom/xmldom
+
+ajv  <6.14.0
+Severity: moderate
+ajv has ReDoS when using `$data` option - https://github.com/advisories/GHSA-2g4f-4pwh-qvx6
+fix available via `npm audit fix`
+node_modules/ajv
+
+aws-sdk  >=2.0.1
+Severity: moderate
+AWS SDK for JavaScript v2 users should add validation to the region parameter value in or migrate to v3 - https://github.com/advisories/GHSA-j965-2qgj-vjmq
+Depends on vulnerable versions of uuid
+fix available via `npm audit fix --force`
+Will install aws-sdk@1.18.0, which is a breaking change
+node_modules/aws-sdk
+
+axios  <=0.35.0
+Severity: high
+Axios Cross-Site Request Forgery Vulnerability - https://github.com/advisories/GHSA-wf5p-g6vw-rhxx
+axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL - https://github.com/advisories/GHSA-jr5f-v2jv-69x6
+Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig - https://github.com/advisories/GHSA-43fc-jf86-j433
+Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain - https://github.com/advisories/GHSA-fvcv-3m26-pcqx
+Axios: unbounded recursion in toFormData causes DoS via deeply nested request data - https://github.com/advisories/GHSA-62hf-57xw-28j9
+Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection - https://github.com/advisories/GHSA-hfxv-24rg-xrqf
+axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge - https://github.com/advisories/GHSA-3g43-6gmg-66jw
+Axios: Prototype pollution gadgets can alter axios request construction - https://github.com/advisories/GHSA-mmx7-hfxf-jppx
+Axios: Nested axios option objects can consume polluted prototype values - https://github.com/advisories/GHSA-7q8q-rj6j-mhjq
+Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method - https://github.com/advisories/GHSA-9fr6-4gfg-395g
+Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL - https://github.com/advisories/GHSA-26pv-57r2-4g6r
+No fix available
+node_modules/@sendgrid/client/node_modules/axios
+node_modules/axios
+  @sendgrid/client  <=7.7.0
+  Depends on vulnerable versions of axios
+  Depends on vulnerable versions of request
+  node_modules/@sendgrid/client
+  node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+    @sendgrid/mail  <=7.7.0
+    Depends on vulnerable versions of @sendgrid/client
+    Depends on vulnerable versions of @sendgrid/client
+    node_modules/@sendgrid/mail
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+      nodemailer-sendgrid  *
+      Depends on vulnerable versions of @sendgrid/mail
+      node_modules/nodemailer-sendgrid
+
+body-parser  <=1.20.8 || 2.0.0-beta.1 - 2.0.2
+Severity: high
+body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement - https://github.com/advisories/GHSA-v422-hmwv-36x6
+body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body - https://github.com/advisories/GHSA-27r3-jxmh-p828
+Depends on vulnerable versions of qs
+fix available via `npm audit fix`
+node_modules/body-parser
+  express  4.0.0-rc1 - 4.22.2 || 5.0.0-alpha.1 - 5.0.1
+  Depends on vulnerable versions of body-parser
+  Depends on vulnerable versions of path-to-regexp
+  Depends on vulnerable versions of qs
+  node_modules/express
+
+brace-expansion  <=1.1.20
+Severity: high
+brace-expansion: Zero-step sequence causes process hang and memory exhaustion - https://github.com/advisories/GHSA-f886-m6hf-6m8v
+brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups - https://github.com/advisories/GHSA-3jxr-9vmj-r5cp
+brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash - https://github.com/advisories/GHSA-mh99-v99m-4gvg
+brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation - https://github.com/advisories/GHSA-rgw5-rvv9-x895
+brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service - https://github.com/advisories/GHSA-q2hr-2g5m-vwhr
+brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion - https://github.com/advisories/GHSA-qhr7-859c-m2p7
+brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion - https://github.com/advisories/GHSA-6j4f-fj2g-mc7p
+fix available via `npm audit fix`
+node_modules/brace-expansion
+
+browserslist  <=4.28.6
+Severity: high
+Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM - https://github.com/advisories/GHSA-c83g-rgw3-j3cx
+fix available via `npm audit fix`
+node_modules/browserslist
+
+csv-parse  <7.0.2
+Severity: moderate
+node-csv: Prototype replacement still reachable via columns path - https://github.com/advisories/GHSA-8cw4-87c7-c6xx
+fix available via `npm audit fix --force`
+Will install csv-parse@7.0.3, which is a breaking change
+node_modules/csv-parse
+
+fflate  0.7.0 - 0.7.4
+Severity: moderate
+fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives - https://github.com/advisories/GHSA-px8p-9vwx-vf98
+fix available via `npm audit fix`
+node_modules/fflate
+
+follow-redirects  <=1.15.11
+Severity: moderate
+follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets - https://github.com/advisories/GHSA-r4q5-vmmm-2653
+fix available via `npm audit fix`
+node_modules/follow-redirects
+
+form-data  <=2.5.5 || 4.0.0 - 4.0.5
+Severity: critical
+form-data uses unsafe random function in form-data for choosing boundary - https://github.com/advisories/GHSA-fjxv-7rqg-78g4
+form-data: CRLF injection in form-data via unescaped multipart field names and filenames - https://github.com/advisories/GHSA-hmw2-7cc7-3qxx
+form-data: CRLF injection in form-data via unescaped multipart field names and filenames - https://github.com/advisories/GHSA-hmw2-7cc7-3qxx
+No fix available
+node_modules/@types/request/node_modules/form-data
+node_modules/form-data
+node_modules/request/node_modules/form-data
+  request  *
+  Depends on vulnerable versions of form-data
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of tough-cookie
+  Depends on vulnerable versions of uuid
+  node_modules/request
+    @sendgrid/client  <=7.7.0
+    Depends on vulnerable versions of axios
+    Depends on vulnerable versions of request
+    node_modules/@sendgrid/client
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+      @sendgrid/mail  <=7.7.0
+      Depends on vulnerable versions of @sendgrid/client
+      Depends on vulnerable versions of @sendgrid/client
+      node_modules/@sendgrid/mail
+      node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+        nodemailer-sendgrid  *
+        Depends on vulnerable versions of @sendgrid/mail
+        node_modules/nodemailer-sendgrid
+
+handlebars  <=4.7.9
+Severity: critical
+Handlebars.js has JavaScript Injection via AST Type Confusion by tampering @partial-block - https://github.com/advisories/GHSA-3mfm-83xf-c92r
+Handlebars.js has a Prototype Method Access Control Gap via Missing __lookupSetter__ Blocklist Entry - https://github.com/advisories/GHSA-7rx3-28cr-v5wh
+Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937) - https://github.com/advisories/GHSA-8r5x-fm3f-whwj
+Handlebars: JavaScript Injection via Own Property Check Bypass - https://github.com/advisories/GHSA-p8wg-vrv2-v86f
+Handlebars.js has Prototype Pollution Leading to XSS through Partial Template Injection - https://github.com/advisories/GHSA-2qvq-rjwj-gvw9
+Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial - https://github.com/advisories/GHSA-xhpv-hc6g-r9c6
+Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options - https://github.com/advisories/GHSA-xjpj-3mr7-gcpf
+Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates - https://github.com/advisories/GHSA-xw65-4hp5-5hc7
+fix available via `npm audit fix`
+node_modules/handlebars
+
+image-size  0.6.3 - 2.0.2
+Severity: high
+image-size: ICNS parser allows denial of service through an infinite loop - https://github.com/advisories/GHSA-w3rx-r6r6-pgpr
+fix available via `npm audit fix --force`
+Will install excel4node@2.0.0, which is a breaking change
+node_modules/image-size
+  excel4node  1.4.0 - 1.8.2
+  Depends on vulnerable versions of image-size
+  Depends on vulnerable versions of uuid
+  node_modules/excel4node
+
+js-yaml  4.0.0 - 4.3.1
+Severity: high
+JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases - https://github.com/advisories/GHSA-h67p-54hq-rp68
+js-yaml: YAML merge-key chains can force quadratic CPU consumption - https://github.com/advisories/GHSA-52cp-r559-cp3m
+JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported - https://github.com/advisories/GHSA-5p4m-2wfm-xmqj
+js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources - https://github.com/advisories/GHSA-2883-xcg3-v3hh
+fix available via `npm audit fix`
+node_modules/js-yaml
+
+jws  4.0.0
+Severity: high
+auth0/node-jws Improperly Verifies HMAC Signature - https://github.com/advisories/GHSA-869p-cjfg-cm3x
+fix available via `npm audit fix`
+node_modules/jws
+
+minimatch  <=3.1.3
+Severity: high
+minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern - https://github.com/advisories/GHSA-3ppc-4f35-3m26
+minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions - https://github.com/advisories/GHSA-23c5-xmqv-rm74
+fix available via `npm audit fix`
+node_modules/minimatch
+
+multer  1.4.4-lts.1 - 2.0.1
+Severity: high
+Multer vulnerable to Denial of Service from maliciously crafted requests - https://github.com/advisories/GHSA-4pg4-qvpc-4q3h
+Multer vulnerable to Denial of Service via unhandled exception - https://github.com/advisories/GHSA-g5hg-p3ph-g8qg
+Multer vulnerable to Denial of Service via unhandled exception from malformed request - https://github.com/advisories/GHSA-fjgf-rc76-4x9p
+fix available via `npm audit fix --force`
+Will install multer@2.5.0, which is a breaking change
+node_modules/multer
+
+node-forge  <=1.4.3
+Severity: high
+node-forge has ASN.1 Unbounded Recursion - https://github.com/advisories/GHSA-554w-wpv2-vw27
+Forge has a basicConstraints bypass in its certificate chain verification (RFC 5280 violation) - https://github.com/advisories/GHSA-2328-f5f3-gj25
+Forge has signature forgery in Ed25519 due to missing S > L check - https://github.com/advisories/GHSA-q67f-28xg-22rw
+Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message - https://github.com/advisories/GHSA-8hrf-8g6f-7xwp
+Forge: Ed25519 signature verification accepts small-order public keys - https://github.com/advisories/GHSA-6889-vf6x-f3g5
+Forge: ReDoS in forge.http response header and cookie trimming - https://github.com/advisories/GHSA-6cv4-p8m7-4r25
+Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus - https://github.com/advisories/GHSA-w73w-hhm4-q25p
+fix available via `npm audit fix`
+node_modules/node-forge
+
+nodemailer  <=10.1.3
+Severity: high
+Nodemailer: Email to an unintended domain can occur due to Interpretation Conflict - https://github.com/advisories/GHSA-mm7p-fcc7-pg87
+Nodemailer has SMTP command injection due to unsanitized `envelope.size` parameter - https://github.com/advisories/GHSA-c7w3-x93f-qmm8
+Nodemailer Vulnerable to SMTP Command Injection via CRLF in Transport name Option (EHLO/HELO)  - https://github.com/advisories/GHSA-vvjj-xcjg-gr5g
+Nodemailer: CRLF injection in Nodemailer List-* header comments allows arbitrary message header injection - https://github.com/advisories/GHSA-268h-hp4c-crq3
+Nodemailer’s addressparser is vulnerable to DoS caused by recursive calls - https://github.com/advisories/GHSA-rcmh-qjqh-p98v
+Nodemailer: Message-level raw option bypasses disableFileAccess/disableUrlAccess, enabling arbitrary file read and full-response SSRF in the delivered message - https://github.com/advisories/GHSA-p6gq-j5cr-w38f
+Nodemailer: resolveContent() on a MailMessage bypasses disableFileAccess/disableUrlAccess when called with the legacy signature - https://github.com/advisories/GHSA-8m3c-c648-2xjj
+Nodemailer: IDN/Punycode domain allow-list bypass leads to email delivery to an attacker-controlled domain - https://github.com/advisories/GHSA-wmmp-3585-3rmp
+Nodemailer: Recipient-domain validation bypass via RFC 5322 comment mis-parsing leads to email delivery to an attacker-controlled domain - https://github.com/advisories/GHSA-cc9r-2j5m-2m83
+Nodemailer: Process-global DNS cache reuses TLS `servername` across transports, enabling cross-tenant SMTP credential disclosure - https://github.com/advisories/GHSA-6vj9-mwq6-2f5v
+Nodemailer: Nested structured recipient arrays bypass the parser depth limit and cause stack exhaustion DoS - https://github.com/advisories/GHSA-8vvx-rff5-p5rq
+Nodemailer: Quadratic backtracking in the addressparser free-text fallback allows remote denial of service - https://github.com/advisories/GHSA-v53p-9fqp-m79j
+Nodemailer: Improper TLS Certificate Validation in OAuth2 Token Fetch Enables Credential Interception - https://github.com/advisories/GHSA-r7g4-qg5f-qqm2
+Nodemailer: A ";" inside a quoted string or comment ends an address group early in addressparser, turning display text into a recipient - https://github.com/advisories/GHSA-m943-m63m-w62w
+Nodemailer: Quadratic backtracking in SMTP AUTH mechanism detection regexes allows pre-auth remote denial of service - https://github.com/advisories/GHSA-4ffr-jq9g-5ffx
+Nodemailer: Quadratic (O(n^2)) SMTP client reply parsing lets a malicious server or MITM cause a pre-auth remote denial of service - https://github.com/advisories/GHSA-4g23-2xm8-66gc
+fix available via `npm audit fix --force`
+Will install nodemailer@11.4.1, which is a breaking change
+node_modules/nodemailer
+
+path-to-regexp  <0.1.13
+Severity: high
+path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters - https://github.com/advisories/GHSA-37ch-88jc-xwx2
+fix available via `npm audit fix`
+node_modules/path-to-regexp
+  express  4.0.0-rc1 - 4.22.2 || 5.0.0-alpha.1 - 5.0.1
+  Depends on vulnerable versions of body-parser
+  Depends on vulnerable versions of path-to-regexp
+  Depends on vulnerable versions of qs
+  node_modules/express
+
+picomatch  <2.3.2
+Severity: moderate
+Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching - https://github.com/advisories/GHSA-3v7f-55p6-f55p
+fix available via `npm audit fix`
+node_modules/picomatch
+
+proxy-addr  1.1.0 - 2.0.7
+Severity: critical
+proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet - https://github.com/advisories/GHSA-jqcg-44mw-7w3h
+fix available via `npm audit fix`
+node_modules/proxy-addr
+
+qs  <=6.16.0
+Severity: moderate
+qs's arrayLimit bypass in comma parsing allows denial of service - https://github.com/advisories/GHSA-w7fw-mjwx-w883
+qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion - https://github.com/advisories/GHSA-6rw7-vpxm-498p
+qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set - https://github.com/advisories/GHSA-q8mj-m7cp-5q26
+qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+No fix available
+node_modules/qs
+node_modules/request/node_modules/qs
+  body-parser  <=1.20.8 || 2.0.0-beta.1 - 2.0.2
+  Depends on vulnerable versions of qs
+  node_modules/body-parser
+    express  4.0.0-rc1 - 4.22.2 || 5.0.0-alpha.1 - 5.0.1
+    Depends on vulnerable versions of body-parser
+    Depends on vulnerable versions of path-to-regexp
+    Depends on vulnerable versions of qs
+    node_modules/express
+  request  *
+  Depends on vulnerable versions of form-data
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of tough-cookie
+  Depends on vulnerable versions of uuid
+  node_modules/request
+    @sendgrid/client  <=7.7.0
+    Depends on vulnerable versions of axios
+    Depends on vulnerable versions of request
+    node_modules/@sendgrid/client
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+      @sendgrid/mail  <=7.7.0
+      Depends on vulnerable versions of @sendgrid/client
+      Depends on vulnerable versions of @sendgrid/client
+      node_modules/@sendgrid/mail
+      node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+        nodemailer-sendgrid  *
+        Depends on vulnerable versions of @sendgrid/mail
+        node_modules/nodemailer-sendgrid
+
+request  *
+Severity: critical
+Server-Side Request Forgery in Request - https://github.com/advisories/GHSA-p8p7-x288-28g6
+Depends on vulnerable versions of form-data
+Depends on vulnerable versions of qs
+Depends on vulnerable versions of tough-cookie
+Depends on vulnerable versions of uuid
+No fix available
+node_modules/request
+  @sendgrid/client  <=7.7.0
+  Depends on vulnerable versions of axios
+  Depends on vulnerable versions of request
+  node_modules/@sendgrid/client
+  node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+    @sendgrid/mail  <=7.7.0
+    Depends on vulnerable versions of @sendgrid/client
+    Depends on vulnerable versions of @sendgrid/client
+    node_modules/@sendgrid/mail
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+      nodemailer-sendgrid  *
+      Depends on vulnerable versions of @sendgrid/mail
+      node_modules/nodemailer-sendgrid
+
+semver  >=6.0.0 <6.3.2 || <5.7.3
+Severity: moderate
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+fix available via `npm audit fix`
+node_modules/make-dir/node_modules/semver
+node_modules/node-environment-flags/node_modules/semver
+node_modules/semver
+
+tough-cookie  <4.1.3
+Severity: moderate
+tough-cookie Prototype Pollution vulnerability - https://github.com/advisories/GHSA-72xf-g2v4-qvf3
+No fix available
+node_modules/request/node_modules/tough-cookie
+  request  *
+  Depends on vulnerable versions of form-data
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of tough-cookie
+  Depends on vulnerable versions of uuid
+  node_modules/request
+    @sendgrid/client  <=7.7.0
+    Depends on vulnerable versions of axios
+    Depends on vulnerable versions of request
+    node_modules/@sendgrid/client
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+      @sendgrid/mail  <=7.7.0
+      Depends on vulnerable versions of @sendgrid/client
+      Depends on vulnerable versions of @sendgrid/client
+      node_modules/@sendgrid/mail
+      node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+        nodemailer-sendgrid  *
+        Depends on vulnerable versions of @sendgrid/mail
+        node_modules/nodemailer-sendgrid
+
+typeorm  <=0.3.30 || 0.4.0-alpha.1
+Severity: critical
+SQL injection in typeORM - https://github.com/advisories/GHSA-fx4w-v43j-vc45
+TypeORM vulnerable to SQL injection via crafted request to repository.save or repository.update - https://github.com/advisories/GHSA-q2pj-6v73-8rgj
+TypeORM: SQL Injection in UpdateQueryBuilder/SoftDeleteQueryBuilder orderBy (MySQL/MariaDB) - https://github.com/advisories/GHSA-9ggv-8w38-r7pm
+ TypeORM: migration:generate template-literal code injection - https://github.com/advisories/GHSA-2rp8-mm9q-fp49
+Depends on vulnerable versions of uuid
+Depends on vulnerable versions of xml2js
+fix available via `npm audit fix --force`
+Will install typeorm@1.1.4, which is a breaking change
+node_modules/typeorm
+
+unzipper  <=0.12.4
+Severity: high
+unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass - https://github.com/advisories/GHSA-2756-j7rr-9464
+fix available via `npm audit fix`
+node_modules/unzipper
+  read-excel-file  <=5.8.3
+  Depends on vulnerable versions of unzipper
+  node_modules/read-excel-file
+
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+No fix available
+node_modules/aws-sdk/node_modules/uuid
+node_modules/excel4node/node_modules/uuid
+node_modules/request/node_modules/uuid
+node_modules/uuid
+  aws-sdk  >=2.0.1
+  Depends on vulnerable versions of uuid
+  node_modules/aws-sdk
+  excel4node  1.4.0 - 1.8.2
+  Depends on vulnerable versions of image-size
+  Depends on vulnerable versions of uuid
+  node_modules/excel4node
+  googleapis-common  <=7.2.0
+  Depends on vulnerable versions of uuid
+  node_modules/googleapis-common
+    googleapis  33.0.0 - 149.0.0
+    Depends on vulnerable versions of googleapis-common
+    node_modules/googleapis
+  node-cron  3.0.2 - 3.0.3
+  Depends on vulnerable versions of uuid
+  node_modules/node-cron
+  request  *
+  Depends on vulnerable versions of form-data
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of tough-cookie
+  Depends on vulnerable versions of uuid
+  node_modules/request
+    @sendgrid/client  <=7.7.0
+    Depends on vulnerable versions of axios
+    Depends on vulnerable versions of request
+    node_modules/@sendgrid/client
+    node_modules/nodemailer-sendgrid/node_modules/@sendgrid/client
+      @sendgrid/mail  <=7.7.0
+      Depends on vulnerable versions of @sendgrid/client
+      Depends on vulnerable versions of @sendgrid/client
+      node_modules/@sendgrid/mail
+      node_modules/nodemailer-sendgrid/node_modules/@sendgrid/mail
+        nodemailer-sendgrid  *
+        Depends on vulnerable versions of @sendgrid/mail
+        node_modules/nodemailer-sendgrid
+  typeorm  <=0.3.30 || 0.4.0-alpha.1
+  Depends on vulnerable versions of uuid
+  Depends on vulnerable versions of xml2js
+  node_modules/typeorm
+
+xml2js  <0.5.0
+Severity: moderate
+xml2js is vulnerable to prototype pollution - https://github.com/advisories/GHSA-776f-qx25-q3cc
+fix available via `npm audit fix --force`
+Will install typeorm@1.1.4, which is a breaking change
+node_modules/typeorm/node_modules/xml2js
+  typeorm  <=0.3.30 || 0.4.0-alpha.1
+  Depends on vulnerable versions of uuid
+  Depends on vulnerable versions of xml2js
+  node_modules/typeorm
+
+41 vulnerabilities (1 low, 15 moderate, 20 high, 5 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.

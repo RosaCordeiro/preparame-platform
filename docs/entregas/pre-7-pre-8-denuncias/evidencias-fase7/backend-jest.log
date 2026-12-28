@@ -1,0 +1,1638 @@
+
+> prepara-me-backend@1.0.0 test
+> cross-env NODE_ENV=test NODE_OPTIONS=--max_old_space_size=4096 jest --runInBand --detectOpenHandles --forceExit
+
+ts-jest[main] (WARN) Replace any occurrences of "ts-jest/utils" with just "ts-jest".
+FAIL src/modules/accounts/useCases/listUser/ListUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/listUser/ListUserUseCase.spec.ts[0m:[93m35[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m35[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/products/useCases/listProduct/ListProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m16[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m16[0m         listProductUseCase = new ListProductUseCase(productsRepositoryInMemory);
+    [7m  [0m [91m                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m18[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m47[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 47[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 48[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 53[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 54[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m84[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 84[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 85[0m             name: "One",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 90[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 91[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m121[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m121[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m122[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m127[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m128[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m158[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: ProductBestSellerEnum; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: ProductBestSellerEnum; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m158[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m159[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m164[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m165[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m195[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: ProductStatusEnum; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: ProductStatusEnum; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m195[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m196[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m201[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m202[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m232[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: ProductTypeEnum; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: ProductTypeEnum; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m232[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m233[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m238[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m239[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m269[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m269[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m270[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m275[0m             id: productCreated.id,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m276[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m21[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m21[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m22[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m23[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m24[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m50[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m 50[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m 51[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 58[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 59[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m87[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m 87[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m 88[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 95[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 96[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m124[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m124[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m125[0m             documentId: "123",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m132[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m133[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m167[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m167[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m168[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m175[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m176[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m210[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m210[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m211[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m218[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m219[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m253[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m253[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m254[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m261[0m             companyId: "123"
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m262[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m17[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m20[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS src/modules/company/useCases/listCompanySubscriptionPlan/ListCompanySubscriptionPlanUseCase.spec.ts
+FAIL src/modules/specialists/useCases/listSpecialist/ListSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialist/ListSpecialistUseCase.spec.ts[0m:[93m17[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m17[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m18[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m19[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/accounts/useCases/createUser/CreateUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/createUser/CreateUserUseCase.spec.ts[0m:[93m27[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m27[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+PASS src/modules/company/useCases/createCompanySubscriptionPlan/CreateCompanySubscriptionPlanUseCase.spec.ts
+FAIL src/modules/accounts/useCases/authenticateUser/AuthenticateUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/authenticateUser/AuthenticateUserUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/accounts/useCases/resetPasswordUser/ResetPasswordUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/resetPasswordUser/ResetPasswordUserUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+PASS src/modules/products/useCases/listSimulatorVideos/ListSimulatorVideosUseCase.spec.ts
+FAIL src/modules/accounts/useCases/refreshToken/RefreshTokenUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/refreshToken/RefreshTokenUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+PASS src/modules/products/useCases/listSimulatorVideosGroup/ListSimulatorVideosGroupUseCase.spec.ts
+FAIL src/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m1[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"@modules/accounts/dtos/ICreateUserProductAvailableLogDTO"' has no exported member named 'ICreateUserProductAvailableDTO'. Did you mean 'ICreateUserProductAvailablLogDTO'?
+
+    [7m1[0m import { ICreateUserProductAvailableDTO } from "@modules/accounts/dtos/ICreateUserProductAvailableLogDTO";
+    [7m [0m [91m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m15[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+      Property 'update' is missing in type 'UserProductsAvailableRepositoryInMemory' but required in type 'IUserProductsAvailableRepository'.
+
+    [7m15[0m             userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/repositories/IUserProductsAvailableRepository.ts[0m:[93m18[0m:[93m5[0m
+        [7m18[0m     update(id: string, productId: string): Promise<UserProductAvailable>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'update' is declared here.
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m19[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+
+    [7m19[0m                 userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m40[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: null; userId: null; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: null; userId: null; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 40[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 41[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 43[0m             userId: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 44[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m66[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: string; userId: null; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: string; userId: null; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 66[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 67[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 69[0m             userId: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 70[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m92[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: null; userId: string; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: null; userId: string; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 92[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 93[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 95[0m             userId: "123",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 96[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/accounts/useCases/removeUser/RemoveUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/removeUser/RemoveUserUseCase.spec.ts[0m:[93m32[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m32[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/company/useCases/removeCompanyEmployee/RemoveCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/removeCompanyEmployee/RemoveCompanyEmployeeUseCase.spec.ts[0m:[93m19[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m19[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m21[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m22[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+
+FAIL src/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts[0m:[93m28[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 28[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 29[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 33[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 34[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+    [96msrc/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts[0m:[93m36[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m36[0m             specialistScheduleRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.spec.ts[0m:[93m17[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m17[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m18[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m19[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+
+FAIL src/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts[0m:[93m28[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m28[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts[0m:[93m52[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ user_id: string; laborRisk: number; NPSSurvey: number; surveyAnswered: boolean; feelingsMapJSON: string; brandRisk: number; brandRiskJSON: string; laborRiskJSON: string; }' is not assignable to parameter of type '{ user_id: any; NPSSurvey: any; laborRisk: any; surveyAnswered: any; feelingsMapJSON: any; brandRisk: any; laborRiskJSON: any; brandRiskJSON: any; surveyQuestion: any; }'.
+      Property 'surveyQuestion' is missing in type '{ user_id: string; laborRisk: number; NPSSurvey: number; surveyAnswered: boolean; feelingsMapJSON: string; brandRisk: number; brandRiskJSON: string; laborRiskJSON: string; }' but required in type '{ user_id: any; NPSSurvey: any; laborRisk: any; surveyAnswered: any; feelingsMapJSON: any; brandRisk: any; laborRiskJSON: any; brandRiskJSON: any; surveyQuestion: any; }'.
+
+    [7m 52[0m         await updateUserSurveyFieldsUseCase.execute({
+    [7m   [0m [91m                                                    ~[0m
+    [7m 53[0m             user_id: result.id,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 60[0m             laborRiskJSON: "[{teste: 123}]",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 61[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts[0m:[93m28[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 28[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 29[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 33[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 34[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+    [96msrc/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts[0m:[93m36[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m36[0m             specialistScheduleRepositoryInMemory,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m26[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m26[0m         listProductUseCase = new ListProductUseCase(productsRepositoryInMemory);
+    [7m  [0m [91m                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m28[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m28[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m31[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m31[0m             productsRepositoryInMemory,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m64[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 64[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 65[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 70[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 71[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+PASS src/modules/accounts/useCases/sendForgotPasswordMail/SendForgotPasswordMailUseCase.spec.ts
+FAIL src/modules/products/useCases/createProduct/CreateProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createProduct/CreateProductUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m18[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/accounts/useCases/updateUserExpiresDate/UpdateUserExpiresDateUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserExpiresDate/UpdateUserExpiresDateUseCase.spec.ts[0m:[93m32[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m32[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/products/useCases/createSubscriptionPlan/CreateSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createSubscriptionPlan/CreateSubscriptionPlanUseCase.spec.ts[0m:[93m16[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m16[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.spec.ts[0m:[93m27[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 27[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 28[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 32[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 33[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+
+PASS src/modules/specialists/useCases/listProductSpecialist/ListProductSpecialistUseCase.spec.ts
+FAIL src/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts[0m:[93m29[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m29[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts[0m:[93m32[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m32[0m         updateUserLaborRiskAlertUseCase = new UpdateUserLaborRiskAlertUseCase(
+    [7m  [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m33[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m34[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.ts[0m:[93m12[0m:[93m9[0m
+        [7m12[0m         @inject("SESMailProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m13[0m         private mailProvider: IMailProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'mailProvider' was not provided.
+
+FAIL src/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts[0m:[93m25[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m25[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m26[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m27[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+    [96msrc/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts[0m:[93m31[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m31[0m             specialistScheduleRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.spec.ts[0m:[93m13[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m13[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m14[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m15[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+PASS src/modules/products/useCases/removeSimulatorVideosGroup/RemoveSimulatorVideosGroupUseCase.spec.ts
+PASS src/modules/products/useCases/listRequestSchedule/ListRequestScheduleUseCase.spec.ts
+PASS src/modules/products/useCases/removeSimulatorVideos/RemoveSimulatorVideosUseCase.spec.ts
+FAIL src/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m19[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m19[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m22[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m22[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m25[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m25[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS src/modules/company/useCases/removeCompanySubscriptionPlan/RemoveCompanySubscriptionPlanUseCase.spec.ts
+FAIL src/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts[0m:[93m1[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"@modules/accounts/dtos/ICreateUserProductAvailableLogDTO"' has no exported member named 'ICreateUserProductAvailableDTO'. Did you mean 'ICreateUserProductAvailablLogDTO'?
+
+    [7m1[0m import { ICreateUserProductAvailableDTO } from "@modules/accounts/dtos/ICreateUserProductAvailableLogDTO";
+    [7m [0m [91m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts[0m:[93m15[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+      Property 'update' is missing in type 'UserProductsAvailableRepositoryInMemory' but required in type 'IUserProductsAvailableRepository'.
+
+    [7m15[0m                 userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/repositories/IUserProductsAvailableRepository.ts[0m:[93m18[0m:[93m5[0m
+        [7m18[0m     update(id: string, productId: string): Promise<UserProductAvailable>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'update' is declared here.
+
+FAIL src/modules/products/useCases/createSubscriptionPlanProduct/CreateSubscriptionPlanProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createSubscriptionPlanProduct/CreateSubscriptionPlanProductUseCase.spec.ts[0m:[93m13[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlanProductsRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlanProductsRepository'.
+      Property 'delete' is missing in type 'SubscriptionPlanProductsRepositoryInMemory' but required in type 'ISubscriptionPlanProductsRepository'.
+
+    [7m13[0m             subscriptionPlanProductsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlanProductsRepository.ts[0m:[93m8[0m:[93m5[0m
+        [7m8[0m     delete(id: string): Promise<void>;
+        [7m [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'delete' is declared here.
+
+FAIL src/modules/specialists/useCases/listSpecialistsByProduct/ListSpecialistsByProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistsByProduct/ListSpecialistsByProductUseCase.spec.ts[0m:[93m19[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m19[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m21[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+PASS src/modules/products/useCases/createRequestSchedule/CreateRequestScheduleUseCase.spec.ts
+PASS src/modules/products/useCases/createSimulatorVideos/CreateSimulatorVideosUseCase.spec.ts
+PASS src/modules/specialists/useCases/removeProductSpecialist/RemoveProductSpecialistUseCase.spec.ts
+PASS src/modules/products/useCases/createSimulatorVideosGroup/CreateSimulatorVideosGroupUseCase.spec.ts
+FAIL src/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts[0m:[93m14[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m14[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m17[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS src/modules/products/useCases/removeProductContent/RemoveProductContentUseCase.spec.ts
+FAIL src/modules/specialists/useCases/listSpecialistAvailable/ListSpecialistAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistAvailable/ListSpecialistAvailableUseCase.spec.ts[0m:[93m14[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m14[0m         createSpecialistUseCase = new CreateSpecialistUseCase(specialistsRepositoryInMemory)
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m17[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m20[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m17[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m20[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m23[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m23[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS src/modules/accounts/useCases/createSubscriptionNewsletter/CreateSubscriptionNewsletterUseCase.spec.ts
+FAIL src/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts[0m:[93m15[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m15[0m                 companiesRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m18[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/createCompany/CreateCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/createCompany/CreateCompanyUseCase.spec.ts[0m:[93m13[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m13[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS src/modules/products/useCases/createProductContent/CreateProductContentUseCase.spec.ts
+PASS src/modules/specialists/useCases/createProductSpecialist/CreateProductSpecialistUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/createReport/CreateReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/resolveReport/ResolveReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/getMyReport/GetMyReportUseCase.spec.ts
+PASS src/modules/whistleblowing/useCases/companyReport/CompanyReportUseCase.spec.ts
+
+=============================== Coverage summary ===============================
+Statements   : 6.53% ( 690/10555 )
+Branches     : 20.92% ( 68/325 )
+Functions    : 15.17% ( 44/290 )
+Lines        : 6.53% ( 690/10555 )
+================================================================================
+
+Summary of all failing tests
+FAIL src/modules/accounts/useCases/listUser/ListUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/listUser/ListUserUseCase.spec.ts[0m:[93m35[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m35[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/products/useCases/listProduct/ListProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m16[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m16[0m         listProductUseCase = new ListProductUseCase(productsRepositoryInMemory);
+    [7m  [0m [91m                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m18[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m47[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 47[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 48[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 53[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 54[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m84[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 84[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 85[0m             name: "One",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 90[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 91[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m121[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m121[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m122[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m127[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m128[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m158[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: ProductBestSellerEnum; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: ProductBestSellerEnum; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m158[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m159[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m164[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m165[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m195[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: ProductStatusEnum; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: ProductStatusEnum; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m195[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m196[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m201[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m202[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m232[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: ProductTypeEnum; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: ProductTypeEnum; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m232[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m233[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m238[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m239[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/listProduct/ListProductUseCase.spec.ts[0m:[93m269[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m269[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m270[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m275[0m             id: productCreated.id,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m276[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m21[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m21[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m22[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m23[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m24[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m50[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m 50[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m 51[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 58[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 59[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m87[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m 87[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m 88[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 95[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 96[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m124[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m124[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m125[0m             documentId: "123",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m132[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m133[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m167[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ documentId: string; email: string; phone: string; userId: string; notUserId: null; name: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m167[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m168[0m             documentId: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m175[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m176[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m210[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m210[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m211[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m218[0m             companyId: ""
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m219[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompanyEmployee/ListCompanyEmployeeUseCase.spec.ts[0m:[93m253[0m:[93m65[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is not assignable to parameter of type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }'.
+      Type '{ name: string; documentId: string; userId: string; notUserId: null; phone: string; email: string; id: string; companyId: string; }' is missing the following properties from type '{ name: any; documentId: any; userId: any; notUserId: any; phone: any; email: any; companyId: any; id: any; department: any; dismissalType: any; }': department, dismissalType
+
+    [7m253[0m         const result = await listCompanyEmployeeUseCase.execute({
+    [7m   [0m [91m                                                                ~[0m
+    [7m254[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m261[0m             companyId: "123"
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m262[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m17[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/products/useCases/listSubscriptionPlan/ListSubscriptionPlanUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m20[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/listSpecialist/ListSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialist/ListSpecialistUseCase.spec.ts[0m:[93m17[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m17[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m18[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m19[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/accounts/useCases/createUser/CreateUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/createUser/CreateUserUseCase.spec.ts[0m:[93m27[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m27[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/accounts/useCases/authenticateUser/AuthenticateUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/authenticateUser/AuthenticateUserUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/accounts/useCases/resetPasswordUser/ResetPasswordUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/resetPasswordUser/ResetPasswordUserUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/accounts/useCases/refreshToken/RefreshTokenUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/refreshToken/RefreshTokenUseCase.spec.ts[0m:[93m38[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m38[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m1[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"@modules/accounts/dtos/ICreateUserProductAvailableLogDTO"' has no exported member named 'ICreateUserProductAvailableDTO'. Did you mean 'ICreateUserProductAvailablLogDTO'?
+
+    [7m1[0m import { ICreateUserProductAvailableDTO } from "@modules/accounts/dtos/ICreateUserProductAvailableLogDTO";
+    [7m [0m [91m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m15[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+      Property 'update' is missing in type 'UserProductsAvailableRepositoryInMemory' but required in type 'IUserProductsAvailableRepository'.
+
+    [7m15[0m             userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/repositories/IUserProductsAvailableRepository.ts[0m:[93m18[0m:[93m5[0m
+        [7m18[0m     update(id: string, productId: string): Promise<UserProductAvailable>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'update' is declared here.
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m19[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+
+    [7m19[0m                 userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m40[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: null; userId: null; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: null; userId: null; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 40[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 41[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 43[0m             userId: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 44[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m66[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: string; userId: null; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: string; userId: null; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 66[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 67[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 69[0m             userId: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 70[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/listUserProductsAvailable/ListUserProductsAvailableUseCase.spec.ts[0m:[93m92[0m:[93m71[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ id: null; productId: null; userId: string; }' is not assignable to parameter of type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ id: null; productId: null; userId: string; }' but required in type '{ id: any; userId: any; productId: any; onlyAdmin: any; }'.
+
+    [7m 92[0m         const result = await listUserProductsAvailableUseCase.execute({
+    [7m   [0m [91m                                                                      ~[0m
+    [7m 93[0m             id: null,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 95[0m             userId: "123",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 96[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/accounts/useCases/removeUser/RemoveUserUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/removeUser/RemoveUserUseCase.spec.ts[0m:[93m32[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m32[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/company/useCases/removeCompanyEmployee/RemoveCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/removeCompanyEmployee/RemoveCompanyEmployeeUseCase.spec.ts[0m:[93m19[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m19[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m21[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m22[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+
+FAIL src/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts[0m:[93m28[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 28[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 29[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 33[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 34[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+    [96msrc/modules/specialists/useCases/removeSpecialistSchedule/RemoveSpecialistScheduleUseCase.spec.ts[0m:[93m36[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m36[0m             specialistScheduleRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.spec.ts[0m:[93m17[0m:[93m40[0m - [91merror[0m[90m TS2554: [0mExpected 4 arguments, but got 2.
+
+    [7m17[0m         createCompanyEmployeeUseCase = new CreateCompanyEmployeeUseCase(
+    [7m  [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m18[0m             companyEmployeesRepositoryInMemory,
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m19[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/company/useCases/createCompanyEmployee/CreateCompanyEmployeeUseCase.ts[0m:[93m20[0m:[93m9[0m
+        [7m20[0m         @inject("UserProductsAvailableRepository") private userProductsAvailableRepository: IUserProductsAvailableRepository,
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userProductsAvailableRepository' was not provided.
+
+FAIL src/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts[0m:[93m28[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m28[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/accounts/useCases/updateUserSurveyFields/UpdateUserSurveyFieldsUseCase.spec.ts[0m:[93m52[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ user_id: string; laborRisk: number; NPSSurvey: number; surveyAnswered: boolean; feelingsMapJSON: string; brandRisk: number; brandRiskJSON: string; laborRiskJSON: string; }' is not assignable to parameter of type '{ user_id: any; NPSSurvey: any; laborRisk: any; surveyAnswered: any; feelingsMapJSON: any; brandRisk: any; laborRiskJSON: any; brandRiskJSON: any; surveyQuestion: any; }'.
+      Property 'surveyQuestion' is missing in type '{ user_id: string; laborRisk: number; NPSSurvey: number; surveyAnswered: boolean; feelingsMapJSON: string; brandRisk: number; brandRiskJSON: string; laborRiskJSON: string; }' but required in type '{ user_id: any; NPSSurvey: any; laborRisk: any; surveyAnswered: any; feelingsMapJSON: any; brandRisk: any; laborRiskJSON: any; brandRiskJSON: any; surveyQuestion: any; }'.
+
+    [7m 52[0m         await updateUserSurveyFieldsUseCase.execute({
+    [7m   [0m [91m                                                    ~[0m
+    [7m 53[0m             user_id: result.id,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 60[0m             laborRiskJSON: "[{teste: 123}]",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 61[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts[0m:[93m28[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 28[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 29[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 33[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 34[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+    [96msrc/modules/specialists/useCases/listSpecialistSchedule/ListSpecialistScheduleUseCase.spec.ts[0m:[93m36[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m36[0m             specialistScheduleRepositoryInMemory,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m26[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m26[0m         listProductUseCase = new ListProductUseCase(productsRepositoryInMemory);
+    [7m  [0m [91m                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m28[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m28[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m31[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m31[0m             productsRepositoryInMemory,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeProduct/RemoveProductUseCase.spec.ts[0m:[93m64[0m:[93m57[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' is not assignable to parameter of type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+      Property 'onlyAdmin' is missing in type '{ name: string; shortName: string; status: string; type: string; bestSeller: string; id: string; }' but required in type '{ name: any; shortName: any; status: any; type: any; bestSeller: any; id: any; onlyAdmin: any; }'.
+
+    [7m 64[0m         const result = await listProductUseCase.execute({
+    [7m   [0m [91m                                                        ~[0m
+    [7m 65[0m             name: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 70[0m             id: "",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~[0m
+    [7m 71[0m         });
+    [7m   [0m [91m~~~~~~~~~[0m
+
+FAIL src/modules/products/useCases/createProduct/CreateProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createProduct/CreateProductUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m18[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/accounts/useCases/updateUserExpiresDate/UpdateUserExpiresDateUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserExpiresDate/UpdateUserExpiresDateUseCase.spec.ts[0m:[93m32[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m32[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/products/useCases/createSubscriptionPlan/CreateSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createSubscriptionPlan/CreateSubscriptionPlanUseCase.spec.ts[0m:[93m16[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m16[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+
+FAIL src/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.spec.ts[0m:[93m27[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 7 arguments, but got 5.
+
+    [7m 27[0m         createSpecialistScheduleUseCase = new CreateSpecialistScheduleUseCase(
+    [7m   [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 28[0m             specialistScheduleRepositoryInMemory,
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 32[0m             dateProvider
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 33[0m         );
+    [7m   [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialistScheduleAvailable/CreateSpecialistScheduleUseCase.ts[0m:[93m30[0m:[93m9[0m
+        [7m30[0m         @inject("UsersRepository")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m31[0m         private userRepository: IUsersRepository,
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'userRepository' was not provided.
+
+FAIL src/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts[0m:[93m29[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m29[0m             subscriptionPlansRepository,
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.spec.ts[0m:[93m32[0m:[93m43[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m32[0m         updateUserLaborRiskAlertUseCase = new UpdateUserLaborRiskAlertUseCase(
+    [7m  [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m33[0m             usersRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m34[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/useCases/updateUserLaborRiskAlert/UpdateUserLaborRiskAlertUseCase.ts[0m:[93m12[0m:[93m9[0m
+        [7m12[0m         @inject("SESMailProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m13[0m         private mailProvider: IMailProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'mailProvider' was not provided.
+
+FAIL src/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts[0m:[93m25[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m25[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m26[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m27[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+    [96msrc/modules/specialists/useCases/removeSpecialist/RemoveSpecialistUseCase.spec.ts[0m:[93m31[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SpecialistScheduleRepositoryInMemory' is not assignable to parameter of type 'ISpecialistSchedulesRepository'.
+      Type 'SpecialistScheduleRepositoryInMemory' is missing the following properties from type 'ISpecialistSchedulesRepository': findById, findToUser
+
+    [7m31[0m             specialistScheduleRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.spec.ts[0m:[93m13[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m13[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m14[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m15[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m19[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+      Property 'findAll' is missing in type 'SubscriptionPlansRepositoryInMemory' but required in type 'ISubscriptionPlansRepository'.
+
+    [7m19[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlansRepository.ts[0m:[93m20[0m:[93m5[0m
+        [7m20[0m     findAll(): Promise<SubscriptionPlan[]>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'findAll' is declared here.
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m22[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m22[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/removeSubscriptionPlan/RemoveSubscriptionPlanUseCase.spec.ts[0m:[93m25[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlansRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlansRepository'.
+
+    [7m25[0m             subscriptionPlansRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts[0m:[93m1[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"@modules/accounts/dtos/ICreateUserProductAvailableLogDTO"' has no exported member named 'ICreateUserProductAvailableDTO'. Did you mean 'ICreateUserProductAvailablLogDTO'?
+
+    [7m1[0m import { ICreateUserProductAvailableDTO } from "@modules/accounts/dtos/ICreateUserProductAvailableLogDTO";
+    [7m [0m [91m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/accounts/useCases/createUserProductAvailable/CreateUserProductAvailableUseCase.spec.ts[0m:[93m15[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'UserProductsAvailableRepositoryInMemory' is not assignable to parameter of type 'IUserProductsAvailableRepository'.
+      Property 'update' is missing in type 'UserProductsAvailableRepositoryInMemory' but required in type 'IUserProductsAvailableRepository'.
+
+    [7m15[0m                 userProductsAvailableRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/accounts/repositories/IUserProductsAvailableRepository.ts[0m:[93m18[0m:[93m5[0m
+        [7m18[0m     update(id: string, productId: string): Promise<UserProductAvailable>;
+        [7m  [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'update' is declared here.
+
+FAIL src/modules/products/useCases/createSubscriptionPlanProduct/CreateSubscriptionPlanProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/createSubscriptionPlanProduct/CreateSubscriptionPlanProductUseCase.spec.ts[0m:[93m13[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'SubscriptionPlanProductsRepositoryInMemory' is not assignable to parameter of type 'ISubscriptionPlanProductsRepository'.
+      Property 'delete' is missing in type 'SubscriptionPlanProductsRepositoryInMemory' but required in type 'ISubscriptionPlanProductsRepository'.
+
+    [7m13[0m             subscriptionPlanProductsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/products/repositories/ISubscriptionPlanProductsRepository.ts[0m:[93m8[0m:[93m5[0m
+        [7m8[0m     delete(id: string): Promise<void>;
+        [7m [0m [96m    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        'delete' is declared here.
+
+FAIL src/modules/specialists/useCases/listSpecialistsByProduct/ListSpecialistsByProductUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistsByProduct/ListSpecialistsByProductUseCase.spec.ts[0m:[93m19[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m19[0m         createSpecialistUseCase = new CreateSpecialistUseCase(
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m20[0m             specialistsRepositoryInMemory
+    [7m  [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m21[0m         );
+    [7m  [0m [91m~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts[0m:[93m14[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m14[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/listCompany/ListCompanyUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m17[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/specialists/useCases/listSpecialistAvailable/ListSpecialistAvailableUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/specialists/useCases/listSpecialistAvailable/ListSpecialistAvailableUseCase.spec.ts[0m:[93m14[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 1.
+
+    [7m14[0m         createSpecialistUseCase = new CreateSpecialistUseCase(specialistsRepositoryInMemory)
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/modules/specialists/useCases/createSpecialist/CreateSpecialistUseCase.ts[0m:[93m14[0m:[93m9[0m
+        [7m14[0m         @inject("StorageProvider")
+        [7m  [0m [96m        ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        [7m15[0m         private storageProvider: IStorageProvider
+        [7m  [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+        An argument for 'storageProvider' was not provided.
+
+FAIL src/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+      Type 'ProductsRepositoryInMemory' is missing the following properties from type 'IProductsRepository': findBySlug, findLassThanPrice, findByUserId, removeByProductAvailableId, and 2 more.
+
+    [7m17[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/products/useCases/getProductById/GetProductByIdUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'ProductsRepositoryInMemory' is not assignable to parameter of type 'IProductsRepository'.
+
+    [7m20[0m             productsRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m17[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m17[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m20[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m20[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/removeCompany/RemoveCompanyUseCase.spec.ts[0m:[93m23[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m23[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts[0m:[93m15[0m:[93m17[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m15[0m                 companiesRepositoryInMemory
+    [7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/modules/company/useCases/getCompanyById/GetCompanyByIdUseCase.spec.ts[0m:[93m18[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+
+    [7m18[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/modules/company/useCases/createCompany/CreateCompanyUseCase.spec.ts
+  ● Test suite failed to run
+
+    [96msrc/modules/company/useCases/createCompany/CreateCompanyUseCase.spec.ts[0m:[93m13[0m:[93m13[0m - [91merror[0m[90m TS2345: [0mArgument of type 'CompaniesRepositoryInMemory' is not assignable to parameter of type 'ICompaniesRepository'.
+      Type 'CompaniesRepositoryInMemory' is missing the following properties from type 'ICompaniesRepository': findAll, listVacancies
+
+    [7m13[0m             companiesRepositoryInMemory
+    [7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+Test Suites: 34 failed, 22 passed, 56 total
+Tests:       48 passed, 48 total
+Snapshots:   0 total
+Time:        108.939 s
+Ran all test suites.
