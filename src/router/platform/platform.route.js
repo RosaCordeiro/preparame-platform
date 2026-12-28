@@ -8,6 +8,7 @@ import CollectiveMentoringPage from "../../components/platform/userSteps/Collect
 import MyMentoringsPage from "../../components/platform/userSteps/MyMentoringsPage.vue";
 import ScheduleIndividualPage from "../../components/platform/userSteps/ScheduleIndividualPage.vue";
 import LaborRiskContactPage from "../../components/platform/userSteps/LaborRiskContactPage.vue";
+import HomeCompany from "../../components/platform/home/HomeCompany.vue";
 
 const platformRoutes = [
   {
@@ -21,8 +22,51 @@ const platformRoutes = [
         components: {
           content: HomeDynamicTemplate,
         },
+        meta: {
+          rhSection: "metrics",
+        },
       },
     ],
+  },
+  {
+    path: "/rh/indicadores/quantitativa",
+    components: {
+      site: Platform,
+    },
+    children: [
+      {
+        path: "/",
+        components: {
+          content: HomeCompany,
+        },
+        meta: {
+          rhSection: "quantitative",
+        },
+      },
+    ],
+    props: {
+      userTypes: ["COMPANY_ADMIN"],
+    },
+  },
+  {
+    path: "/rh/indicadores/qualitativa",
+    components: {
+      site: Platform,
+    },
+    children: [
+      {
+        path: "/",
+        components: {
+          content: HomeCompany,
+        },
+        meta: {
+          rhSection: "qualitative",
+        },
+      },
+    ],
+    props: {
+      userTypes: ["COMPANY_ADMIN"],
+    },
   },
   {
     path: "/survey",

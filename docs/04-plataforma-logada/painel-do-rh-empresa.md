@@ -13,7 +13,14 @@ O painel do RH é a **tela inicial** do administrador da empresa após login (`/
 Após login → Painel inicial (`/platform`)
 
 Menu lateral:
+- Painel Executivo de Riscos e Impactos
+- Pesquisa quantitativa
+- Pesquisa qualitativa
+- Gestão de Conflitos
+- Canal de Denúncias
 - Perguntas Qualitativas
+
+Gestão de Conflitos e Canal de Denúncias abrem o mesmo relatório por categoria (`/#/rh/canal-denuncias`). O RH vê totais da própria empresa, sem texto e sem autor, e só quando a categoria tem pelo menos 5 registros.
 
 ## Componentes do dashboard
 
@@ -52,6 +59,7 @@ Gráficos e tabelas que consolidam respostas da pesquisa pós-demissão dos ex-c
 | Identificar riscos | Painel → indicadores de risco |
 | Criar perguntas da pesquisa | Menu → Perguntas Qualitativas |
 | Consultar funcionários vinculados | Gestão de funcionários |
+| Ver totais do canal por categoria | Menu → Gestão de Conflitos ou Canal de Denúncias |
 
 ## O que o RH NÃO vê
 
@@ -73,3 +81,4 @@ Gráficos e tabelas que consolidam respostas da pesquisa pós-demissão dos ex-c
 - [Mapa de sentimentos](../08-pesquisas-e-indicadores/mapa-de-sentimentos.md)
 - [Jornada do RH da empresa](../07-jornadas/jornada-do-rh-empresa.md)
 - [Pesquisa pós-demissão](../08-pesquisas-e-indicadores/pesquisa-pos-demissao.md)
+- [Canal de Denúncias](canal-de-denuncias.md)

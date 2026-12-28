@@ -6,6 +6,8 @@ Esta pasta reúne tudo o que você precisa saber para entender como a plataforma
 
 > **Desenvolvimento:** para agentes de IA, skills Cursor e arquitetura técnica do frontend, veja [`desenvolvimento/`](desenvolvimento/README.md) e [`AGENTS.md`](../AGENTS.md) na raiz.
 
+Entrega do canal: [SPEC-004](especificacoes/SPEC-004-canal-denuncias.md), [ARCH-004](arquitetura/ARCH-004-canal-denuncias.md), [REVIEW-004](especificacoes/REVIEW-004-resultado.md), [VAL-004](especificacoes/VAL-004-resultado.md), [TEST-004](especificacoes/TEST-004-resultado.md), [REVIEW-TESTES-004](especificacoes/REVIEW-TESTES-004-resultado.md), [SEGURANCA-SI](entregas/pre-7-pre-8-denuncias/SEGURANCA-SI.md), [operação](entregas/pre-7-pre-8-denuncias/OPERACAO-canal-denuncias.md).
+
 ## O que é a Prepara.me
 
 A Prepara.me apoia empresas e ex-colaboradores no processo de **demissão responsável** e **recolocação profissional**. A plataforma combina um site público (institucional e loja de serviços) com uma área logada onde cada perfil de usuário acessa ferramentas específicas: mentorias, revisão de currículo, simulador de entrevistas, pesquisas pós-demissão e dashboards para RH.
@@ -74,6 +76,7 @@ Escolha o caminho que melhor se encaixa no seu papel:
 - [Painel do especialista](04-plataforma-logada/painel-do-especialista.md)
 - [Painel do RH da empresa](04-plataforma-logada/painel-do-rh-empresa.md)
 - [Painel do administrador](04-plataforma-logada/painel-do-administrador.md)
+- [Canal de Denúncias](04-plataforma-logada/canal-de-denuncias.md)
 
 ### 05 — Produtos e serviços
 - [Catálogo de serviços](05-produtos-e-servicos/catalogo-de-servicos.md)

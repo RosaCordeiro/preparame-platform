@@ -18,7 +18,7 @@
           :coming-soon="metric.comingSoon"
           :clickable="isMetricClickable(metric)"
           :expanded="isMetricExpanded(metric)"
-          @toggle="$emit('metric-toggle', metric.key)"
+          @toggle="onMetricToggle(metric)"
           @info="$emit('metric-info', metric.infoLabel || metric.props.title)"
         >
           <UiMetricTimeline
@@ -46,7 +46,7 @@ import {
   parseMetricValue,
 } from "../../../../utils/rhMetricDisplay";
 
-const COMING_SOON_CARDS = [
+const CHANNEL_CARDS = [
   {
     key: "newConflictManagement",
     title: "Gestão de Conflitos e Dúvidas em Andamento",
@@ -62,6 +62,9 @@ const COMING_SOON_CARDS = [
     title: "Redução de Conflitos Críticos e Dúvidas com o PDR",
     subtitle: "Evolução de conflitos críticos e dúvidas no PDR",
   },
+];
+
+const COMING_SOON_CARDS = [
   {
     key: "reputationalImpactReduction",
     title: "Redução de impacto reputacional",
@@ -86,6 +89,23 @@ function mapComingSoonCards(list) {
     props: {
       title: card.title,
       subtitle: card.subtitle,
+    },
+  }));
+}
+
+function mapChannelCards(list) {
+  return list.map((card) => ({
+    key: card.key,
+    component: "RhMetricCard",
+    comingSoon: false,
+    hideTimeline: true,
+    channelReport: true,
+    infoLabel: card.title,
+    props: {
+      title: card.title,
+      subtitle: "Abre o relatório por categoria, sem texto e sem autor",
+      companyValue: "Ver relatório",
+      hideGeneral: true,
     },
   }));
 }
@@ -317,7 +337,10 @@ export default {
       ];
     },
     panelRemainderCards() {
-      const comingSoon = mapComingSoonCards(COMING_SOON_CARDS);
+      const comingSoon = [
+        ...mapChannelCards(CHANNEL_CARDS),
+        ...mapComingSoonCards(COMING_SOON_CARDS),
+      ];
       const socialImpactCard = {
         key: "socialImpactReduction",
         component: "RhMetricCard",
@@ -391,11 +414,27 @@ export default {
   },
   methods: {
     isMetricClickable(metric) {
-      if (!metric || metric.comingSoon || metric.hideTimeline) {
+      if (!metric || metric.comingSoon) {
+        return false;
+      }
+
+      if (metric.channelReport) {
+        return true;
+      }
+
+      if (metric.hideTimeline) {
         return false;
       }
 
       return true;
+    },
+    onMetricToggle(metric) {
+      if (metric && metric.channelReport) {
+        this.$router.push("/rh/canal-denuncias");
+        return;
+      }
+
+      this.$emit("metric-toggle", metric.key);
     },
     isMetricExpanded(metric) {
       if (!this.isMetricClickable(metric)) {

@@ -51,6 +51,8 @@ Painel com filtros para refinar visualizações de respostas e dados operacionai
 | Materiais Gratuitos | Conteúdos educativos |
 | Ver Produtos do Usuário | Acompanhamento de entregas |
 | Ver Objetivos dos Clientes | Planilha externa |
+| Categorias do Canal | Cadastro global de categorias do Canal de Denúncias |
+| Registros do Canal | Lista e detalhe dos registros, com autor e empresa |
 
 ## Como funciona
 
@@ -86,3 +88,4 @@ Painel com filtros para refinar visualizações de respostas e dados operacionai
 - [Empresas e funcionários](../09-gestao-operacional/empresas-e-funcionarios.md)
 - [Produtos e pedidos](../09-gestao-operacional/produtos-e-pedidos.md)
 - [Usuários e perfis](../09-gestao-operacional/usuarios-e-perfis.md)
+- [Canal de Denúncias](canal-de-denuncias.md)

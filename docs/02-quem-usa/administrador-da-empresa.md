@@ -11,7 +11,7 @@ O perfil **administrador da empresa** representa o RH da organização parceira.
 ## Onde encontrar
 
 - **Painel inicial:** após login, em `/platform`
-- **Menu lateral:** Perguntas Qualitativas
+- **Menu lateral:** Painel Executivo, pesquisas, Gestão de Conflitos, Canal de Denúncias e Perguntas Qualitativas
 - **Funcionários:** acessível via gestão de ex-colaboradores vinculados
 
 ## Como funciona
@@ -41,6 +41,7 @@ A empresa pode criar **perguntas personalizadas** que aparecem na pesquisa pós-
 | Criar e editar perguntas da pesquisa | Menu → Perguntas Qualitativas |
 | Consultar lista de funcionários/ex-colaboradores | Funcionários vinculados |
 | Analisar sentimentos e riscos | Painel → gráficos e mapas |
+| Ver totais do canal por categoria | Menu → Gestão de Conflitos ou Canal de Denúncias |
 
 ## O que o administrador da empresa NÃO faz
 
@@ -48,6 +49,7 @@ A empresa pode criar **perguntas personalizadas** que aparecem na pesquisa pós-
 - Não cadastra produtos ou especialistas
 - Não atende ex-colaboradores diretamente
 - Não acessa relatórios globais da plataforma
+- Não lê o texto nem o autor dos registros do Canal de Denúncias
 
 ## Regras importantes
 
@@ -61,4 +63,5 @@ A empresa pode criar **perguntas personalizadas** que aparecem na pesquisa pós-
 - [Jornada do RH da empresa](../07-jornadas/jornada-do-rh-empresa.md)
 - [Dashboard do RH](../08-pesquisas-e-indicadores/dashboard-do-rh.md)
 - [Pesquisa pós-demissão](../08-pesquisas-e-indicadores/pesquisa-pos-demissao.md)
+- [Canal de Denúncias](../04-plataforma-logada/canal-de-denuncias.md)
 - [Programa para empresas](../06-demissao-responsavel/programa-para-empresas.md)

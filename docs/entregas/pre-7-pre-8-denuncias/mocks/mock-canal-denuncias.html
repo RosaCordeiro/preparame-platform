@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock — Canal de Denúncias (PRE-7 + PRE-8)</title>
+  <style>
+    :root {
+      --azul: #1a27b7;
+      --verde: #15aa7c;
+      --texto: #5b5b5b;
+      --forte: #222;
+      --suave: #8a94a6;
+      --borda: #e6eaf0;
+      --fundo: #f3f5f7;
+      --rosa: #ff4690;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Montserrat, Segoe UI, sans-serif; background: var(--fundo); color: var(--texto); }
+    .app { display: flex; min-height: 100vh; }
+    aside { width: 300px; background: #fff; border-right: 1px solid var(--borda); padding: 16px; }
+    aside h1 { margin: 0 0 4px; color: var(--azul); font-size: 18px; }
+    .who { font-size: 12px; color: var(--suave); margin-bottom: 16px; }
+    .role { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .role button, nav button { width: 100%; text-align: left; border: 1px solid var(--borda); background: #fff; border-radius: 8px; padding: 8px 10px; font: inherit; cursor: pointer; color: var(--forte); }
+    .role button[aria-pressed="true"], nav button[aria-current="page"] { background: #e8f7f2; border-color: var(--verde); font-weight: 700; }
+    nav { display: flex; flex-direction: column; gap: 6px; }
+    main { flex: 1; padding: 24px; }
+    h2 { margin: 0 0 8px; color: var(--azul); font-size: 22px; }
+    .lead { margin: 0 0 16px; }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .muted { color: var(--suave); font-size: 13px; }
+    .tag { display: inline-block; font-size: 12px; border-radius: 99px; padding: 2px 8px; background: #eef1f6; }
+    .tag.open { background: #fff4e5; color: #9a5b00; }
+    .tag.done { background: #e8f7f2; color: #0f7a58; }
+    .cta { background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+    .cta.sec { background: #fff; color: var(--azul); border: 1px solid var(--borda); }
+    .cta:disabled { opacity: .55; cursor: default; }
+    label { display: block; font-weight: 700; margin: 10px 0 4px; color: var(--forte); }
+    select, textarea, input { width: 100%; padding: 8px; border: 1px solid var(--borda); border-radius: 8px; font: inherit; }
+    textarea { min-height: 110px; resize: vertical; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--borda); font-size: 14px; }
+    th { color: var(--azul); }
+    .warn { background: #fff4e5; border: 1px solid #f3d2a2; border-radius: 8px; padding: 12px; }
+    .note { font-size: 12px; color: var(--suave); margin-top: 20px; }
+    .bar { height: 10px; background: #eef1f6; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar > span { display: block; height: 100%; background: var(--verde); }
+    @media (max-width: 768px) {
+      .app { flex-direction: column; }
+      aside { width: 100%; border-right: 0; border-bottom: 1px solid var(--borda); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>Prepara.me</h1>
+      <div class="who" id="who"></div>
+      <div class="role" id="roles"></div>
+      <nav id="menu"></nav>
+    </aside>
+    <main id="view"></main>
+  </div>
+  <script>
+    var MINIMO = 5;
+    var role = "USER";
+    var page = "lista";
+    var selectedId = null;
+    var b2c = false;
+
+    var categorias = [
+      { id: "c1", nome: "Assédio", ativa: true },
+      { id: "c2", nome: "Descumprimento de acordo", ativa: true },
+      { id: "c3", nome: "Verbas rescisórias", ativa: true },
+      { id: "c4", nome: "Ambiente de trabalho", ativa: false }
+    ];
+
+    var registros = [
+      { id: "r1", empresa: "Aurora Ltda", autor: "Ana Souza", categoria: "c1", descricao: "Relato fictício de conduta inadequada no desligamento.", status: "aberto", criadoEm: "2026-11-02", resolvidoEm: null },
+      { id: "r2", empresa: "Aurora Ltda", autor: "Bruno Lima", categoria: "c1", descricao: "Relato fictício de pressão após a comunicação da demissão.", status: "aberto", criadoEm: "2026-11-04", resolvidoEm: null },
+      { id: "r3", empresa: "Aurora Ltda", autor: "Carla Dias", categoria: "c1", descricao: "Relato fictício de constrangimento em reunião.", status: "resolvido", criadoEm: "2026-10-12", resolvidoEm: "2026-11-20" },
+      { id: "r4", empresa: "Aurora Ltda", autor: "Diego Alves", categoria: "c1", descricao: "Relato fictício de tratamento desigual.", status: "aberto", criadoEm: "2026-11-08", resolvidoEm: null },
+      { id: "r5", empresa: "Aurora Ltda", autor: "Elena Rocha", categoria: "c1", descricao: "Relato fictício de retaliação após pedido de esclarecimento.", status: "aberto", criadoEm: "2026-11-10", resolvidoEm: null },
+      { id: "r6", empresa: "Aurora Ltda", autor: "Ana Souza", categoria: "c3", descricao: "Relato fictício de verba não paga no prazo.", status: "aberto", criadoEm: "2026-11-15", resolvidoEm: null },
+      { id: "r7", empresa: "Aurora Ltda", autor: "Fábio Nunes", categoria: "c3", descricao: "Relato fictício de desconto indevido.", status: "resolvido", criadoEm: "2026-10-01", resolvidoEm: "2026-10-18" },
+      { id: "r8", empresa: "Norte SA", autor: "Gisele Prado", categoria: "c2", descricao: "Relato fictício de acordo não cumprido.", status: "aberto", criadoEm: "2026-11-01", resolvidoEm: null }
+    ];
+
+    var usuarioAtual = { nome: "Ana Souza", empresa: "Aurora Ltda" };
+
+    function catNome(id) {
+      var c = categorias.filter(function (x) { return x.id === id; })[0];
+      return c ? c.nome : "—";
+    }
+
+    function catsAtivas() {
+      return categorias.filter(function (c) { return c.ativa; });
+    }
+
+    function meus() {
+      return registros.filter(function (r) { return r.autor === usuarioAtual.nome; });
+    }
+
+    function agora() {
+      return "2026-12-22";
+    }
+
+    function setRole(next) {
+      role = next;
+      selectedId = null;
+      if (role === "USER") page = "lista";
+      if (role === "ADMIN") page = "fila";
+      if (role === "RH") page = "relatorio";
+      render();
+    }
+
+    function roles() {
+      var box = document.getElementById("roles");
+      box.innerHTML = "";
+      [["USER", "Ex-colaborador"], ["ADMIN", "Admin Prepara.me"], ["RH", "RH da empresa"]].forEach(function (item) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = item[1];
+        b.setAttribute("aria-pressed", role === item[0] ? "true" : "false");
+        b.onclick = function () { setRole(item[0]); };
+        box.appendChild(b);
+      });
+    }
+
+    function menu() {
+      var nav = document.getElementById("menu");
+      nav.innerHTML = "";
+      var items = [];
+      if (role === "USER") items = [["lista", "Canal de Denúncia"], ["novo", "Novo registro"], ["b2c", b2c ? "Simular com empresa" : "Simular sem empresa"]];
+      if (role === "ADMIN") items = [["fila", "Registros"], ["categorias", "Categorias"]];
+      if (role === "RH") items = [["relatorio", "Relatório por categoria"]];
+      items.forEach(function (item) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = item[1];
+        if (item[0] !== "b2c" && item[0] === page) b.setAttribute("aria-current", "page");
+        b.onclick = function () {
+          if (item[0] === "b2c") { b2c = !b2c; page = "lista"; render(); return; }
+          page = item[0];
+          selectedId = null;
+          render();
+        };
+        nav.appendChild(b);
+      });
+    }
+
+    function who() {
+      var el = document.getElementById("who");
+      if (role === "USER") el.textContent = b2c ? "Ana Souza · sem empresa" : "Ana Souza · Aurora Ltda";
+      if (role === "ADMIN") el.textContent = "Admin · visão global";
+      if (role === "RH") el.textContent = "RH · Aurora Ltda";
+    }
+
+    function viewUserLista() {
+      if (b2c) {
+        return "<h2>Canal de Denúncia</h2><div class='warn'>Este canal é só para quem está vinculado a uma empresa. Sem empresa, o registro não é aberto.</div>";
+      }
+      var html = "<h2>Canal de Denúncia</h2><p class='lead'>Seus registros. A empresa não vê o texto nem o seu nome.</p>";
+      html += "<p><button class='cta' type='button' id='ir-novo'>Novo registro</button></p>";
+      meus().forEach(function (r) {
+        html += "<div class='card'><div class='row'><div><strong>" + catNome(r.categoria) + "</strong><div class='muted'>" + r.descricao + "</div><div class='muted'>Aberto em " + r.criadoEm + (r.resolvidoEm ? " · Resolvido em " + r.resolvidoEm : "") + "</div></div><span class='tag " + (r.status === "aberto" ? "open" : "done") + "'>" + (r.status === "aberto" ? "Aberto" : "Resolvido") + "</span></div>";
+        html += "<p><button class='cta sec' type='button' data-open='" + r.id + "'>Abrir</button></p></div>";
+      });
+      return html;
+    }
+
+    function viewUserNovo() {
+      if (b2c) return viewUserLista();
+      var opts = catsAtivas().map(function (c) { return "<option value='" + c.id + "'>" + c.nome + "</option>"; }).join("");
+      return "<h2>Novo registro</h2><p class='lead'>Descreva o problema. A empresa não recebe o seu nome.</p><div class='card'><label for='cat'>Categoria</label><select id='cat'>" + opts + "</select><label for='desc'>Descrição</label><textarea id='desc' placeholder='Descreva o que aconteceu'></textarea><p><button class='cta' type='button' id='salvar'>Enviar</button> <button class='cta sec' type='button' id='cancelar'>Cancelar</button></p><div class='muted' id='erro'></div></div>";
+    }
+
+    function viewUserDetalhe() {
+      var r = registros.filter(function (x) { return x.id === selectedId; })[0];
+      if (!r) return viewUserLista();
+      var html = "<h2>" + catNome(r.categoria) + "</h2><div class='card'><p>" + r.descricao + "</p><p class='muted'>Aberto em " + r.criadoEm + "</p>";
+      if (r.status === "resolvido") html += "<p class='tag done'>Resolvido em " + r.resolvidoEm + "</p>";
+      else html += "<p><button class='cta' type='button' id='resolver'>Marcar como resolvido</button></p>";
+      html += "<p><button class='cta sec' type='button' id='voltar'>Voltar</button></p></div>";
+      return html;
+    }
+
+    function viewAdminFila() {
+      if (selectedId) {
+        var r = registros.filter(function (x) { return x.id === selectedId; })[0];
+        return "<h2>Registro</h2><div class='card'><p><strong>Autor:</strong> " + r.autor + "</p><p><strong>Empresa:</strong> " + r.empresa + "</p><p><strong>Categoria:</strong> " + catNome(r.categoria) + "</p><p>" + r.descricao + "</p><p class='muted'>Aberto em " + r.criadoEm + (r.resolvidoEm ? " · Resolvido em " + r.resolvidoEm : "") + "</p><p class='muted'>O Admin vê o autor. Não marca resolvido: só o usuário faz isso.</p><p><button class='cta sec' type='button' id='voltar'>Voltar</button></p></div>";
+      }
+      var html = "<h2>Registros</h2><p class='lead'>Visão do Admin, com autor e empresa.</p><table><thead><tr><th>Autor</th><th>Empresa</th><th>Categoria</th><th>Status</th><th></th></tr></thead><tbody>";
+      registros.forEach(function (r) {
+        html += "<tr><td>" + r.autor + "</td><td>" + r.empresa + "</td><td>" + catNome(r.categoria) + "</td><td>" + r.status + "</td><td><button class='cta sec' type='button' data-open='" + r.id + "'>Abrir</button></td></tr>";
+      });
+      return html + "</tbody></table>";
+    }
+
+    function viewAdminCategorias() {
+      var html = "<h2>Categorias</h2><p class='lead'>Lista única da plataforma. Só o Admin cadastra.</p><div class='card'><label for='nova'>Nova categoria</label><input id='nova' /><p><button class='cta' type='button' id='add-cat'>Cadastrar</button></p></div>";
+      categorias.forEach(function (c) {
+        html += "<div class='card row'><div><strong>" + c.nome + "</strong><div class='muted'>" + (c.ativa ? "Ativa" : "Inativa") + "</div></div><button class='cta sec' type='button' data-toggle='" + c.id + "'>" + (c.ativa ? "Desativar" : "Ativar") + "</button></div>";
+      });
+      return html;
+    }
+
+    function viewRh() {
+      var daEmpresa = registros.filter(function (r) { return r.empresa === "Aurora Ltda"; });
+      var html = "<h2>Relatório por categoria</h2><p class='lead'>Só totais. Sem texto, sem autor, sem lista. Categoria com menos de " + MINIMO + " registros não aparece.</p>";
+      var mostrou = false;
+      catsAtivas().forEach(function (c) {
+        var itens = daEmpresa.filter(function (r) { return r.categoria === c.id; });
+        if (itens.length < MINIMO) return;
+        mostrou = true;
+        var resolvidos = itens.filter(function (r) { return r.status === "resolvido"; }).length;
+        var pct = Math.round((itens.length / daEmpresa.length) * 100);
+        html += "<div class='card'><div class='row'><strong>" + c.nome + "</strong><span class='tag'>" + itens.length + " registros</span></div><div class='muted'>Resolvidos: " + resolvidos + " · Abertos: " + (itens.length - resolvidos) + "</div><div class='bar'><span style='width:" + pct + "%'></span></div></div>";
+      });
+      if (!mostrou) html += "<div class='warn'>Nenhuma categoria atingiu o mínimo de " + MINIMO + " registros.</div>";
+      html += "<div class='card muted'>Verbas rescisórias tem 2 registros nesta empresa, abaixo do mínimo, então o RH não vê essa linha. A empresa Norte SA não entra neste relatório.</div>";
+      return html;
+    }
+
+    function render() {
+      roles();
+      menu();
+      who();
+      var view = document.getElementById("view");
+      if (role === "USER" && selectedId) view.innerHTML = viewUserDetalhe();
+      else if (role === "USER" && page === "novo") view.innerHTML = viewUserNovo();
+      else if (role === "USER") view.innerHTML = viewUserLista();
+      else if (role === "ADMIN" && page === "categorias") view.innerHTML = viewAdminCategorias();
+      else if (role === "ADMIN") view.innerHTML = viewAdminFila();
+      else view.innerHTML = viewRh();
+
+      var ir = document.getElementById("ir-novo");
+      if (ir) ir.onclick = function () { page = "novo"; render(); };
+      var cancelar = document.getElementById("cancelar");
+      if (cancelar) cancelar.onclick = function () { page = "lista"; render(); };
+      var salvar = document.getElementById("salvar");
+      if (salvar) salvar.onclick = function () {
+        var desc = document.getElementById("desc").value.trim();
+        var cat = document.getElementById("cat").value;
+        if (!desc) { document.getElementById("erro").textContent = "A descrição é obrigatória."; return; }
+        registros.unshift({ id: "r" + Date.now(), empresa: usuarioAtual.empresa, autor: usuarioAtual.nome, categoria: cat, descricao: desc, status: "aberto", criadoEm: agora(), resolvidoEm: null });
+        page = "lista";
+        render();
+      };
+      Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (btn) {
+        btn.onclick = function () { selectedId = btn.getAttribute("data-open"); render(); };
+      });
+      var voltar = document.getElementById("voltar");
+      if (voltar) voltar.onclick = function () { selectedId = null; render(); };
+      var resolver = document.getElementById("resolver");
+      if (resolver) resolver.onclick = function () {
+        registros.forEach(function (r) {
+          if (r.id === selectedId && r.autor === usuarioAtual.nome) {
+            r.status = "resolvido";
+            r.resolvidoEm = agora();
+          }
+        });
+        render();
+      };
+      var add = document.getElementById("add-cat");
+      if (add) add.onclick = function () {
+        var nome = document.getElementById("nova").value.trim();
+        if (!nome) return;
+        categorias.push({ id: "c" + Date.now(), nome: nome, ativa: true });
+        render();
+      };
+      Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"), function (btn) {
+        btn.onclick = function () {
+          categorias.forEach(function (c) { if (c.id === btn.getAttribute("data-toggle")) c.ativa = !c.ativa; });
+          render();
+        };
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

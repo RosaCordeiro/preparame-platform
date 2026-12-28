@@ -72,6 +72,16 @@ export const menuByUserType = {
             label: "Frases do Biscoito",
             url: "fortune-cookie-phrases",
           },
+          {
+            icon: "mdi-shape-outline",
+            label: "Categorias do Canal",
+            url: "whistleblowing-categories",
+          },
+          {
+            icon: "mdi-alert-octagon-outline",
+            label: "Registros do Canal",
+            url: "whistleblowing-reports",
+          },
         ],
       },
       {
@@ -142,7 +152,7 @@ export const menuByUserType = {
       {
         icon: "mdi-alert-octagon-outline",
         label: "Canal de Denúncia",
-        comingSoon: true,
+        url: "canal-denuncia",
       },
       {
         icon: "mdi-briefcase-search-outline",
@@ -197,6 +207,31 @@ export const menuByUserType = {
   },
   COMPANY_ADMIN: {
     items: [
+      {
+        icon: "mdi-view-dashboard-outline",
+        label: "Painel Executivo de Riscos e Impactos",
+        url: "platform",
+      },
+      {
+        icon: "mdi-chart-bar",
+        label: "Pesquisa quantitativa",
+        url: "rh/indicadores/quantitativa",
+      },
+      {
+        icon: "mdi-comment-text-outline",
+        label: "Pesquisa qualitativa",
+        url: "rh/indicadores/qualitativa",
+      },
+      {
+        icon: "mdi-account-group-outline",
+        label: "Gestão de Conflitos",
+        url: "rh/canal-denuncias",
+      },
+      {
+        icon: "mdi-shield-alert-outline",
+        label: "Canal de Denúncias",
+        url: "rh/canal-denuncias",
+      },
       {
         icon: "open_in_new",
         label: "Perguntas Qualitativas",

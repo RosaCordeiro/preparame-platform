@@ -22,7 +22,7 @@ Menu lateral, nesta ordem:
 - Simulação de Entrevista
 - Dúvidas sobre a Rescisão
 - Autogestão da Carreira (Em breve, não abre página)
-- Canal de Denúncia (Em breve, não abre página)
+- Canal de Denúncia
 - Indicação de Vagas (Em breve, não abre página)
 - Dicas de Livros (Em breve, não abre página)
 - Meu Próximo Passo (Em breve, não abre página)
@@ -30,7 +30,7 @@ Menu lateral, nesta ordem:
 - Meus Pedidos
 - Sair
 
-Os itens “Em breve” ficam visíveis e não trocam de página. Agendar mentoria individual, Mentorias coletivas, Minhas mentorias e Dúvidas sobre a rescisão abrem página própria e usam os mesmos serviços que a home já usava. Início, pesquisa, simulador, perfil, pedidos e sair continuam nos destinos de antes. Os botões da home não foram removidos.
+Os itens “Em breve” ficam visíveis e não trocam de página. Canal de Denúncia abre a página do canal. Agendar mentoria individual, Mentorias coletivas, Minhas mentorias e Dúvidas sobre a rescisão abrem página própria e usam os mesmos serviços que a home já usava. Início, pesquisa, simulador, perfil, pedidos e sair continuam nos destinos de antes. Os botões da home não foram removidos.
 
 ## Componentes do painel
 
@@ -81,6 +81,7 @@ Resumo dos produtos/serviços ativos — mentorias disponíveis, revisões pende
 | Minhas mentorias | Ver horários já marcados, sem baixar documento |
 | Agendar mentoria individual | Abrir a grade do produto que ainda não tem horário |
 | Dúvidas sobre a rescisão | Pedir contato uma vez sobre o encerramento |
+| Canal de Denúncia | Registrar problemas com a empresa, acompanhar a própria lista e marcar resolvido. Sem empresa vinculada, o canal bloqueia o envio. |
 
 ## Variações de experiência
 
@@ -105,3 +106,4 @@ Resumo dos produtos/serviços ativos — mentorias disponíveis, revisões pende
 - [Pesquisa pós-demissão](../08-pesquisas-e-indicadores/pesquisa-pos-demissao.md)
 - [Simulador de entrevistas](../05-produtos-e-servicos/simulador-de-entrevistas.md)
 - [Mentorias coletivas](../05-produtos-e-servicos/mentorias-coletivas.md)
+- [Canal de Denúncias](canal-de-denuncias.md)

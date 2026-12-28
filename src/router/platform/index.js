@@ -10,6 +10,7 @@ import { resumeRoutes } from "./resume.route";
 import { mentoringRoutes } from "./mentoring.route";
 import { materialsRoutes } from "./materials.route";
 import { fortuneCookiePhrasesRoutes } from "./fortuneCookiePhrases.route";
+import { whistleblowingRoutes } from "./whistleblowing.route";
 
 const platformRoutesGroup = [
   ...loginRoutes,
@@ -25,6 +26,7 @@ const platformRoutesGroup = [
     ...mentoringRoutes,
     ...materialsRoutes,
     ...fortuneCookiePhrasesRoutes,
+    ...whistleblowingRoutes,
   ].map((route) => {
     route.beforeEnter = (to, from, next) => {
       console.log("beforeEnter");
