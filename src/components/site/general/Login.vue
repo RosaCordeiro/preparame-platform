@@ -545,9 +545,17 @@ export default {
           this.resetPasswordDialog = false;
         })
         .catch((err) => {
-          showError(
-            `Não foi possível localizar este e-mail em nossa base de dados. ${err}`
-          );
+          if (err.response && err.response.status === 400) {
+            showError(
+              "Não foi possível localizar este e-mail em nossa base de dados."
+            );
+          } else {
+            showError(
+              err.response
+                ? err
+                : "Não foi possível enviar o e-mail agora. Tente de novo em alguns minutos."
+            );
+          }
         });
 
       this.$q.loading.hide();
