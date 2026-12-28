@@ -245,7 +245,7 @@ export default {
 }
 
 .rh-progress-row__fill--good {
-  background: linear-gradient(90deg, #b8e8d8 0%, #8fd9c0 100%);
+  background: linear-gradient(90deg, #8fd9c0 0%, #4dba96 100%);
 }
 
 .rh-progress-row__fill--bad {

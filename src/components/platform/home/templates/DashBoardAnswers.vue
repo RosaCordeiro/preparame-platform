@@ -563,6 +563,9 @@
         :shutdown-compare-groups="shutdownCompareGroups"
         :feeling-survey-columns="feelingSurveyColumnsRh"
         :feeling-map-charts="feelingMapCharts"
+        :show-voluntary-reasons="showVoluntaryReasons && showRhQuantitative"
+        :voluntary-reasons-columns="voluntaryReasonsColumns"
+        :voluntary-reasons-charts="voluntaryReasonsCharts"
         :company-questions="companyQuestions"
         :compare-results="compareResults"
         :compare-filter-sets="compareFilterSets"
@@ -766,7 +769,7 @@
       </div>
       </template>
 
-      <template v-if="isVoluntaryOnly">
+      <template v-if="!isRhVariant && isVoluntaryOnly">
         <div
           class="card mapa"
           v-if="voluntaryReasonsMap.length > 0"
@@ -791,17 +794,15 @@
             <div class="card-col" v-if="voluntaryReasonsMap.length > 0">
               <div class="row">
                 <h3 class="your-company">Sua empresa</h3>
-                <p class="score-description">notas de 1 a 100</p>
+                <p class="score-description">% das pessoas que responderam</p>
               </div>
 
               <div v-for="(i, number) in voluntaryReasonsMap" :key="number">
-                <RowChartOneEmoji
-                  :minValue="0"
-                  :maxValue="100"
-                  :title="i.reason"
-                  :width="'100%'"
-                  :data="removePercent(i.count)"
-                  :textBold="false"
+                <UiProgressRow
+                  :label="i.reason"
+                  :value="removePercent(i.count)"
+                  suffix="%"
+                  show-scale
                 />
               </div>
             </div>
@@ -809,20 +810,18 @@
             <div class="card-col">
               <div class="row">
                 <h3 class="your-company">Geral</h3>
-                <p class="score-description">notas de 1 a 100</p>
+                <p class="score-description">% das pessoas que responderam</p>
               </div>
 
               <div
                 v-for="(i, number) in voluntaryReasonsMapGeneral"
                 :key="number"
               >
-                <RowChartOneEmoji
-                  :minValue="0"
-                  :maxValue="100"
-                  :title="i.reason"
-                  :width="'100%'"
-                  :data="removePercent(i.count)"
-                  :textBold="false"
+                <UiProgressRow
+                  :label="i.reason"
+                  :value="removePercent(i.count)"
+                  suffix="%"
+                  show-scale
                 />
               </div>
             </div>
@@ -848,12 +847,15 @@ import RowChartOneEmojiWithoutIntersection from "../company/RowChartOneEmojiWith
 import TextDialogWidget from "src/components/general/TextDialogWidget.vue";
 import CompanyQuestionsCard from "../company/CompanyQuestionsCard.vue";
 import ChartApex from "../../../general/charts/ChartApex.vue";
+import UiProgressRow from "../../../general/ui/UiProgressRow.vue";
 import RhCompareFilters from "../company/RhCompareFilters.vue";
 import DashBoardRhMetrics from "./DashBoardRhMetrics.vue";
 import DashBoardRhSurveys from "./DashBoardRhSurveys.vue";
 import {
   buildFeelingMapCharts,
   buildFeelingSurveyColumns,
+  buildVoluntaryReasonsSource,
+  isVoluntaryOnlyFilter,
   buildQuestionCompareGroups,
   applyTimelineSeriesFill,
   formatPeriodAxisLabel,
@@ -883,6 +885,7 @@ export default {
     RowChartOneEmojiExpanded,
     RowChartOneEmojiWithoutIntersection,
     CompanyQuestionsCard,
+    UiProgressRow,
   },
   data() {
     return {
@@ -1021,9 +1024,7 @@ export default {
         ? (this.compareFilterSets[0] && this.compareFilterSets[0].dismissalType) || []
         : this.dismissalType;
 
-      return (
-        dismissalFilter.length === 1 && dismissalFilter[0] === "voluntary"
-      );
+      return isVoluntaryOnlyFilter(dismissalFilter);
     },
     legacyPaddingStyle() {
       if (this.isRhVariant) {
@@ -1066,6 +1067,33 @@ export default {
         generalItems: this.feelingMapGeneral,
         summarizeFilterSet: this.summarizeFilterSet,
       });
+    },
+    voluntaryReasonsSource() {
+      return buildVoluntaryReasonsSource({
+        compareResults: this.compareResults,
+        compareFilterSets: this.compareFilterSets,
+      });
+    },
+    voluntaryReasonsColumns() {
+      return buildFeelingSurveyColumns({
+        ...this.voluntaryReasonsSource,
+        companyHint: "% das pessoas que responderam",
+        summarizeFilterSet: this.summarizeFilterSet,
+        parseValue: (value) => this.removePercent(value),
+      });
+    },
+    voluntaryReasonsCharts() {
+      return buildFeelingMapCharts({
+        ...this.voluntaryReasonsSource,
+        summarizeFilterSet: this.summarizeFilterSet,
+      });
+    },
+    showVoluntaryReasons() {
+      return (
+        this.isRhVariant &&
+        this.voluntaryReasonsSource.compareResults.length > 0 &&
+        this.voluntaryReasonsColumns.some((column) => column.items.length > 0)
+      );
     },
     shutdownSurveyColumns() {
       const merged = this.buildSurveyItems(
@@ -1131,15 +1159,23 @@ export default {
       );
     },
     showFeelingMapSurvey() {
-      if (this.isVoluntaryOnly) {
-        return false;
-      }
-
       if (this.isRhVariant) {
+        // Some só quando todos os filtros comparados são de demissão voluntária.
+        if (
+          this.compareResults.length > 0 &&
+          this.compareResults.every((result) => result.voluntaryOnly)
+        ) {
+          return false;
+        }
+
         return (
           this.feelingSurveyColumnsRh.some((column) => column.items.length > 0) ||
           this.feelingMapCharts.length > 0
         );
+      }
+
+      if (this.isVoluntaryOnly) {
+        return false;
       }
 
       return this.feelingSurveyColumns.some((column) => column.items.length > 0);
@@ -1555,20 +1591,19 @@ export default {
         chart: { type: "polarArea" },
         labels: this.voluntaryReasonsMap.map((c) => c.reason.toString()),
         stroke: { colors: ["#fff"] },
-        fill: {
-          type: "gradient",
-          gradient: {
-            shade: "dark",
-            type: "horizontal",
-            shadeIntensity: 0.5,
-            gradientToColors: ["#f54890", "#35a97d", "#1a27b7", "#f54890"],
-            inverseColors: false,
-            opacityFrom: 1,
-            opacityTo: 1,
-            stops: [0, 70, 100],
-            colorStops: [],
-          },
-        },
+        // Uma cor por motivo, igual na fatia e na legenda.
+        colors: [
+          "#1a27b7",
+          "#f54890",
+          "#15aa7c",
+          "#f5a623",
+          "#7b61ff",
+          "#2bb0ed",
+          "#e85d4c",
+          "#34495e",
+          "#b7791f",
+        ],
+        fill: { type: "solid", opacity: 1 },
         yaxis: { show: false },
         legend: { position: "right" },
         responsive: [
@@ -1752,9 +1787,13 @@ export default {
 
       return filters;
     },
-    extractCompareResult(report, label) {
+    extractCompareResult(report, { label, dismissalType }) {
       return {
         label,
+        voluntaryOnly: isVoluntaryOnlyFilter(dismissalType),
+        voluntaryReasonsMap: report.voluntaryReasonsMap || [],
+        voluntaryReasonsGeneral:
+          (report.general && report.general.voluntaryReasonsMap) || [],
         nps: report.nps,
         brandRisk: report.brandRisk,
         laborRisk: report.laborRisk,
@@ -2258,7 +2297,7 @@ export default {
 
         this.assignPrimaryReport(npsSurveyReport);
         this.compareResults = reports.map((report, index) =>
-          this.extractCompareResult(report, filterSets[index].label)
+          this.extractCompareResult(report, filterSets[index])
         );
 
         if (this.isRhVariant) {

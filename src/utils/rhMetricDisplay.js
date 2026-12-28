@@ -519,6 +519,7 @@ export function buildFeelingSurveyColumns({
   generalItems,
   labelKey = "feeling",
   valueKey = "count",
+  companyHint = "Notas de 1 a 100",
   parseValue = parseMetricValue,
   summarizeFilterSet,
 }) {
@@ -537,7 +538,7 @@ export function buildFeelingSurveyColumns({
     columns.push({
       key: "company",
       title: "Sua Empresa",
-      hint: "Notas de 1 a 100",
+      hint: companyHint,
       items: labels.map((label) => ({
         label,
         value: findItemValue(
@@ -592,14 +593,14 @@ const FEELING_POINT_COLORS = [
   "#f54890",
   "#1a27b7",
   "#f5a623",
-  "#35a97d",
+  "#34495e",
   "#7b61ff",
   "#e85d4c",
   "#2bb0ed",
   "#9b59b6",
   "#16a085",
   "#e67e22",
-  "#34495e",
+  "#35a97d",
 ];
 
 export function buildRadarChartOptions(categories) {
@@ -692,6 +693,43 @@ export function buildRadarChartOptions(categories) {
 /** @deprecated Use buildRadarChartOptions */
 export function buildPolarChartOptions(labels) {
   return buildRadarChartOptions(labels);
+}
+
+export function isVoluntaryOnlyFilter(dismissalType) {
+  const values = [].concat(dismissalType || []);
+
+  return values.length === 1 && values[0] === "voluntary";
+}
+
+/**
+ * Motivos do pedido de demissão no formato do mapa de sentimentos, para usar os
+ * mesmos painéis. Considera só os filtros que são apenas de demissão voluntária.
+ */
+export function buildVoluntaryReasonsSource({ compareResults, compareFilterSets }) {
+  const entries = (compareResults || [])
+    .map((result, index) => ({ result, filterSet: (compareFilterSets || [])[index] }))
+    .filter(({ result }) => result.voluntaryOnly);
+
+  const general = entries.length ? entries[0].result.voluntaryReasonsGeneral : [];
+  const order = collectLabelsFromItems(
+    [...entries.map(({ result }) => result.voluntaryReasonsMap), general],
+    "reason"
+  );
+  // Mesma ordem em todos os gráficos, para a cor de cada motivo não mudar.
+  const toItems = (reasons) =>
+    order
+      .map((reason) => (reasons || []).find((item) => item.reason === reason))
+      .filter(Boolean)
+      .map((item) => ({ feeling: item.reason, count: item.count }));
+
+  return {
+    compareResults: entries.map(({ result }) => ({
+      ...result,
+      feelingMap: toItems(result.voluntaryReasonsMap),
+    })),
+    compareFilterSets: entries.map(({ filterSet }) => filterSet),
+    generalItems: toItems(general),
+  };
 }
 
 export function buildFeelingMapCharts({

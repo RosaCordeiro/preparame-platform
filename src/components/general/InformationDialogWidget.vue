@@ -219,6 +219,20 @@
           </ul>
         </div>
 
+        <div v-else-if="id === 'Mapa de motivos de pedido de demissão'">
+          <span>Mapa de motivos de pedido de demissão</span>
+
+          <p>
+            Mostra o percentual de pessoas que citaram cada motivo ao pedir
+            demissão.
+          </p>
+
+          <p>
+            Cada pessoa pode citar mais de um motivo, por isso a soma pode
+            passar de 100%.
+          </p>
+        </div>
+
         <div
           v-else-if="
             id === 'Gestão de novos conflitos' ||

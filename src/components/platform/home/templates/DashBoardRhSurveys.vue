@@ -32,6 +32,27 @@
       suffix="%"
     />
 
+    <RhFeelingMapCompare
+      v-if="showVoluntaryReasons && voluntaryReasonsCharts.length > 0"
+      title="Mapa de motivos de pedido de demissão"
+      subtitle="Motivos citados por quem pediu demissão, por conjunto de filtros"
+      info-label="Mapa de motivos de pedido de demissão"
+      :charts="voluntaryReasonsCharts"
+      @info="$emit('metric-info', $event)"
+    />
+
+    <RhFeelingSurveyPanel
+      v-if="showVoluntaryReasons"
+      title="Comparativo mapa de motivos de pedido de demissão"
+      subtitle="Percentual de pessoas que citaram cada motivo"
+      :columns="voluntaryReasonsColumns"
+      :min-value="0"
+      :max-value="100"
+      :intersection-value="0"
+      :show-icons="false"
+      suffix="%"
+    />
+
     <RhSectionCard
       v-if="showCompanyQuestions && companyQuestions.length > 0"
       title="Perguntas da Empresa"
@@ -70,6 +91,7 @@ export default {
   props: {
     showShutdownSurvey: Boolean,
     showFeelingMapSurvey: Boolean,
+    showVoluntaryReasons: Boolean,
     showCompanyQuestions: {
       type: Boolean,
       default: true,
@@ -80,6 +102,14 @@ export default {
     },
     feelingSurveyColumns: Array,
     feelingMapCharts: {
+      type: Array,
+      default: () => [],
+    },
+    voluntaryReasonsColumns: {
+      type: Array,
+      default: () => [],
+    },
+    voluntaryReasonsCharts: {
       type: Array,
       default: () => [],
     },

@@ -43,7 +43,7 @@
         <ul
           v-if="activeChart.legendItems && activeChart.legendItems.length"
           class="rh-feeling-compare__legend"
-          aria-label="Legenda dos sentimentos"
+          aria-label="Legenda"
         >
           <li
             v-for="(item, itemIndex) in activeChart.legendItems"

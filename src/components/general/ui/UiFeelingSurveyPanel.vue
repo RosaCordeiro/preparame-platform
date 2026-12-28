@@ -25,7 +25,7 @@
           :style="{ '--feeling-accent': card.accent }"
         >
           <div class="rh-feeling-card__top">
-            <div class="rh-feeling-card__icon-wrap">
+            <div v-if="showIcons" class="rh-feeling-card__icon-wrap">
               <img
                 v-if="card.iconSrc"
                 :src="card.iconSrc"
@@ -82,7 +82,7 @@
               :key="`${column.key}-${index}`"
               class="rh-feeling-list-item"
             >
-              <div class="rh-feeling-list-item__icon-wrap">
+              <div v-if="showIcons" class="rh-feeling-list-item__icon-wrap">
                 <img
                   v-if="getIconSrc(item.label)"
                   :src="getIconSrc(item.label)"
@@ -175,6 +175,10 @@ export default {
     defaultView: {
       type: String,
       default: "cards",
+    },
+    showIcons: {
+      type: Boolean,
+      default: true,
     },
   },
   data() {
