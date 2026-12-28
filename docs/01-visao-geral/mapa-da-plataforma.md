@@ -63,9 +63,11 @@ Um inventário completo das seções, páginas e funcionalidades visíveis ao us
 
 | Área | Caminho | Descrição |
 |---|---|---|
-| Painel inicial | `/platform` | Dashboard de indicadores e sentimentos |
-| Perguntas qualitativas | `/surveyQuestions` | Gestão de perguntas da pesquisa |
-| Funcionários | `/companies/employees` | Lista de ex-colaboradores vinculados |
+| Painel Executivo de Riscos e Impactos | `/platform` | Demais cards de impacto (placeholders) |
+| Pesquisa quantitativa | `/rh/indicadores/quantitativa` | KPIs (e-NPS, riscos, realocação, etc.) + pós-demissão / sentimentos |
+| Pesquisa qualitativa | `/rh/indicadores/qualitativa` | Respostas textuais (consulta) |
+| Funcionários / programa | `/program-people` | Pessoas do programa de recolocação |
+| Contrate Open to Work | `/replacementsReport` | Lista de profissionais OTW (outras empresas); filtros cargo/área/cidade/estado |
 
 ### Administrador da plataforma
 
@@ -78,13 +80,14 @@ Um inventário completo das seções, páginas e funcionalidades visíveis ao us
 | Planos de assinatura | `/subscriptionPlans` | Planos disponíveis na plataforma |
 | Especialistas | `/specialists` | Cadastro de consultores de RH |
 | Produtos | `/products` | Catálogo de serviços |
+| Perguntas qualitativas | `/surveyQuestions` | Gestão de perguntas da pesquisa por empresa |
 | Grupos de vídeos do simulador | `/simulatorVideosGroups` | Organização de conteúdo do simulador |
 | Vídeos do simulador | `/simulatorVideos` | Vídeos usados no simulador |
 | Adicionar produto para usuário | `/addProductToUser` | Atribuição manual de serviços |
 | Mentorias coletivas | `/mentoring` | Gestão de sessões em grupo |
 | Materiais gratuitos | `/materials` | Gestão de conteúdos educativos |
 | Ver produtos do usuário | `/viewProductsUser` | Acompanhamento de entregas |
-| Relatório de recolocação | `/replacementsReport` | Métricas de recolocados |
+| Relatório de recolocação / Open to Work | `/replacementsReport` | COMPANY_ADMIN: consulta OTW; ADMIN: mesma rota (pool completo) |
 | Meu perfil | `/profile` | Dados pessoais |
 
 ---

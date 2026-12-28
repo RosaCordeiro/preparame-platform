@@ -10,6 +10,16 @@ export const menuByUserType = {
         items: [
           { icon: "mdi-domain", label: "Empresas", url: "companies" },
           {
+            icon: "mdi-file-tree",
+            label: "Segmentos",
+            url: "segments",
+          },
+          {
+            icon: "mdi-sitemap",
+            label: "Subsegmentos",
+            url: "subsegments",
+          },
+          {
             icon: "mdi-account-multiple-plus-outline",
             label: "Usuários",
             url: "users",
@@ -30,6 +40,11 @@ export const menuByUserType = {
             url: "specialists",
           },
           { icon: "mdi-briefcase", label: "Produtos", url: "products" },
+          {
+            icon: "mdi-comment-question-outline",
+            label: "Perguntas Qualitativas",
+            url: "surveyQuestions",
+          },
         ],
       },
       {
@@ -81,6 +96,11 @@ export const menuByUserType = {
             icon: "mdi-alert-octagon-outline",
             label: "Registro de Canal de Denúncias",
             url: "whistleblowing-reports",
+          },
+          {
+            icon: "mdi-database-lock",
+            label: "Backup do Banco",
+            url: "admin/db-backups",
           },
         ],
       },
@@ -213,14 +233,25 @@ export const menuByUserType = {
         url: "platform",
       },
       {
-        icon: "mdi-chart-bar",
-        label: "Pesquisa quantitativa",
-        url: "rh/indicadores/quantitativa",
+        icon: "mdi-alert-outline",
+        label: "Indicadores de riscos",
+        children: [
+          {
+            icon: "mdi-chart-bar",
+            label: "Pesquisa quantitativa",
+            url: "rh/indicadores/quantitativa",
+          },
+          {
+            icon: "mdi-comment-text-outline",
+            label: "Pesquisa qualitativa",
+            url: "rh/indicadores/qualitativa",
+          },
+        ],
       },
       {
-        icon: "mdi-comment-text-outline",
-        label: "Pesquisa qualitativa",
-        url: "rh/indicadores/qualitativa",
+        icon: "mdi-file-document-outline",
+        label: "Relatórios NR1",
+        comingSoon: true,
       },
       {
         icon: "mdi-account-group-outline",
@@ -233,9 +264,19 @@ export const menuByUserType = {
         url: "rh/canal-denuncias",
       },
       {
-        icon: "open_in_new",
-        label: "Perguntas Qualitativas",
-        url: "surveyQuestions",
+        icon: "mdi-briefcase-outline",
+        label: "Contrate Open to Work",
+        url: "open-to-work",
+      },
+      {
+        icon: "mdi-account-check-outline",
+        label: "Ver Pessoas do Programa",
+        url: "program-people",
+      },
+      {
+        icon: "mdi-account-plus-outline",
+        label: "Adicionar Pessoas ao Programa",
+        comingSoon: true,
       },
     ],
   },

@@ -4,7 +4,7 @@
       <q-card-section class="col-12 row external-user-welcome-card-header">
         <div class="external-user-welcome-card-info col-12">
           <div class="external-user-welcome-card-first-msg">
-            Olá, {{ userName }}
+            Olá, {{ firstName }}
           </div>
           <div class="external-user-welcome-card-lead">
             Aqui no Prepara.me, orientação de carreira é pra todo mundo.
@@ -32,6 +32,7 @@
 <script>
 import { saveCrud } from "../../../general/crud/utils/saveCrud.js";
 import HomeUserEngagementActions from "../engagement/HomeUserEngagementActions.vue";
+import { firstNameFromFullName } from "src/utils/firstName";
 
 export default {
   components: {
@@ -47,6 +48,11 @@ export default {
       laborRiskAlert: false,
       simulator: false,
     };
+  },
+  computed: {
+    firstName() {
+      return firstNameFromFullName(this.userName);
+    },
   },
   created() {
     this.userAvatarUrl = localStorage.getItem("userAvatarUrl");

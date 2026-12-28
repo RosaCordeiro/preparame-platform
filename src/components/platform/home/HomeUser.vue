@@ -49,6 +49,7 @@
                 v-if="!surveyAnswered && !isRetirementPlan"
                 class="apoio-survey"
               />
+              <UserLinkedinSettings v-if="!isRetirementPlan" />
               <div class="apoio-grid">
                 <div class="apoio-cell apoio-cell--flush">
                   <ExternalUserInterviewSimulatorCard />
@@ -99,6 +100,7 @@ import ExternalUserMostCommonQuestions from "./externalUser/ExternalUserMostComm
 import ExternalUserLinkedinCover from "./externalUser/ExternalUserLinkedinCover.vue";
 import ExternalUserMentoringSchedule from "./externalUser/ExternalUserMentoringSchedule.vue";
 import ExternalSurvey from "./externalUser/ExternalSurvey.vue";
+import UserLinkedinSettings from "./UserLinkedinSettings.vue";
 
 import Schedule from "./templates/Schedule.vue";
 import UserCard from "./user/UserCard.vue";
@@ -140,6 +142,7 @@ export default {
     ExternalUserLinkedinCover,
     ExternalUserMentoringSchedule,
     ExternalSurvey,
+    UserLinkedinSettings,
     UserCard,
     Schedule,
   },

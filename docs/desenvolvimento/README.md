@@ -10,9 +10,22 @@ Documentação técnica e catálogo de **agentes de desenvolvimento** para quem 
 | Documento | Conteúdo |
 |---|---|
 | [Arquitetura frontend](arquitetura-frontend.md) | Stack, pastas `src/`, padrões globais |
+| [Especificações](especificacoes/) | SPEC + design de features (feat) |
+| [Correções](correcoes/) | CORR de fixes (causa raiz, V-xx, fixture) |
+| [Changelog (raiz)](../../CHANGELOG.md) | Histórico de mudanças do frontend |
 | [Agentes](agents/README.md) | Personas — orquestrador, novas demandas, especialistas |
 | [Demandas](demandas/README.md) | Registro de features em andamento |
+| [Futuro](futuro/README.md) | Planos guardados para implementação posterior |
 | [Skills](skills/README.md) | Skills Cursor e inventário |
+
+## Specs recentes
+
+| Feature | Docs |
+|---|---|
+| Fix: import Admin UUID `"null"` + dash | [CORR](correcoes/2026-08-16-admin-import-survey-uuid-null.md) |
+| Segmento / Subsegmento + OTW | [SPEC](especificacoes/2026-07-22-rh-segmento-subsegmento.md) · [design](especificacoes/2026-07-22-rh-segmento-subsegmento-design.md) |
+| Open to Work melhorias | [SPEC](especificacoes/2026-07-21-rh-open-to-work-melhorias.md) · [design](especificacoes/2026-07-21-rh-open-to-work-melhorias-design.md) |
+| Cards pesquisa quantitativa | [SPEC](especificacoes/2026-07-21-rh-cards-pesquisa-quantitativa.md) · [design](especificacoes/2026-07-21-rh-cards-pesquisa-quantitativa-design.md) |
 
 ## Agentes disponíveis
 
