@@ -10,8 +10,10 @@
 
     <q-select
       v-if="!disabled"
-      v-model="localValue"
-      :options="selectOptions"
+      :value="currentValue"
+      :options="visibleOptions"
+      :display-value="displayValue"
+      display-value-sanitize
       outlined
       dense
       clearable
@@ -19,11 +21,50 @@
       map-options
       options-dense
       :multiple="multiple"
-      :use-chips="multiple"
-      :placeholder="multiple ? undefined : 'Todos'"
+      :use-input="searchable"
+      input-debounce="0"
       class="rh-filter-select__control"
       popup-content-class="rh-filter-select__popup"
-    />
+      @input="onInput"
+      @filter="onFilter"
+      @popup-show="onPopupShow"
+      @popup-hide="onPopupHide"
+    >
+      <template v-if="multiple && visibleOptions.length > 1" v-slot:before-options>
+        <q-item clickable dense @click="toggleAll">
+          <q-item-section side>
+            <q-checkbox
+              dense
+              class="rh-filter-select__check"
+              tabindex="-1"
+              :value="allVisibleSelected"
+            />
+          </q-item-section>
+          <q-item-section>Selecionar todos</q-item-section>
+        </q-item>
+        <q-separator />
+      </template>
+
+      <template v-slot:option="scope">
+        <q-item v-bind="scope.itemProps" v-on="scope.itemEvents">
+          <q-item-section v-if="multiple" side>
+            <q-checkbox
+              dense
+              class="rh-filter-select__check"
+              tabindex="-1"
+              :value="scope.selected"
+            />
+          </q-item-section>
+          <q-item-section>{{ scope.opt.label }}</q-item-section>
+        </q-item>
+      </template>
+
+      <template v-slot:no-option>
+        <q-item dense>
+          <q-item-section class="text-grey-7">Nada encontrado</q-item-section>
+        </q-item>
+      </template>
+    </q-select>
 
     <div v-else class="rh-filter-select__empty">
       Sem opções
@@ -32,6 +73,8 @@
 </template>
 
 <script>
+const SEARCH_FROM = 8;
+
 export default {
   props: {
     label: {
@@ -58,14 +101,58 @@ export default {
       default: null,
     },
   },
+  data() {
+    return {
+      popupOpen: false,
+      draft: [],
+      search: "",
+    };
+  },
   computed: {
-    localValue: {
-      get() {
+    selectedValues() {
+      return Array.isArray(this.value) ? this.value : [];
+    },
+    /* Com a lista aberta, as marcações ficam no rascunho e só valem ao fechar. */
+    currentValue() {
+      if (!this.multiple) {
         return this.value;
-      },
-      set(nextValue) {
-        this.$emit("input", nextValue);
-      },
+      }
+
+      return this.popupOpen ? this.draft : this.selectedValues;
+    },
+    searchable() {
+      return this.selectOptions.length > SEARCH_FROM;
+    },
+    visibleOptions() {
+      const needle = this.search.trim().toLowerCase();
+
+      return needle
+        ? this.selectOptions.filter(({ label }) =>
+            label.toLowerCase().includes(needle)
+          )
+        : this.selectOptions;
+    },
+    allVisibleSelected() {
+      return this.visibleOptions.every(({ value }) =>
+        this.currentValue.includes(value)
+      );
+    },
+    displayValue() {
+      if (this.popupOpen && this.searchable) {
+        return "";
+      }
+
+      const selected = this.multiple ? this.currentValue : [this.value];
+
+      if (selected.length > 1) {
+        return `${selected.length} selecionados`;
+      }
+
+      const option = this.selectOptions.find(
+        ({ value }) => value === selected[0]
+      );
+
+      return option ? option.label : String(selected[0] || "Todos");
     },
     selectOptions() {
       return (this.options || []).map((option) => {
@@ -100,6 +187,45 @@ export default {
       return this.value !== null && this.value !== undefined && this.value !== "";
     },
   },
+  methods: {
+    onInput(nextValue) {
+      if (this.multiple && this.popupOpen) {
+        this.draft = nextValue || [];
+        return;
+      }
+
+      this.$emit("input", this.multiple ? nextValue || [] : nextValue);
+    },
+    onFilter(search, update) {
+      update(() => {
+        this.search = search;
+      });
+    },
+    onPopupShow() {
+      this.draft = this.selectedValues.slice();
+      this.popupOpen = true;
+    },
+    onPopupHide() {
+      const before = this.selectedValues;
+      const changed =
+        this.draft.length !== before.length ||
+        this.draft.some((item) => !before.includes(item));
+
+      this.popupOpen = false;
+      this.search = "";
+
+      if (this.multiple && changed) {
+        this.$emit("input", this.draft);
+      }
+    },
+    toggleAll() {
+      const visible = this.visibleOptions.map(({ value }) => value);
+
+      this.draft = this.allVisibleSelected
+        ? this.draft.filter((item) => !visible.includes(item))
+        : [...new Set([...this.draft, ...visible])];
+    },
+  },
 };
 </script>
 
@@ -117,6 +243,11 @@ export default {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #667998;
+}
+
+/* O clique é da linha inteira; a caixa só mostra o estado. */
+.rh-filter-select__check {
+  pointer-events: none;
 }
 
 .rh-filter-select__control {

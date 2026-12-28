@@ -11,6 +11,13 @@ function urlQueryBuilder(url, cols) {
 
     if (filters.length > 0) {
         filters.forEach((filter) => {
+            if (filter && Array.isArray(filter.model)) {
+                filter = {
+                    name: filter.name,
+                    model: filter.model.length > 0 ? JSON.stringify(filter.model) : "",
+                };
+            }
+
             if (filter && filter.model !== undefined && filter.model !== null && filter.model !== "") {
                 if (queryString) {
                     queryString += "&";

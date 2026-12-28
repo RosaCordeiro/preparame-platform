@@ -322,9 +322,11 @@ export function summarizeActiveFilters(filterSet, formatters = {}) {
       return;
     }
 
-    parts.push(
-      formatter ? `${prefix}: ${formatter(value)}` : `${prefix}: ${value}`
+    const labels = [].concat(value).map((item) =>
+      formatter ? formatter(item) : item
     );
+
+    parts.push(`${prefix}: ${labels.join(", ")}`);
   };
 
   if (hasFilterValue(filterSet.periodStart) || hasFilterValue(filterSet.periodEnd)) {

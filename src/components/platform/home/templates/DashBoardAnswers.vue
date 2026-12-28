@@ -1536,7 +1536,10 @@ export default {
 
       setTimeout(() => {
         document.querySelectorAll(".apexcharts-legend-text").forEach((el) => {
-          el.parentElement.classList.add(this.formatFeeling(el.innerHTML));
+          const legendClass = this.formatFeeling(el.innerHTML)
+            .trim()
+            .replace(/\s+/g, "-");
+          if (legendClass) el.parentElement.classList.add(legendClass);
 
           //console.log(el.parentElement);
           /* get pattern and first childreh */
@@ -1596,15 +1599,15 @@ export default {
         period: null,
         periodStart: null,
         periodEnd: null,
-        unity: null,
-        area: null,
-        role: null,
-        dismissalType: null,
-        gender: null,
-        etnia: null,
-        pcd: null,
-        state: null,
-        city: null,
+        unity: [],
+        area: [],
+        role: [],
+        dismissalType: [],
+        gender: [],
+        etnia: [],
+        pcd: [],
+        state: [],
+        city: [],
       };
     },
     hasFilterValue(value) {

@@ -15,62 +15,14 @@
               programa de recolocação (LinkedIn opcional).
             </p>
             <div class="row q-gutter-md q-mb-md items-end">
-              <q-input
-                outlined
-                dense
-                label="Cargo"
-                v-model="openToWorkFilters.position"
-                clearable
-                class="col-12 col-md-3"
-              />
-              <q-input
-                outlined
-                dense
-                label="Área"
-                v-model="openToWorkFilters.department"
-                clearable
-                class="col-12 col-md-3 otw-filter-area"
-              />
-              <q-input
-                outlined
-                dense
-                label="Cidade"
-                v-model="openToWorkFilters.city"
-                clearable
-                class="col-12 col-md-2"
-              />
-              <q-input
-                outlined
-                dense
-                label="Estado"
-                v-model="openToWorkFilters.state"
-                clearable
-                class="col-12 col-md-2"
-              />
-              <q-select
-                outlined
-                dense
-                clearable
-                label="Segmento"
-                v-model="openToWorkFilters.segmentId"
-                :options="segmentOptions"
-                option-value="id"
-                option-label="name"
-                emit-value
-                map-options
-                class="col-12 col-md-3"
-              />
-              <q-select
-                outlined
-                dense
-                clearable
-                label="Subsegmento"
-                v-model="openToWorkFilters.subsegmentId"
-                :options="filteredSubsegmentOptions"
-                option-value="id"
-                option-label="name"
-                emit-value
-                map-options
+              <RhFilterSelect
+                v-for="field in filterFields"
+                :key="field.key"
+                v-model="openToWorkFilters[field.key]"
+                multiple
+                :label="field.label"
+                :options="field.options"
+                :disabled="field.options.length === 0"
                 class="col-12 col-md-3"
               />
               <div class="col-12 col-md-auto row q-gutter-sm">
@@ -141,26 +93,32 @@
 import axios from "axios";
 import { baseApiUrl, showError } from "../../../global";
 import Breadcrumbs from "../../general/Breacrumbs.vue";
+import RhFilterSelect from "../home/company/RhFilterSelect.vue";
+import { uniqueOptions } from "../../../utils/filterOptions";
 import { toTitleCasePersonName } from "../../../utils/firstName";
+
+const emptyFilters = () => ({
+  position: [],
+  department: [],
+  city: [],
+  state: [],
+  segmentId: [],
+  subsegmentId: [],
+});
 
 export default {
   name: 'OpenToWorkReport',
   components: {
     Breadcrumbs,
+    RhFilterSelect,
   },
   data() {
     return {
       breadcrumbs: [{ title: "Open to Work", to: "" }],
       segments: [],
       subsegments: [],
-      openToWorkFilters: {
-        position: '',
-        department: '',
-        city: '',
-        state: '',
-        segmentId: null,
-        subsegmentId: null,
-      },
+      openToWorkFilters: emptyFilters(),
+      candidateOptions: { position: [], department: [], city: [], state: [] },
       openToWorkCandidates: [],
       loadingOpenToWork: false,
       openToWorkColumns: [
@@ -176,28 +134,33 @@ export default {
     };
   },
   computed: {
-    segmentOptions() {
-      return this.segments;
+    filteredSubsegments() {
+      const { segmentId } = this.openToWorkFilters;
+
+      return segmentId.length === 0
+        ? this.subsegments
+        : this.subsegments.filter((s) => segmentId.includes(s.segmentId));
     },
-    filteredSubsegmentOptions() {
-      if (!this.openToWorkFilters.segmentId) {
-        return this.subsegments;
-      }
-      return this.subsegments.filter(
-        (s) => s.segmentId === this.openToWorkFilters.segmentId
-      );
+    filterFields() {
+      const toOptions = (list) =>
+        list.map(({ id, name }) => ({ label: name, value: id }));
+
+      return [
+        { key: 'position', label: 'Cargo', options: this.candidateOptions.position },
+        { key: 'department', label: 'Área', options: this.candidateOptions.department },
+        { key: 'city', label: 'Cidade', options: this.candidateOptions.city },
+        { key: 'state', label: 'Estado', options: this.candidateOptions.state },
+        { key: 'segmentId', label: 'Segmento', options: toOptions(this.segments) },
+        { key: 'subsegmentId', label: 'Subsegmento', options: toOptions(this.filteredSubsegments) },
+      ];
     },
   },
   watch: {
     "openToWorkFilters.segmentId"() {
-      if (
-        this.openToWorkFilters.subsegmentId &&
-        !this.filteredSubsegmentOptions.some(
-          (s) => s.id === this.openToWorkFilters.subsegmentId
-        )
-      ) {
-        this.openToWorkFilters.subsegmentId = null;
-      }
+      const available = this.filteredSubsegments.map(({ id }) => id);
+
+      this.openToWorkFilters.subsegmentId =
+        this.openToWorkFilters.subsegmentId.filter((id) => available.includes(id));
     },
   },
   methods: {
@@ -205,14 +168,7 @@ export default {
       return toTitleCasePersonName(name);
     },
     clearOpenToWorkFilters() {
-      this.openToWorkFilters = {
-        position: '',
-        department: '',
-        city: '',
-        state: '',
-        segmentId: null,
-        subsegmentId: null,
-      };
+      this.openToWorkFilters = emptyFilters();
       this.loadOpenToWorkCandidates();
     },
     notifyMissingLinkedin() {
@@ -243,20 +199,9 @@ export default {
 
       try {
         const params = {};
-        const {
-          position,
-          department,
-          city,
-          state,
-          segmentId,
-          subsegmentId,
-        } = this.openToWorkFilters;
-        if (position) params.position = position;
-        if (department) params.department = department;
-        if (city) params.city = city;
-        if (state) params.state = state;
-        if (segmentId) params.segmentId = segmentId;
-        if (subsegmentId) params.subsegmentId = subsegmentId;
+        Object.entries(this.openToWorkFilters).forEach(([name, values]) => {
+          if (values && values.length > 0) params[name] = JSON.stringify(values);
+        });
 
         const response = await axios.get(
           `${baseApiUrl}/companies/employees/open-to-work`,
@@ -269,6 +214,13 @@ export default {
         );
 
         this.openToWorkCandidates = response.data || [];
+
+        // Sem filtro a lista vem completa: é dela que saem as opções.
+        if (Object.keys(params).length === 0) {
+          Object.keys(this.candidateOptions).forEach((field) => {
+            this.candidateOptions[field] = uniqueOptions(this.openToWorkCandidates, field);
+          });
+        }
       } catch (error) {
         showError(error);
       } finally {
@@ -331,17 +283,6 @@ export default {
   color: rgba(26, 39, 183, 1);
   text-decoration: underline;
   cursor: pointer;
-}
-
-.otw-filter-area ::v-deep .q-field__control:before {
-  border-color: #15aa7c !important;
-  border-width: 2px !important;
-}
-
-.otw-filter-area ::v-deep .q-field__control:hover:before,
-.otw-filter-area ::v-deep .q-field--focused .q-field__control:before {
-  border-color: #128564 !important;
-  border-width: 2px !important;
 }
 
 .otw-btn-profile {

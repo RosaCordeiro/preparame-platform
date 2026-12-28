@@ -8,6 +8,7 @@
       :url="url"
       block-create-new
       block-remove
+      @loaded="fillFilterOptions"
     >
       <template #title>
         <div class="row justify-end">
@@ -30,6 +31,7 @@ import { downloadFile } from "src/utils/downloadFile";
 import CrudQuery from "../../general/crud/CrudQuery.vue";
 import axios from "axios";
 import { baseApiUrl, showError } from "src/global";
+import { uniqueOptions } from "src/utils/filterOptions";
 
 const DISMISSAL_TYPE_LABELS = {
   voluntary: "Voluntária",
@@ -87,8 +89,9 @@ export default {
           size: "4",
           row: 2,
           col: 1,
-          model: "",
-          type: "Input",
+          model: [],
+          type: "MultiSelect",
+          options: [],
           visible: true,
         },
         unity: {
@@ -97,8 +100,9 @@ export default {
           size: "4",
           row: 2,
           col: 2,
-          model: "",
-          type: "Input",
+          model: [],
+          type: "MultiSelect",
+          options: [],
           visible: true,
         },
         dismissalType: {
@@ -107,10 +111,9 @@ export default {
           size: "4",
           row: 2,
           col: 3,
-          model: "",
-          type: "Select",
+          model: [],
+          type: "MultiSelect",
           options: [
-            { label: "Todos", value: "" },
             { label: "Voluntária", value: "voluntary" },
             { label: "Involuntária", value: "involuntary" },
           ],
@@ -293,6 +296,10 @@ export default {
     };
   },
   methods: {
+    fillFilterOptions(people) {
+      this.filters.department.options = uniqueOptions(people, "department");
+      this.filters.unity.options = uniqueOptions(people, "unity");
+    },
     downloadModelo: async function () {
       const config = {
         method: "GET",

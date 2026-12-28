@@ -126,7 +126,7 @@ export default {
       ? this.filters
       : Object.values(this.filters || {});
 
-    this.filter(filterList);
+    this.filter(filterList).then(() => this.$emit("loaded", this.data));
 
     adjustColumnsAndRowsRegister(this.filters, this.rows);
   }

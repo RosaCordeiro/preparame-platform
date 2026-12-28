@@ -20,7 +20,6 @@
       </div>
 
       <RhFilterPanel
-        single-select
         :disable-filters="disableFilters"
         :parameters="parameters"
         :period-start="set.periodStart"
@@ -74,6 +73,7 @@
 
 <script>
 import RhFilterPanel from "./RhFilterPanel.vue";
+import { hasFilterValue } from "../../../../utils/rhMetricDisplay";
 
 export default {
   components: {
@@ -114,9 +114,6 @@ export default {
       this.emitUpdatedSets(nextSets);
       this.$emit("change");
     },
-    hasFilterValue(value) {
-      return value !== null && value !== undefined && value !== "";
-    },
     formatChipDate(isoDate) {
       const match = String(isoDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!match) {
@@ -128,63 +125,32 @@ export default {
     selectedFiltersForSet(set) {
       const filters = [];
 
-      if (this.hasFilterValue(set.periodStart) || this.hasFilterValue(set.periodEnd)) {
-        const start = this.hasFilterValue(set.periodStart)
+      if (hasFilterValue(set.periodStart) || hasFilterValue(set.periodEnd)) {
+        const start = hasFilterValue(set.periodStart)
           ? this.formatChipDate(set.periodStart)
           : "…";
-        const end = this.hasFilterValue(set.periodEnd)
+        const end = hasFilterValue(set.periodEnd)
           ? this.formatChipDate(set.periodEnd)
           : "…";
         filters.push(`${start} → ${end}`);
-      } else if (this.hasFilterValue(set.period)) {
+      } else if (hasFilterValue(set.period)) {
         filters.push(set.period);
       }
 
-      if (this.hasFilterValue(set.area)) {
-        filters.push(set.area);
-      }
+      const pushEach = (values, format = (value) => value) =>
+        filters.push(...(values || []).map(format));
+      const labelFrom = (options) => (value) =>
+        this.getOptionLabel(options, value);
 
-      if (this.hasFilterValue(set.role)) {
-        filters.push(set.role);
-      }
-
-      if (this.hasFilterValue(set.unity)) {
-        filters.push(set.unity);
-      }
-
-      if (this.hasFilterValue(set.state)) {
-        if (typeof set.state === "object" && set.state.value) {
-          filters.push(set.state.value);
-        } else {
-          filters.push(set.state);
-        }
-      }
-
-      if (this.hasFilterValue(set.city)) {
-        if (typeof set.city === "object" && set.city.label) {
-          filters.push(set.city.label.split(" (")[0]);
-        } else {
-          filters.push(set.city);
-        }
-      }
-
-      if (this.hasFilterValue(set.dismissalType)) {
-        filters.push(
-          this.getOptionLabel(this.dismissalTypeOptions, set.dismissalType)
-        );
-      }
-
-      if (this.hasFilterValue(set.gender)) {
-        filters.push(this.getOptionLabel(this.genderOptions, set.gender));
-      }
-
-      if (this.hasFilterValue(set.etnia)) {
-        filters.push(this.getOptionLabel(this.etniaOptions, set.etnia));
-      }
-
-      if (this.hasFilterValue(set.pcd)) {
-        filters.push(`PCD: ${set.pcd}`);
-      }
+      pushEach(set.area);
+      pushEach(set.role);
+      pushEach(set.unity);
+      pushEach(set.state);
+      pushEach(set.city);
+      pushEach(set.dismissalType, labelFrom(this.dismissalTypeOptions));
+      pushEach(set.gender, labelFrom(this.genderOptions));
+      pushEach(set.etnia, labelFrom(this.etniaOptions));
+      pushEach(set.pcd, (value) => `PCD: ${value}`);
 
       return filters;
     },

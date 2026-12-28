@@ -77,7 +77,7 @@
       label="Unidade"
       :options="parameters.unity || []"
       :value="unity"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:unity', $event)"
       :disabled="isFieldDisabled(parameters.unity)"
     />
@@ -86,7 +86,7 @@
       label="Área"
       :options="parameters.area || []"
       :value="area"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:area', $event)"
       :disabled="isFieldDisabled(parameters.area)"
     />
@@ -95,7 +95,7 @@
       label="Cargo"
       :options="parameters.role || []"
       :value="role"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:role', $event)"
       :disabled="isFieldDisabled(parameters.role)"
     />
@@ -104,7 +104,7 @@
       label="Tipo de demissão"
       :options="parameters.dismissalType || []"
       :value="dismissalType"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:dismissalType', $event)"
       :disabled="isFieldDisabled(parameters.dismissalType)"
       :option-label-fn="(v) => getOptionLabel(dismissalTypeOptions, v)"
@@ -114,7 +114,7 @@
       label="Gênero"
       :options="parameters.gender || []"
       :value="gender"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:gender', $event)"
       :disabled="isFieldDisabled(parameters.gender)"
       :option-label-fn="(v) => getOptionLabel(genderOptions, v)"
@@ -124,7 +124,7 @@
       label="Etnia"
       :options="parameters.etnia || []"
       :value="etnia"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:etnia', $event)"
       :disabled="isFieldDisabled(parameters.etnia)"
       :option-label-fn="(v) => getOptionLabel(etniaOptions, v)"
@@ -134,7 +134,7 @@
       label="PCD"
       :options="parameters.pcd || []"
       :value="pcd"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:pcd', $event)"
       :disabled="isFieldDisabled(parameters.pcd)"
     />
@@ -143,7 +143,7 @@
       label="Estado"
       :options="parameters.state || []"
       :value="state"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:state', $event)"
       :disabled="isFieldDisabled(parameters.state)"
     />
@@ -152,7 +152,7 @@
       label="Cidade"
       :options="parameters.city || []"
       :value="city"
-      :multiple="!singleSelect"
+      multiple
       @input="$emit('update:city', $event)"
       :disabled="isFieldDisabled(parameters.city)"
     />
@@ -170,10 +170,6 @@ export default {
   },
   props: {
     disableFilters: {
-      type: Boolean,
-      default: false,
-    },
-    singleSelect: {
       type: Boolean,
       default: false,
     },
