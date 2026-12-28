@@ -59,6 +59,21 @@ const tests = {
       { name: "Assédio", open: 1, resolved: 1 },
       { name: "Fraude", open: 1, resolved: 0 },
     ]),
+  "resolvidos sobre total somam as linhas do relatorio": () => {
+    assert.deepStrictEqual(
+      api.summarizeResolved([
+        { total: 5, open: 4, resolved: 1 },
+        { total: "7", open: "5", resolved: "2" },
+      ]),
+      { total: 12, resolved: 3, percent: 25 }
+    );
+    assert.deepStrictEqual(api.summarizeResolved([]), {
+      total: 0,
+      resolved: 0,
+      percent: NaN,
+    });
+    assert.strictEqual(api.summarizeResolved(undefined).total, 0);
+  },
   "opcoes nao repetem": () =>
     assert.deepStrictEqual(
       api.optionsFrom(reports, "company").map((item) => item.value),

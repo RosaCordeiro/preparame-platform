@@ -62,7 +62,7 @@ ROI numérico: N/A — ainda não estimado.
 - Especialista: não participa deste canal.
 - Chat, anexo, mediação, protocolo externo ou prazo legal: não foram pedidos neste MVP.
 - Unificar com “Dúvidas sobre a Rescisão” / `laborRiskAlert`: é outro fluxo, de pedido de contato.
-- Métrica PRE-13 como card próprio do Painel Executivo, além do relatório por categoria: fica para fatia seguinte, para não misturar o card executivo com o canal.
+- Métrica PRE-13 como card próprio do Painel Executivo, além do relatório por categoria: fica para fatia seguinte, para não misturar o card executivo com o canal. **Atualização (28/12/2026):** entregue depois, no card "Conflitos resolvidos / total", que soma só as categorias com 5 ou mais registros do relatório.
 - Introduzir hub Clamed, procedimento SC, `@clamed/logger` ou `light-node-metrics`: o produto autentica com o token próprio e ainda não usa essa stack.
 
 ### 4.3 Premissas e dependências

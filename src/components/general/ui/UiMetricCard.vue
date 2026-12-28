@@ -39,6 +39,11 @@
       <span>Dados em breve</span>
     </div>
 
+    <div v-else-if="actionLabel" class="rh-metric-card__action">
+      <span>{{ actionLabel }}</span>
+      <q-icon name="mdi-arrow-right" size="18px" />
+    </div>
+
     <div v-else class="rh-metric-card__rows">
       <UiProgressRow
         v-for="(row, index) in displayRows"
@@ -131,6 +136,11 @@ export default {
     comingSoon: {
       type: Boolean,
       default: false,
+    },
+    // Card que so leva a outra tela: mostra este texto no lugar das barras.
+    actionLabel: {
+      type: String,
+      default: "",
     },
     hideGeneral: {
       type: Boolean,
@@ -269,6 +279,21 @@ export default {
   gap: 14px;
   flex: 1;
   min-height: 0;
+}
+
+.rh-metric-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 120px;
+  border-radius: 12px;
+  background: #f1faf6;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0e7a59;
 }
 
 .rh-metric-card__soon-badge {

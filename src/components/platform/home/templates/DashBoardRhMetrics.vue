@@ -104,7 +104,7 @@ function mapChannelCards(list) {
     props: {
       title: card.title,
       subtitle: "Abre o relatório por categoria, sem texto e sem autor",
-      companyValue: "Ver relatório",
+      actionLabel: "Ver relatório",
       hideGeneral: true,
     },
   }));
@@ -147,6 +147,10 @@ export default {
     exEmployeeEvaluationGeneral: {
       type: [Number, String],
       default: NaN,
+    },
+    resolvedConflicts: {
+      type: Object,
+      default: () => ({ total: 0, resolved: 0, percent: NaN }),
     },
     expandedMetricKey: {
       type: String,
@@ -336,9 +340,37 @@ export default {
         },
       ];
     },
+    resolvedConflictsCard() {
+      const { total, resolved, percent } = this.resolvedConflicts;
+      const title = "Conflitos resolvidos / total";
+
+      return {
+        key: "resolvedConflicts",
+        component: "RhMetricCard",
+        comingSoon: false,
+        hideTimeline: true,
+        channelReport: true,
+        infoLabel: title,
+        props: {
+          title,
+          subtitle: "Registros do canal que a própria pessoa marcou como resolvidos",
+          compareRows: [
+            {
+              label: "Sua Empresa",
+              subtitle: total > 0 ? `${resolved} de ${total} resolvidos` : "",
+              value: percent,
+              insufficient: total === 0,
+            },
+          ],
+          suffix: "%",
+          hideGeneral: true,
+        },
+      };
+    },
     panelRemainderCards() {
       const comingSoon = [
         ...mapChannelCards(CHANNEL_CARDS),
+        this.resolvedConflictsCard,
         ...mapComingSoonCards(COMING_SOON_CARDS),
       ];
       const socialImpactCard = {

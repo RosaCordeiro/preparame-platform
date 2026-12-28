@@ -443,6 +443,7 @@
       <DashBoardRhMetrics
         v-if="showRhMetrics"
         card-catalog="panelRemainder"
+        :resolved-conflicts="resolvedConflicts"
         :compare-results="compareResults"
         :compare-filter-sets="compareFilterSets"
         :summarize-filter-set="summarizeFilterSet"
@@ -851,6 +852,8 @@ import UiProgressRow from "../../../general/ui/UiProgressRow.vue";
 import RhCompareFilters from "../company/RhCompareFilters.vue";
 import DashBoardRhMetrics from "./DashBoardRhMetrics.vue";
 import DashBoardRhSurveys from "./DashBoardRhSurveys.vue";
+import { getJson } from "../../whistleblowing/whistleblowingApi";
+import { summarizeResolved } from "../../whistleblowing/whistleblowingFilters";
 import {
   buildFeelingMapCharts,
   buildFeelingSurveyColumns,
@@ -949,6 +952,7 @@ export default {
       loadRequestId: 0,
       exEmployeeEvaluationCompany: NaN,
       exEmployeeEvaluationGeneral: NaN,
+      resolvedConflicts: summarizeResolved([]),
     };
   },
   props: {
@@ -1917,6 +1921,14 @@ export default {
 
       return this.removePercent(raw);
     },
+    async loadResolvedConflicts() {
+      try {
+        const report = await getJson("/whistleblowing/report");
+        this.resolvedConflicts = summarizeResolved(report.items);
+      } catch (error) {
+        this.resolvedConflicts = summarizeResolved([]);
+      }
+    },
     async loadExEmployeeEvaluation() {
       if (!this.companyId || this.companyId === "null") {
         return;
@@ -2586,6 +2598,10 @@ export default {
 
     if (this.isRhVariant) {
       this.compareFilterSets = [this.createCompareFilterSet("Filtro 1")];
+    }
+
+    if (this.showRhMetrics) {
+      this.loadResolvedConflicts();
     }
 
     if (this.userType !== "ADMIN") {

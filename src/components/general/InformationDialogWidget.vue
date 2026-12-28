@@ -269,6 +269,16 @@
           </p>
         </div>
 
+        <div v-else-if="id === 'Conflitos resolvidos / total'">
+          <span>Conflitos resolvidos / total</span>
+          <p>
+            Mostra quantos registros do canal da sua empresa já foram resolvidos,
+            em relação ao total. Quem marca como resolvido é a própria pessoa que
+            registrou. Para proteger o anonimato, só entram na conta as
+            categorias com pelo menos 5 registros.
+          </p>
+        </div>
+
         <div v-else-if="id === 'Redução de impacto reputacional'">
           <span>Redução de impacto reputacional</span>
           <p>

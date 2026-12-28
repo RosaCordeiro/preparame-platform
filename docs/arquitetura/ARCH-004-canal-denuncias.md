@@ -789,7 +789,7 @@ Desativar categoria; registro permanece para auditoria da data de resolução.
 
 ### ADR-05 — Cards RH no mesmo relatório
 
-PRE-9, PRE-10, PRE-11 (deep-link), PRE-12 não ganham telas próprias nesta entrega. Os cards `newConflictManagement`, `newWhistleblowingChannel` e `laborRiskReduction` abrem o relatório agregado. PRE-13 permanece fora, como card próprio.
+PRE-9, PRE-10, PRE-11 (deep-link), PRE-12 não ganham telas próprias nesta entrega. Os cards `newConflictManagement`, `newWhistleblowingChannel` e `laborRiskReduction` abrem o relatório agregado. PRE-13 permanece fora, como card próprio. **Atualização (28/12/2026):** o card próprio entrou depois ("Conflitos resolvidos / total"), só no app, somando `total` e `resolved` de `GET /whistleblowing/report`.
 
 ### ADR-06 — Prefixo `/whistleblowing`
 

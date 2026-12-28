@@ -77,10 +77,27 @@ function totalsByCategory(reports) {
   );
 }
 
+// Resolvidos sobre o total, somando as linhas do relatorio do RH. A API so
+// devolve categorias com o minimo de registros; somar as demais exporia as
+// categorias pequenas por subtracao.
+function summarizeResolved(items) {
+  const sum = (key) =>
+    (items || []).reduce((acc, item) => acc + (Number(item[key]) || 0), 0);
+  const total = sum("total");
+  const resolved = sum("resolved");
+
+  return {
+    total,
+    resolved,
+    percent: total > 0 ? Math.round((resolved / total) * 100) : NaN,
+  };
+}
+
 export {
   STATUS_LABELS,
   filterCategories,
   filterReports,
   optionsFrom,
+  summarizeResolved,
   totalsByCategory,
 };
