@@ -82,7 +82,7 @@ Resumo dos produtos/serviços ativos — mentorias disponíveis, revisões pende
 | Materiais extras (menu) | Baixar 100 capas para LinkedIn, e-book das 50 perguntas e modelo de currículo. No plano de aposentadoria, só o e-book |
 | Minhas mentorias | Ver horários já marcados, sem baixar documento |
 | Agendar mentoria individual | Abrir a grade do produto que ainda não tem horário |
-| Dúvidas sobre a rescisão | Pedir contato uma vez sobre o encerramento |
+| Dúvidas sobre a rescisão | Pedir contato uma vez sobre o encerramento, escrevendo a dúvida se quiser. O texto vai por e-mail para a equipe da Prepara.me e não fica gravado |
 | Canal de Denúncia | Registrar problemas com a empresa, acompanhar a própria lista e marcar resolvido. Sem empresa vinculada, o canal bloqueia o envio. |
 
 ## Variações de experiência

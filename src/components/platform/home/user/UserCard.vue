@@ -98,7 +98,7 @@
             "
             type="button"
             class="user-card-action user-card-action--ghost"
-            @click="laborRiskAlertDialog = true"
+            @click="goUrl(`passos/duvidas-rescisao`)"
           >
             Dúvidas sobre encerramento de contrato
           </button>
@@ -112,36 +112,10 @@
         </div>
       </q-card-section>
     </q-card>
-
-    <q-dialog v-model="laborRiskAlertDialog">
-      <q-card style="min-width: 350px">
-        <q-card-section>
-          <div class="row q-mt-sm">
-            <div class="crud-title">
-              Ao clicar em confirmar, entraremos em contato para esclarecer
-              melhor suas pendências ou dúvidas trabalhistas com sua última
-              empresa.
-            </div>
-          </div>
-        </q-card-section>
-
-        <q-card-actions align="right" class="text-primary">
-          <q-btn label="Cancelar" color="negative" v-close-popup />
-          <q-btn
-            label="Confirmar"
-            color="primary"
-            @click="laborRiskAlertUpdate()"
-            v-close-popup
-          />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
   </div>
 </template>
 
 <script>
-import { saveCrud } from "./../../../general/crud/utils/saveCrud.js";
-
 export default {
   props: ["products", "interviewSimulator", "isRetirementPlan"],
   data() {
@@ -149,7 +123,6 @@ export default {
       userAvatarUrl: "",
       userName: "",
       surveyAnswered: false,
-      laborRiskAlertDialog: false,
       showExchange: false,
       laborRiskAlert: false,
       simulator: false,
@@ -335,29 +308,6 @@ export default {
         planId: this.planId,
         planName: this.planName,
       });
-    },
-
-    laborRiskAlertUpdate: async function () {
-      const userUpdate = {
-        laborRiskAlert: "ALERT",
-      };
-
-      const userUpdated = await saveCrud(
-        "users/updateLaborRiskAlert",
-        userUpdate,
-        "put"
-      );
-
-      if (userUpdated && userUpdated.status == 204) {
-        localStorage.setItem("laborRiskAlert", "ALERT");
-
-        this.$q.notify({
-          type: "success",
-          message: "Conversa sobre conciliação solicitada.",
-        });
-
-        this.laborRiskAlert = true;
-      }
     },
   },
 };

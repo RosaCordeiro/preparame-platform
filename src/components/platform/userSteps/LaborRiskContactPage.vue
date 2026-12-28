@@ -8,15 +8,26 @@
       </p>
       <template v-else>
         <p class="user-steps-body">
-          Ao clicar em confirmar, entraremos em contato para esclarecer melhor
-          suas pendências ou dúvidas trabalhistas com sua última empresa.
+          Conte qual é a sua dúvida ou pendência trabalhista com sua última
+          empresa e entraremos em contato. O texto vai só para a equipe da
+          Prepara.me.
         </p>
+        <q-input
+          v-model="question"
+          class="labor-risk-question"
+          type="textarea"
+          label="Sua dúvida (opcional)"
+          outlined
+          counter
+          maxlength="1000"
+          :disable="submitting"
+        />
         <q-btn
           class="user-steps-primary"
-          label="Confirmar"
+          label="Enviar"
           unelevated
           no-caps
-          :disable="submitting"
+          :loading="submitting"
           @click="confirm"
         />
       </template>
@@ -32,6 +43,7 @@ export default {
     return {
       alreadyRequested: false,
       submitting: false,
+      question: "",
     };
   },
   methods: {
@@ -45,7 +57,7 @@ export default {
       try {
         const response = await saveCrud(
           "users/updateLaborRiskAlert",
-          { laborRiskAlert: "ALERT" },
+          { laborRiskAlert: "ALERT", question: this.question.trim() },
           "put"
         );
 
@@ -53,7 +65,7 @@ export default {
           localStorage.setItem("laborRiskAlert", "ALERT");
           this.$q.notify({
             type: "success",
-            message: "Conversa sobre conciliação solicitada.",
+            message: "Pedido enviado. Entraremos em contato.",
           });
           this.alreadyRequested = true;
         }
@@ -92,6 +104,10 @@ export default {
   @include vu-card;
   padding: $vu-space;
   max-width: 640px;
+}
+
+.labor-risk-question {
+  margin-bottom: 12px;
 }
 
 .user-steps-primary {
