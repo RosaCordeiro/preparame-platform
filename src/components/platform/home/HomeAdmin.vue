@@ -143,6 +143,20 @@
               </q-btn>
 
               <q-btn
+                color="positive"
+                icon="mdi-download"
+                label="Baixar modelo voluntária"
+                class="col"
+                @click="downloadVoluntaryTemplate"
+                :loading="downloadVoluntaryTemplateLoading"
+                no-caps
+              >
+                <q-tooltip
+                  >Baixa o modelo Excel para pesquisas voluntárias</q-tooltip
+                >
+              </q-btn>
+
+              <q-btn
                 color="primary"
                 icon="mdi-upload"
                 label="Importar Existente"
@@ -188,6 +202,9 @@
 import axios from "axios";
 import { baseApiUrl, showDeuCerto, showError } from "../../../global";
 import { downloadFile } from "src/utils/downloadFile";
+import {
+  resolveImportOutcome,
+} from "src/utils/adminImportDashboard";
 import DashBoardAnswers from "./templates/DashBoardAnswers.vue";
 import ConfirmScheduleDialog from "src/components/ConfirmScheduleDialog.vue";
 
@@ -206,6 +223,7 @@ export default {
       importLoading: false,
       showImportDialog: false,
       downloadTemplateLoading: false,
+      downloadVoluntaryTemplateLoading: false,
       dashboardKey: 0,
     };
   },
@@ -349,12 +367,15 @@ export default {
           throw new Error(result.message || "Erro na importação");
         }
 
+        const outcome = resolveImportOutcome(result);
+        const { successCount, errorCount } = outcome;
+
         // Mostrar resumo da importação
         let message = `<div style="text-align: left;">`;
-        message += `<p><strong>${result.success} registros importados com sucesso</strong></p>`;
+        message += `<p><strong>${successCount} registros importados com sucesso</strong></p>`;
 
-        if (result.errors && result.errors.length > 0) {
-          message += `<p><strong>${result.errors.length} erros encontrados:</strong></p>`;
+        if (errorCount > 0) {
+          message += `<p><strong>${errorCount} erros encontrados:</strong></p>`;
           message += `<ul>`;
           result.errors.forEach((error) => {
             message += `<li>Linha ${error.row}: ${error.reason}</li>`;
@@ -370,21 +391,25 @@ export default {
           ok: "Fechar",
         });
 
-        // Notificar sucesso
-        this.$q.notify({
-          type: "positive",
-          message: `Importação concluída! ${result.success} registros processados.`,
-        });
+        if (outcome.shouldRefreshDashboard) {
+          this.$q.notify({
+            type: outcome.notifyType,
+            message: outcome.notifyMessage,
+          });
 
-        // Notificar que o dashboard está sendo atualizado
-        this.$q.notify({
-          type: "info",
-          message: "Atualizando dashboard...",
-          timeout: 2000,
-        });
+          this.$q.notify({
+            type: "info",
+            message: "Atualizando dashboard...",
+            timeout: 2000,
+          });
 
-        // Forçar atualização do dashboard
-        this.refreshDashboard();
+          this.refreshDashboard();
+        } else if (outcome.notifyType) {
+          this.$q.notify({
+            type: outcome.notifyType,
+            message: outcome.notifyMessage,
+          });
+        }
       } catch (error) {
         console.error("Erro na importação:", error);
         this.$q.notify({
@@ -442,29 +467,60 @@ export default {
         this.downloadTemplateLoading = false;
       }
     },
+    async downloadVoluntaryTemplate() {
+      this.downloadVoluntaryTemplateLoading = true;
+
+      try {
+        const response = await fetch(
+          `${baseApiUrl}/reports/npsSurveyAnswers/import/template/voluntary`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          }
+        );
+
+        if (!response.ok) throw new Error("Erro ao baixar o modelo");
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Modelo Voluntária.xlsx";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        this.$q.notify({
+          type: "positive",
+          message: "Modelo voluntária baixado com sucesso!",
+        });
+        this.showImportDialog = false;
+      } catch (error) {
+        this.$q.notify({
+          type: "negative",
+          message: "Erro ao baixar o modelo voluntária",
+        });
+      } finally {
+        this.downloadVoluntaryTemplateLoading = false;
+      }
+    },
     importExistingFile() {
       this.showImportDialog = false;
       this.importExcel();
     },
     refreshDashboard() {
-      // Método 1: Força o re-render do componente DashBoardAnswers
+      // Nunca zerar selectedCompany aqui — shouldClearCompanyIdOnDashboardRefresh()
+      // deve permanecer false (coberto por adminImportDashboard.test.js).
       this.dashboardKey += 1;
 
-      // Método 2: Aguarda um tick e chama o método de reload diretamente
       this.$nextTick(() => {
         if (this.$refs.dashboard && this.$refs.dashboard.loadNpsSurveyAnswers) {
           this.$refs.dashboard.loadNpsSurveyAnswers();
         }
       });
-
-      // Método 3: Força o watch do companyId (fallback)
-      setTimeout(() => {
-        const currentCompany = this.selectedCompany;
-        this.selectedCompany = null;
-        this.$nextTick(() => {
-          this.selectedCompany = currentCompany;
-        });
-      }, 100);
     },
   },
   mounted() {
