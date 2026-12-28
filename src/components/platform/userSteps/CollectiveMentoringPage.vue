@@ -33,12 +33,6 @@
         <p class="user-steps-body">
           {{ formatDateToStringWithHour(selectedSession.date) }}
         </p>
-        <q-img
-          v-if="sessionImage(selectedSession)"
-          :src="sessionImage(selectedSession)"
-          :ratio="16 / 9"
-          class="user-steps-image"
-        />
         <div class="user-steps-participate">
           <q-btn
             class="user-steps-primary"
@@ -137,13 +131,6 @@ export default {
       }
 
       return session.mentor.name;
-    },
-    sessionImage(session) {
-      if (!session || typeof session.image !== "string" || session.image === "") {
-        return "";
-      }
-
-      return session.image;
     },
     isSelected(session) {
       return (
@@ -299,12 +286,6 @@ export default {
 .user-steps-card-title {
   @include vu-card-title;
   margin-bottom: 8px;
-}
-
-.user-steps-image {
-  border-radius: $vu-card-radius;
-  margin: 8px 0 16px;
-  max-width: 280px;
 }
 
 .user-steps-participate {

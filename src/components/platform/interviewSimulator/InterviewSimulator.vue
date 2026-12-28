@@ -1,216 +1,171 @@
 <template>
-  <div>
-  <div v-if="expired" class="interview-simulator-empty">
-    <Breadcrumbs :breadcrumbs="breadcrumbs" />
-    <q-card flat bordered class="interview-simulator-empty-card q-pa-md">
-      <div class="interview-simulator-empty-title">
-        Simulador indisponível
-      </div>
-      <p class="interview-simulator-empty-text">
-        O uso do Simulador de Entrevista está expirado. Caso necessite,
-        contrate mais dias para continuar seu uso.
+  <q-page class="simulator-page">
+    <Breadcrumbs :breadcrumbs="breadcrumbs" class="simulator-breadcrumbs" />
+
+    <div v-if="expired" class="simulator-card simulator-card--message">
+      <h1 class="simulator-message-title">Simulador indisponível</h1>
+      <p class="simulator-text">
+        O uso do Simulador de Entrevista está expirado. Caso necessite, contrate
+        mais dias para continuar seu uso.
       </p>
-      <div class="interview-simulator-empty-actions">
+      <div class="simulator-message-actions">
         <q-btn
+          class="simulator-btn-primary"
+          label="Voltar para a apresentação"
           unelevated
           no-caps
-          color="secondary"
-          label="Voltar para a apresentação"
           @click="goToPresentation()"
         />
         <q-btn
-          flat
-          no-caps
-          color="primary"
+          class="simulator-btn-ghost"
           label="Ir para o início"
+          unelevated
+          no-caps
           @click="goHome()"
         />
       </div>
-    </q-card>
-  </div>
-  <div
-    v-else-if="simulatorVideos.length > 0"
-    :class="{ 'interview-simulator': true, column: !mobile }"
-  >
-    <Breadcrumbs :breadcrumbs="breadcrumbs" />
+    </div>
 
-    <q-card-section class="interview-simulator-card-progress-bar-container row">
-      <div class="interview-simulator-progress-bar-container col-12">
+    <div v-else-if="simulatorVideos.length > 0" class="simulator-card">
+      <div class="simulator-progress">
         <div
-          class="interview-simulator-progress-bar-indicator"
-          :style="{
-            width: `${interviewPercent}%`,
-          }"
+          class="simulator-progress-bar"
+          :style="{ width: `${interviewPercent}%` }"
         ></div>
       </div>
-    </q-card-section>
-    <div class="interview-simulator-video-subtitle">
-      {{ simulatorVideosGroup[videoGroupNumber].name }}
-    </div>
-    <div class="interview-simulator-video-title">
-      {{ simulatorVideos[videoNumber].question }}
-    </div>
 
-    <div class="interview-simulator-container">
-      <video autoplay id="video" class="interview-simulator-webcam"></video>
-      <video
-        class="interview-simulator-video"
-        controls
-        autoplay
-        controlsList="nodownload"
-        oncontextmenu="return false;"
-      >
-        <source
-          :src="simulatorVideos[videoNumber].linkVideo"
-          type="video/mp4"
+      <div class="simulator-group">
+        {{ simulatorVideosGroup[videoGroupNumber].name }}
+      </div>
+      <h1 class="simulator-question">
+        {{ simulatorVideos[videoNumber].question }}
+      </h1>
+
+      <div class="simulator-videos">
+        <video autoplay id="video" class="simulator-video"></video>
+        <video
+          class="simulator-video interview-simulator-video"
+          controls
+          autoplay
+          controlsList="nodownload"
+          oncontextmenu="return false;"
+        >
+          <source
+            :src="simulatorVideos[videoNumber].linkVideo"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="simulator-controls">
+        <q-btn
+          class="simulator-btn-ghost"
+          label="Anterior"
+          unelevated
+          no-caps
+          @click="priorVideo()"
         />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <div class="interview-simulator-control row justify-around">
-      <q-btn
-        outline
-        :label="'ANTERIOR'"
-        :class="{
-          'interview-simulator-previous-btn': true,
-          'interview-simulator-btn': true,
-        }"
-        @click="priorVideo()"
-      />
-      <q-btn
-        v-if="!mobile"
-        flat
-        label="APOIO DE RESPOSTA"
-        :class="{
-          'interview-simulator-tip-btn': true,
-          'interview-simulator-btn': true,
-        }"
-        @click="showTipDialog()"
-      />
-      <q-btn
-        flat
-        :label="
-          videoNumber + 1 == simulatorVideos.length
-            ? videoGroupNumber + 1 == simulatorVideosGroup.length
-              ? 'FINALIZAR ENTREVISTA'
-              : 'FINALIZAR GRUPO'
-            : 'PRÓXIMA'
-        "
-        :class="{
-          'interview-simulator-next-btn': true,
-          'interview-simulator-btn': true,
-        }"
-        @click="
-          videoNumber + 1 == simulatorVideos.length &&
-          videoGroupNumber + 1 == simulatorVideosGroup.length
-            ? showEndInterviewDialog()
-            : nextVideo()
-        "
-      />
-      <q-btn
-        v-if="mobile"
-        flat
-        label="APOIO DE RESPOSTA"
-        :class="{
-          'interview-simulator-tip-btn': true,
-          'interview-simulator-btn': true,
-        }"
-        @click="showTipDialog()"
-      />
-    </div>
-    <q-dialog v-model="showTip">
-      <q-card flat class="interview-simulator-tip-card">
-        <q-card class="interview-simulator-tip-card-background">
-          <div class="interview-simulator-tip-card-logo"></div>
-          <div class="interview-simulator-tip-card-title">
-            Apoio de Resposta
-          </div>
+        <q-btn
+          class="simulator-btn-ghost simulator-controls-tip"
+          label="Apoio de resposta"
+          icon="mdi-lightbulb-on-outline"
+          unelevated
+          no-caps
+          @click="showTipDialog()"
+        />
+        <q-btn
+          class="simulator-btn-primary"
+          :label="
+            videoNumber + 1 == simulatorVideos.length
+              ? videoGroupNumber + 1 == simulatorVideosGroup.length
+                ? 'Finalizar entrevista'
+                : 'Finalizar grupo'
+              : 'Próxima'
+          "
+          unelevated
+          no-caps
+          @click="
+            videoNumber + 1 == simulatorVideos.length &&
+            videoGroupNumber + 1 == simulatorVideosGroup.length
+              ? showEndInterviewDialog()
+              : nextVideo()
+          "
+        />
+      </div>
 
-          <q-card-section class="q-pt-none">
-            <div
-              class="interview-simulator-tip-card-tip"
-              v-html="simulatorVideos[videoNumber].tip"
-            ></div>
-          </q-card-section>
-
-          <q-card-actions align="right">
+      <q-dialog v-model="showTip">
+        <q-card flat class="simulator-dialog">
+          <h2 class="simulator-dialog-title">Apoio de resposta</h2>
+          <div
+            class="simulator-dialog-text"
+            v-html="simulatorVideos[videoNumber].tip"
+          ></div>
+          <div class="simulator-dialog-actions">
             <q-btn
-              label="Estou Pronto"
-              :class="{ 'interview-simulator-tip-card-btn': true }"
+              class="simulator-dialog-btn"
+              label="Estou pronto"
+              unelevated
+              no-caps
               @click="closeTipDialog()"
             />
-          </q-card-actions>
-        </q-card>
-      </q-card>
-    </q-dialog>
-    <q-dialog v-model="showQuestionNextGroup">
-      <q-card flat class="interview-simulator-tip-card">
-        <q-card class="interview-simulator-tip-card-background">
-          <div class="interview-simulator-tip-card-logo"></div>
-          <div class="interview-simulator-tip-card-title">
-            Você finalizou parte da entrevista!
           </div>
+        </q-card>
+      </q-dialog>
 
-          <q-card-section class="q-pt-none">
-            <div class="interview-simulator-tip-card-tip">
-              Deseja continuar e seguir para as próximas questões?
-            </div>
-          </q-card-section>
-
-          <q-card-actions align="right">
+      <q-dialog v-model="showQuestionNextGroup">
+        <q-card flat class="simulator-dialog">
+          <h2 class="simulator-dialog-title">Você finalizou parte da entrevista!</h2>
+          <p class="simulator-dialog-text">
+            Deseja continuar e seguir para as próximas questões?
+          </p>
+          <div class="simulator-dialog-actions">
             <q-btn
-              label="Estou Pronto"
-              :class="{ 'interview-simulator-tip-card-btn': true }"
+              class="simulator-dialog-btn"
+              label="Estou pronto"
+              unelevated
+              no-caps
               @click="nextGroup()"
             />
-          </q-card-actions>
-        </q-card>
-      </q-card>
-    </q-dialog>
-    <q-dialog v-model="showEndInterview">
-      <q-card flat class="interview-simulator-tip-card">
-        <q-card class="interview-simulator-tip-card-background">
-          <div class="interview-simulator-tip-card-logo"></div>
-          <div class="interview-simulator-tip-card-title">
-            Você finalizou a nossa entrevista!
           </div>
+        </q-card>
+      </q-dialog>
 
-          <q-card-section class="q-pt-none">
-            <div class="interview-simulator-tip-card-tip">
-              Parabéns por chegar até aqui, continue a praticar para atingir a
-              excelência.
-            </div>
-          </q-card-section>
-
-          <q-card-actions align="right">
+      <q-dialog v-model="showEndInterview">
+        <q-card flat class="simulator-dialog">
+          <h2 class="simulator-dialog-title">Você finalizou a nossa entrevista!</h2>
+          <p class="simulator-dialog-text">
+            Parabéns por chegar até aqui, continue a praticar para atingir a
+            excelência.
+          </p>
+          <div class="simulator-dialog-actions">
             <q-btn
+              class="simulator-dialog-btn"
               label="Finalizar"
-              :class="{ 'interview-simulator-tip-card-btn': true }"
+              unelevated
+              no-caps
               @click="endInterview()"
             />
-          </q-card-actions>
+          </div>
         </q-card>
-      </q-card>
-    </q-dialog>
+      </q-dialog>
 
-    <InterviewDialog ref="modal" />
-  </div>
-  <div v-else class="interview-simulator-empty">
-    <Breadcrumbs :breadcrumbs="breadcrumbs" />
-    <q-card flat bordered class="interview-simulator-empty-card q-pa-md">
-      <div class="interview-simulator-empty-title">Carregando simulador...</div>
-      <div class="interview-simulator-empty-actions">
+      <InterviewDialog ref="modal" />
+    </div>
+
+    <div v-else class="simulator-card simulator-card--message">
+      <h1 class="simulator-message-title">Carregando simulador...</h1>
+      <div class="simulator-message-actions">
         <q-btn
-          flat
-          no-caps
-          color="primary"
+          class="simulator-btn-ghost"
           label="Ir para o início"
+          unelevated
+          no-caps
           @click="goHome()"
         />
       </div>
-    </q-card>
-  </div>
-  </div>
+    </div>
+  </q-page>
 </template>
 
 <script>
@@ -238,7 +193,6 @@ export default {
       videoGroupNumber: 0,
       daysToExpirePeriodTest: 0,
       daysToExpireUse: 0,
-      mobile: false,
       breadcrumbs: [
         {
           title: "Apresentação do Simulador de Entrevistas",
@@ -473,7 +427,6 @@ export default {
     },
   },
   async created() {
-    this.mobile = window.mobileAndTabletCheck();
     this.checkExpiration();
 
     if (this.expired) {
@@ -494,246 +447,153 @@ export default {
 };
 </script>
 
-<style lang="scss">
-.interview-simulator-empty {
-  padding: 16px 24px 32px;
+<style lang="scss" scoped>
+@import "../../../css/platform/visao-usuarios-tokens";
+
+.simulator-page {
+  min-height: 100%;
+  padding: $vu-page-pad;
+  font-family: $vu-font;
+  color: $vu-texto;
+  background: $vu-fundo;
 }
 
-.interview-simulator-empty-card {
+.simulator-breadcrumbs {
+  padding: 0 0 12px;
+}
+
+.simulator-card {
+  @include vu-card;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.simulator-card--message {
   max-width: 640px;
-  margin-top: 12px;
-  border-radius: 8px;
+  margin: 0;
 }
 
-.interview-simulator-empty-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 8px;
+.simulator-message-title {
+  @include vu-card-title;
+  margin: 0 0 8px;
 }
 
-.interview-simulator-empty-text {
+.simulator-text {
+  @include vu-body;
   margin: 0 0 16px;
-  line-height: 1.45;
 }
 
-.interview-simulator-empty-actions {
+.simulator-message-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.interview-simulator {
-  height: 94vh;
-  padding: 0 40px 0 40px;
+.simulator-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: $vu-borda;
+  overflow: hidden;
+  margin-bottom: 20px;
 }
 
-.interview-simulator-video-title {
-  width: 100%;
-  height: 5vh;
-  text-align: center;
-  padding: 20px 0 20px 0;
-  font-size: 1.5rem;
-  font-family: "nunito";
-  text-transform: uppercase;
-  color: $prepara-me-blue;
-  font-weight: 700;
-}
-
-.interview-simulator-video-subtitle {
-  width: 100%;
-  height: 3vh;
-  text-align: center;
-  padding: 20px 0 0 0;
-  font-size: 1rem;
-  font-family: "nunito";
-  text-transform: uppercase;
-  color: $prepara-me-blue;
-  font-weight: 700;
-  margin: 0 auto;
-}
-
-.interview-simulator-container {
-  display: flex;
-}
-
-.interview-simulator-webcam {
-  position: relative;
-  height: 50vh;
-  width: 40vw;
-  margin: 20px auto;
-}
-
-.interview-simulator-video {
-  position: relative;
-  height: 50vh;
-  width: 40vw;
-  margin: 20px auto;
-}
-
-.interview-simulator-control {
-  height: 10vh;
-}
-
-.interview-simulator-btn {
-  height: 50px;
-  width: 250px;
-}
-
-.interview-simulator-previous-btn {
-  color: $prepara-me-blue;
-}
-
-.interview-simulator-next-btn {
-  color: $text-white;
-  background-color: $prepara-me-blue;
-}
-
-.interview-simulator-tip-btn {
-  background: $prepara-me-gradient;
-  color: $text-white;
-}
-
-.interview-simulator-tip-card {
-  background-color: transparent;
-  padding: 50px;
-}
-
-.interview-simulator-tip-card-background {
-  border-radius: 5px;
-  background-color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-.interview-simulator-tip-card-logo {
-  position: absolute;
-  height: 5vw;
-  width: 5vw;
-  margin-top: 2vh;
-  background-image: url("./../../../assets/logos/logo_reduzida.png");
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-color: white;
-  background-position-y: 1vh;
-  border-radius: 5vw !important;
-  top: -7vh;
-}
-
-.interview-simulator-tip-card-title {
-  position: relative;
-  width: 100%;
-  font-family: "nunito";
-  font-size: 2rem;
-  margin-top: 4vh;
-  text-align: left;
-  color: #1a27b7;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.interview-simulator-tip-card-tip {
-  position: relative;
-  width: 100%;
-}
-
-.interview-simulator-tip-card-btn {
-  position: relative;
-  background: $prepara-me-gradient;
-  color: $text-white;
-  height: 50px;
-  width: 250px;
-}
-
-.interview-simulator-card-progress-bar-container {
-  padding: 0;
-  margin-top: 20px;
-  height: 1vh;
-}
-
-.interview-simulator-progress-bar-container {
-  height: 10px !important;
-  background: $background-grey;
-  position: relative;
-  border-radius: 5px;
-}
-
-.interview-simulator-progress-bar-indicator {
+.simulator-progress-bar {
   height: 100%;
-  border-top-left-radius: 5px;
-  border-bottom-left-radius: 5px;
-  -webkit-mask: linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0);
+  border-radius: 4px;
+  background: $vu-verde;
+  transition: width 0.3s ease;
 }
 
-.interview-simulator-progress-bar-indicator::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: linear-gradient(90deg, #1a27b7 0%, #ff4690 100%);
+.simulator-group {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $vu-texto-suave;
+  text-align: center;
 }
 
-@media (orientation: portrait) {
-  .interview-simulator {
-    height: 92.5vh;
-    padding: 4vw;
+.simulator-question {
+  @include vu-section-title;
+  margin: 4px 0 20px;
+  text-align: center;
+}
+
+.simulator-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $vu-space;
+}
+
+.simulator-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 55vh;
+  border-radius: $vu-card-radius;
+  background: $vu-texto-forte;
+}
+
+.simulator-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  justify-content: space-between;
+  gap: $vu-space;
+  margin-top: 20px;
+}
+
+.simulator-btn-primary,
+.simulator-dialog-btn {
+  @include vu-btn-primary;
+}
+
+.simulator-btn-ghost {
+  @include vu-btn-ghost;
+}
+
+.simulator-dialog {
+  width: 560px;
+  max-width: 92vw;
+  padding: 24px;
+  border-radius: $vu-card-radius;
+  font-family: $vu-font;
+}
+
+.simulator-dialog-title {
+  @include vu-section-title;
+  margin-bottom: 12px;
+}
+
+.simulator-dialog-text {
+  @include vu-body;
+  margin: 0;
+}
+
+.simulator-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+@media screen and (max-width: $vu-bp-mobile) {
+  .simulator-card {
+    padding: $vu-space;
   }
 
-  .interview-simulator-video-title {
-    font-size: 1rem;
+  .simulator-videos {
+    grid-template-columns: 1fr;
   }
 
-  .interview-simulator-container {
-    flex-direction: column;
+  .simulator-video {
+    max-height: 32vh;
   }
 
-  .interview-simulator-webcam {
-    height: 30vh;
-    width: 90vw;
-    margin: auto;
+  .simulator-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
-  .interview-simulator-video {
-    height: 30vh;
-    width: 90vw;
-    margin: auto;
-  }
-
-  .interview-simulator-tip-card {
-    padding: 50px 0 0 0;
-  }
-
-  .interview-simulator-tip-card-title {
-    font-size: 1rem;
-  }
-
-  .interview-simulator-tip-card-tip {
-    font-size: 0.8rem;
-    top: 4vh;
-  }
-
-  .interview-simulator-tip-card-btn {
-    font-size: 0.8rem;
-    height: 40px;
-    width: 200px;
-  }
-
-  .interview-simulator-tip-card-logo {
-    height: 15vw;
-    width: 15vw;
-    border-radius: 15vw !important;
-    top: -6vh;
-  }
-
-  .interview-simulator-btn {
-    height: 40px;
-    width: 150px;
-    font-size: 0.7rem;
-    margin: 10px 0 10px 0;
+  .simulator-controls-tip {
+    grid-column: 1 / -1;
+    order: 1;
   }
 }
 </style>

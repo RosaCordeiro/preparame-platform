@@ -6,8 +6,6 @@
       class="col-3 q-pa-sm schedule"
       style="justify-content: space-between"
     >
-      <q-img :src="s.image" :ratio="9 / 13" class="schedule-image q-mb-md" />
-
       <p class="schedule-title">Tema: {{ s.title }}</p>
       <p>Quem: {{ s.mentor !== null ? s.mentor.name : "N/A" }}</p>
       <p>Quando: {{ formatDateToStringWithHour(s.date) }}</p>
@@ -118,11 +116,6 @@ export default {
 <style>
 .card__schedule {
   border-radius: 15px;
-}
-
-.schedule-image {
-  border-radius: 15px;
-  width: 100%;
 }
 
 .schedule p {

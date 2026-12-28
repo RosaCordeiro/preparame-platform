@@ -22,6 +22,8 @@ const ScheduleIndividualPage = () =>
   import("../../components/platform/userSteps/ScheduleIndividualPage.vue");
 const LaborRiskContactPage = () =>
   import("../../components/platform/userSteps/LaborRiskContactPage.vue");
+const ExtraMaterialsPage = () =>
+  import("../../components/platform/userSteps/ExtraMaterialsPage.vue");
 
 const platformRoutes = [
   {
@@ -199,6 +201,23 @@ const platformRoutes = [
         path: "/",
         components: {
           content: LaborRiskContactPage,
+        },
+      },
+    ],
+    props: {
+      userTypes: ["USER"],
+    },
+  },
+  {
+    path: "/passos/materiais-extras",
+    components: {
+      site: Platform,
+    },
+    children: [
+      {
+        path: "/",
+        components: {
+          content: ExtraMaterialsPage,
         },
       },
     ],

@@ -160,6 +160,11 @@ export const menuByUserType = {
         url: "interviewSimulatorPresentation",
       },
       {
+        icon: "mdi-folder-download-outline",
+        label: "Materiais Extras",
+        url: "passos/materiais-extras",
+      },
+      {
         icon: "mdi-message-question-outline",
         label: "Dúvidas sobre a Rescisão",
         url: "passos/duvidas-rescisao",

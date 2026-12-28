@@ -20,6 +20,7 @@ Menu lateral, nesta ordem:
 - Mentorias Coletivas
 - Minhas Mentorias
 - Simulação de Entrevista
+- Materiais Extras
 - Dúvidas sobre a Rescisão
 - Autogestão da Carreira (Em breve, não abre página)
 - Canal de Denúncia
@@ -30,7 +31,7 @@ Menu lateral, nesta ordem:
 - Meus Pedidos
 - Sair
 
-Os itens “Em breve” ficam visíveis e não trocam de página. Canal de Denúncia abre a página do canal. Agendar mentoria individual, Mentorias coletivas, Minhas mentorias e Dúvidas sobre a rescisão abrem página própria e usam os mesmos serviços que a home já usava. Início, pesquisa, simulador, perfil, pedidos e sair continuam nos destinos de antes. Os botões da home não foram removidos.
+Os itens “Em breve” ficam visíveis e não trocam de página. Canal de Denúncia abre a página do canal. Agendar mentoria individual, Mentorias coletivas, Minhas mentorias, Materiais extras e Dúvidas sobre a rescisão abrem página própria e usam os mesmos serviços que a home já usava. Início, pesquisa, simulador, perfil, pedidos e sair continuam nos destinos de antes. Os botões da home não foram removidos.
 
 ## Componentes do painel
 
@@ -78,6 +79,7 @@ Resumo dos produtos/serviços ativos — mentorias disponíveis, revisões pende
 | Meus Pedidos | Ver histórico e status de compras |
 | Perfil | Atualizar dados pessoais |
 | Mentorias coletivas (menu) | Ver sessões reais e participar, quando a sessão ainda não passou |
+| Materiais extras (menu) | Baixar 100 capas para LinkedIn, e-book das 50 perguntas e modelo de currículo. No plano de aposentadoria, só o e-book |
 | Minhas mentorias | Ver horários já marcados, sem baixar documento |
 | Agendar mentoria individual | Abrir a grade do produto que ainda não tem horário |
 | Dúvidas sobre a rescisão | Pedir contato uma vez sobre o encerramento |

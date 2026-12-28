@@ -2,22 +2,26 @@
   <div>
     <div  class="q-ma-md">
       <div class="external-user-most-common-questions-card-title">
-        50 PERGUNTAS MAIS COMUNS
+        50 perguntas mais comuns
       </div>
       <div class="row col-12">
         <div class="q-mt-sm col-8">
           Baixe o e-book e descubra o que os recrutadores querem avaliar com cada uma delas.
           <div v-if="!mobile" class="q-my-sm">
             <q-btn
-              color="secondary"
-              label="BAIXAR E-BOOK GRÁTIS"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar e-book"
               @click="downloadFile()"
             />
           </div>
           <div v-if="mobile" class="q-my-md">
             <q-btn
-              color="secondary"
-              label="BAIXAR E-BOOK GRÁTIS"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar e-book"
               @click="downloadFile()"
             />
           </div>
@@ -39,8 +43,7 @@
 
 <script>
 
-import { downloadFileFromPublic } from "../../../../utils/downloadFile";
-import { saveCrud } from "../../../../components/general/crud/utils/saveCrud";
+import { downloadCommonQuestions } from "../../../../utils/extraMaterials";
 
 export default {
   data() {
@@ -52,12 +55,7 @@ export default {
     this.mobile = window.mobileAndTabletCheck();
   },
   methods: {
-    downloadFile: function () {
-      downloadFileFromPublic("e-Book - 50 Perguntas Mais Comuns nas Entrevistas - Prepara.me.pdf");
-      saveCrud("clicks", {
-        name: "E-book 50 perguntas"
-      });
-    },
+    downloadFile: downloadCommonQuestions,
   },
 };
 </script>

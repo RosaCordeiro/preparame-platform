@@ -2,7 +2,7 @@
   <div>
     <div class="q-ma-md">
       <div class="external-user-most-common-questions-card-title">
-        100 CAPAS PARA LINKEDIN
+        100 capas para LinkedIn
       </div>
       <div class="row col-12">
         <div class="q-my-md col-9">
@@ -10,15 +10,19 @@
           nossas capas.
           <div v-if="!mobile" class="q-my-sm">
             <q-btn
-              color="secondary"
-              label="ACESSAR AGORA MESMO"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar capas"
               @click="downloadFile()"
             />
           </div>
           <div v-if="mobile" class="q-my-md">
             <q-btn
-              color="secondary"
-              label="ACESSAR AGORA MESMO"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar capas"
               @click="downloadFile()"
             />
           </div>
@@ -39,8 +43,7 @@
 </template>
 
 <script>
-import { downloadFileFromPublic } from "../../../../utils/downloadFile";
-import { saveCrud } from "../../../../components/general/crud/utils/saveCrud";
+import { downloadLinkedinCovers } from "../../../../utils/extraMaterials";
 
 export default {
   data() {
@@ -52,12 +55,7 @@ export default {
     this.mobile = window.mobileAndTabletCheck();
   },
   methods: {
-    downloadFile: function () {
-      downloadFileFromPublic("Capas.zip");
-      saveCrud("clicks", {
-        name: "Capas de Linkedin",
-      });
-    },
+    downloadFile: downloadLinkedinCovers,
   },
 };
 </script>

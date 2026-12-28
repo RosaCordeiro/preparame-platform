@@ -106,6 +106,7 @@ import Schedule from "./templates/Schedule.vue";
 import UserCard from "./user/UserCard.vue";
 import axios from "axios";
 import { mapActions } from "vuex";
+import { isRetirementPlan } from "src/utils/retirementPlan";
 import { baseApiUrl, showError } from "../../../../src/global.js";
 
 import { filterCrud } from "./../../general/crud/utils/filterCrud";
@@ -286,9 +287,7 @@ export default {
       if (this.userPlanData && this.userPlanData.planId) {
         const planId = this.userPlanData.planId.id;
         const planName = this.userPlanData.planId.name;
-        this.isRetirementPlan =
-          planId === "491e313c-a9cc-4806-9a88-8b122e212b3d" ||
-          planName === "Pacote Acompanha (Aposentadoria)";
+        this.isRetirementPlan = isRetirementPlan(this.userPlanData.planId);
         console.log("Plan check:", {
           planId,
           planName,

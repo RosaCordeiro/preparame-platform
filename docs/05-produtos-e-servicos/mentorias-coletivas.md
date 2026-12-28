@@ -46,6 +46,7 @@ Ex-colaboradores patrocinados ou com acesso a sessões em grupo, e administrador
 
 ## Regras importantes
 
+- As sessões **não têm imagem**: o cadastro não pede e as telas não mostram, nem nas sessões antigas
 - Disponibilidade depende de sessões **criadas pelo administrador**
 - Nem todos os ex-colaboradores têm acesso — depende do **pacote/patrocínio**
 - Troca de horário sujeita a vagas disponíveis

@@ -2,7 +2,7 @@
   <div>
     <div  class="q-ma-md">
       <div class="external-user-most-common-questions-card-title">
-        MODELO DE CURRÍCULO GRÁTIS
+        Modelo de currículo grátis
       </div>
       <div class="row col-12">
         <div class="q-mt-sm col-9">
@@ -12,16 +12,20 @@
           </div>
           <div v-if="!mobile" class="q-my-sm">
             <q-btn
-              color="secondary"
-              label="BAIXAR MODELO"
-              href="https://preparame-backend.s3.sa-east-1.amazonaws.com/others/Modelo+1+-+CV+Nome+Sobrenome+-+%C3%81rea++(1).docx"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar modelo"
+              :href="resumeModelUrl"
             />
           </div>
           <div v-if="mobile" class="q-my-sm">
             <q-btn
-              color="secondary"
-              label="BAIXAR MODELO"
-              href="https://preparame-backend.s3.sa-east-1.amazonaws.com/others/Modelo+1+-+CV+Nome+Sobrenome+-+%C3%81rea++(1).docx"
+              class="simulator-card-btn"
+              unelevated
+              no-caps
+              label="Baixar modelo"
+              :href="resumeModelUrl"
             />
           </div>
         </div>
@@ -41,9 +45,12 @@
 </template>
 
 <script>
+import { RESUME_MODEL_URL } from "../../../../utils/extraMaterials";
+
 export default {
   data() {
     return {
+      resumeModelUrl: RESUME_MODEL_URL,
       mobile: false,
     };
   },

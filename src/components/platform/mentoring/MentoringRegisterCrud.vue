@@ -74,16 +74,6 @@ export default {
               type: "DateTime",
               visible: true,
             },
-            image: {
-              label: "Imagem",
-              name: "image",
-              size: "12",
-              row: 1,
-              col: 1,
-              model: "",
-              type: "InputFile",
-              visible: true,
-            },
             linkMeet: {
               label: "Link Meet",
               name: "linkMeet",
@@ -170,10 +160,6 @@ export default {
     save: async function (data) {
       this.$q.loading.show();
       try {
-        if (typeof data.mainTable.image === "string") {
-          delete data.mainTable.image;
-        }
-
         const formData = new FormData();
 
         Object.keys(data.mainTable).forEach((key) => {

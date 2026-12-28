@@ -1,85 +1,58 @@
 <template>
-  <div class="interview-simulator-presentation">
-    <Breadcrumbs :breadcrumbs="breadcrumbs" />
-    <q-card
-      :class="{ 'interview-simulator-presentation-header': true, row: true }"
-    >
-      <q-card-section
-        v-if="expired"
-        class="interview-simulator-presentation-header-warning bg-negative text-white col-12"
-      >
-        <div>
-          O uso do Simulador de Entrevista está expirado. Caso necessite
-          contrate mais dias para continuar seu uso.
-        </div>
-      </q-card-section>
-      <q-card-section
-        v-else-if="expiring"
-        class="interview-simulator-presentation-header-warning bg-prepara-me-expiring text-white col-12"
-      >
-        <div v-if="daysToExpireUse > 0">
-          {{
-            `Faltam ${daysToExpireUse.toFixed(
-              0
-            )} dia(s) para o uso do seu Simulador de Entrevistas ser interrompido.`
-          }}
-        </div>
-        <div v-else-if="daysToExpirePeriodTest > 0">
-          {{
-            `Faltam ${daysToExpirePeriodTest.toFixed(
-              0
-            )} dia(s) para o período de teste do seu Simulador de Entrevistas finalizar.`
-          }}
-        </div>
-      </q-card-section>
-      <q-card-section class="row">
-        <div
-          v-if="!expired"
-          :class="{
-            'interview-simulator-presentation-header-info': true,
-            'col-8': !mobile,
-          }"
-        >
-          <div
-            :class="{ 'interview-simulator-presentation-header-title': true }"
-          >
-            COMECE UMA SIMULAÇÃO DE ENTREVISTA
-          </div>
-          <div
-            :class="{ 'interview-simulator-presentation-header-text': true }"
-          >
-            Inicie uma videochamada de 50 minutos para
-            <b>simular uma entrevista de emprego</b> com nossa inteligência
-            artificial. Iremos te orientar ao longo de todo processo para que
-            você se sinta seguro e confiante para avançar as etapas da
-            entrevista!
-          </div>
-          <q-btn
-            v-if="!expired"
-            flat
-            label="COMEÇAR"
-            v-close-popup
-            @click="goURL()"
-            :class="{ 'interview-simulator-presentation-header-btn': true }"
-          />
-        </div>
-        <div
-          v-else
-          :class="{ 'interview-simulator-presentation-header-title': true }"
-        >
-          OPS, PARECE QUE VOCÊ NÃO TEM ACESSO A ESSE PRODUTO. CASO TENHA ALGUM
-          PROBLEMA FAVOR ENTRAR EM CONTATO.
-        </div>
-        <div
-          v-if="!mobile && !expired"
-          :class="{
-            'interview-simulator-presentation-header-img': true,
-            'col-4': !mobile,
-          }"
-        ></div>
-      </q-card-section>
-    </q-card>
-  </div>
+  <q-page class="simulator-page">
+    <Breadcrumbs :breadcrumbs="breadcrumbs" class="simulator-breadcrumbs" />
+    <h1 class="simulator-page-title">Simulação de entrevista</h1>
+
+    <div v-if="expired" class="simulator-notice simulator-notice--expired">
+      O uso do Simulador de Entrevista está expirado. Caso necessite contrate
+      mais dias para continuar seu uso.
+    </div>
+    <div v-else-if="expiring" class="simulator-notice simulator-notice--expiring">
+      <div v-if="daysToExpireUse > 0">
+        {{
+          `Faltam ${daysToExpireUse.toFixed(
+            0
+          )} dia(s) para o uso do seu Simulador de Entrevistas ser interrompido.`
+        }}
+      </div>
+      <div v-else-if="daysToExpirePeriodTest > 0">
+        {{
+          `Faltam ${daysToExpirePeriodTest.toFixed(
+            0
+          )} dia(s) para o período de teste do seu Simulador de Entrevistas finalizar.`
+        }}
+      </div>
+    </div>
+
+    <div class="simulator-intro">
+      <div v-if="!expired" class="simulator-intro-info">
+        <h2 class="simulator-intro-title">Comece uma simulação de entrevista</h2>
+        <p class="simulator-intro-text">
+          Inicie uma videochamada de 50 minutos para
+          <b>simular uma entrevista de emprego</b> com nossa inteligência
+          artificial. Iremos te orientar ao longo de todo processo para que você
+          se sinta seguro e confiante para avançar as etapas da entrevista!
+        </p>
+        <q-btn
+          class="simulator-intro-btn"
+          label="Começar"
+          unelevated
+          no-caps
+          @click="goURL()"
+        />
+      </div>
+      <p v-else class="simulator-intro-text">
+        Ops, parece que você não tem acesso a esse produto. Caso tenha algum
+        problema favor entrar em contato.
+      </p>
+      <img
+        v-if="!expired"
+        class="simulator-intro-img"
+        src="../../../assets/imgs/mentorshipGirl.png"
+        alt=""
+      />
+    </div>
+  </q-page>
 </template>
 
 <script>
@@ -88,7 +61,6 @@ import Breadcrumbs from "../../general/Breacrumbs.vue";
 export default {
   data() {
     return {
-      mobile: false,
       daysToExpirePeriodTest: 0,
       daysToExpireUse: 0,
       expiring: false,
@@ -106,8 +78,6 @@ export default {
     Breadcrumbs,
   },
   mounted() {
-    this.mobile = window.mobileAndTabletCheck();
-
     this.daysToExpirePeriodTest =
       ((new Date() - new Date(localStorage.getItem("periodTest"))) /
         1000 /
@@ -140,99 +110,90 @@ export default {
 };
 </script>
 
-<style lang="scss">
-.interview-simulator-presentation {
-  height: 94vh;
+<style lang="scss" scoped>
+@import "../../../css/platform/visao-usuarios-tokens";
+
+.simulator-page {
+  min-height: 100%;
+  padding: $vu-page-pad;
+  font-family: $vu-font;
+  color: $vu-texto;
+  background: $vu-fundo;
 }
 
-.interview-simulator-presentation-header {
-  position: relative;
-  width: 96vw;
-  height: 50vh;
-  background: linear-gradient(90deg, #dfe1f3 0%, #f6e9f2 100%);
-  margin: 0 auto 0 auto;
-  top: 3vh;
-  border-radius: 5px;
-  padding: 0 0;
-  display: flex;
-  flex-direction: row;
+.simulator-breadcrumbs {
+  padding: 0 0 12px;
 }
 
-.interview-simulator-presentation-header-warning {
-  height: 40px;
+.simulator-page-title {
+  @include vu-section-title;
+}
+
+.simulator-notice {
+  border-radius: 6px;
+  margin-bottom: $vu-space;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.simulator-notice--expired {
+  background: #fff;
+  border: 1px solid $vu-borda;
+}
+
+.simulator-notice--expiring {
+  background: #fff8ef;
+  color: #8a5a00;
+  border: 1px solid #f0dfc0;
+}
+
+.simulator-intro {
+  @include vu-card;
+  padding: 24px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.interview-simulator-presentation-header-title {
-  background: linear-gradient(90deg, #1a27b7 0%, #ff4690 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-size: 2rem;
-  font-weight: 700;
-  margin-left: 2vw;
-  margin-top: 3vh;
-  margin-right: auto;
+.simulator-intro-info {
+  max-width: 640px;
 }
 
-.interview-simulator-presentation-header-text {
-  color: $text-dark-grey;
-  font-size: 1rem;
-  font-weight: 400;
-  margin-left: 2vw;
-  margin-top: 1vh;
-  margin-right: auto;
+.simulator-intro-title {
+  @include vu-card-title;
+  margin: 0 0 8px;
 }
 
-.interview-simulator-presentation-header-btn {
-  margin-top: 2vh;
-  margin-left: 2vw;
-  height: 50px;
-  width: 250px;
-  background-color: $prepara-me-blue;
-  border-radius: 5px;
-  color: $text-white;
-  font-size: 1rem;
-  font-weight: 700;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
+.simulator-intro-text {
+  @include vu-body;
+  margin: 0;
 }
 
-.interview-simulator-presentation-header-img {
-  position: relative;
-  background-image: url("../../../assets/imgs/mentorshipGirl.png");
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position-x: 40%;
-  -webkit-transform: scaleX(-1);
+.simulator-intro-btn {
+  @include vu-btn-primary;
+  margin-top: 20px;
+  min-width: 160px;
+}
+
+.simulator-intro-img {
+  height: 200px;
+  object-fit: contain;
   transform: scaleX(-1);
 }
 
-@media (orientation: portrait) {
-  .interview-simulator-presentation-header {
-    height: 40vh;
-    width: 94%;
+@media screen and (max-width: $vu-bp-mobile) {
+  .simulator-intro {
+    padding: $vu-space;
   }
 
-  .interview-simulator-presentation-header-title {
-    font-size: 1.3rem;
-    margin-left: 1vw;
-    margin-top: 1vh;
+  .simulator-intro-img {
+    display: none;
   }
 
-  .interview-simulator-presentation-header-text {
-    font-size: 0.8rem;
-    margin-left: 1vw;
-    margin-top: 1vh;
-  }
-
-  .interview-simulator-presentation-header-btn {
-    height: 40px;
-    width: 150px;
-    font-size: 0.8rem;
+  .simulator-intro-btn {
+    width: 100%;
   }
 }
 </style>

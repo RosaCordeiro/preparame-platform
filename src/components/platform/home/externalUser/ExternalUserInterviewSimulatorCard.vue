@@ -2,7 +2,7 @@
   <div class="simulator-card-root">
     <div class="simulator-card-body">
       <div class="external-user-interview-simulator-card-title">
-        SIMULADOR DE ENTREVISTA
+        Simulador de entrevista
       </div>
       <div class="row col-12 simulator-card-content">
         <div class="col-9">
@@ -13,8 +13,10 @@
           </div>
           <div class="q-my-sm">
             <q-btn
-              color="secondary"
-              label="ACESSAR SIMULADOR"
+              class="simulator-card-btn"
+              label="Acessar simulador"
+              unelevated
+              no-caps
               @click="goURL()"
               :disable="expired"
             />
@@ -132,6 +134,10 @@ export default {
 .external-user-most-common-questions-card-title,
 .external-user-linkedin-cover-card-title {
   @include vu-card-title;
+}
+
+.simulator-card-btn {
+  @include vu-btn-primary;
 }
 
 .simulator-card-content {
