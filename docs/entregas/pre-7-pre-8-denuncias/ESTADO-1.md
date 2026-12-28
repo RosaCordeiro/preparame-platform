@@ -38,6 +38,6 @@
 
 - PENDENTE de pré-deploy sem aceite da SI: SI-2.3, SI-2.6, SI-4.1, SI-5.1, SI-5.3, SI-5.4, SI-5.6, SI-6.1, SI-6.2, SI-7.4.
 - Go-live: SI-6.3, SI-7.1, SI-8.1, SI-8.2.
-- Chamado SI autorizado pelo usuário em 2026-12-28; não aberto porque o MCP `softdesk` não está disponível nesta sessão.
-- Commit local autorizado em 2026-12-28. Envio ao GitHub aguarda decisão: os repositórios respondem sem login.
+- Sem chamado SI: o usuário informou em 2026-12-28 que este projeto não usa chamado.
+- Commit local autorizado em 2026-12-28. Envio ao GitHub autorizado e feito no mesmo dia, com o usuário ciente de que os repositórios respondem sem login.
 - GitLab `origin` segue 403 sem credencial.

@@ -208,7 +208,7 @@ Métodos da porta de registros: `create`, `findById`, `findByAuthorPaginated`, `
 |------|---------|
 | `menuConfig.js` USER | “Canal de Denúncia” perde `comingSoon` e aponta `canal-denuncia` |
 | `menuConfig.js` COMPANY_ADMIN | “Gestão de Conflitos” e “Canal de Denúncias” apontam `rh/canal-denuncias` |
-| `menuConfig.js` ADMIN | Itens “Categorias do Canal” e “Registros do Canal” em Operações |
+| `menuConfig.js` ADMIN | Itens “Categorias de Canal de Denúncias” e “Registro de Canal de Denúncias” em Operações |
 | `DashBoardRhMetrics.vue` | Cards `newConflictManagement`, `newWhistleblowingChannel` e `laborRiskReduction` deixam coming soon e navegam ao relatório |
 | `router/platform/index.js` | Spread das rotas novas |
 

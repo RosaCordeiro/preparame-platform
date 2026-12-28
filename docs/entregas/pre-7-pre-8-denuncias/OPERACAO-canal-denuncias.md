@@ -54,7 +54,7 @@ Backend, recorte do canal (API precisa estar em `127.0.0.1:3334` para o contrato
 npm test -- src/modules/whistleblowing
 ```
 
-A suite completa `npm test` ainda falha em specs antigas de outros módulos. Front: `yarn lint`. `npm test` no front é placeholder.
+A suite completa `npm test` ainda falha em specs antigas de outros módulos. Front: `yarn lint`. `npm test` no front cobre a paginação da API e os filtros do canal.
 
 Aceite de negócio: `docs/especificacoes/VAL-004-resultado.md`.
 Evidência automática: `docs/especificacoes/TEST-004-resultado.md`.

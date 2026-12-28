@@ -1,6 +1,6 @@
 <template>
   <q-page class="channel-page">
-    <h1 class="channel-title">Categorias do Canal</h1>
+    <h1 class="channel-title">Categorias de Canal de Denúncias</h1>
     <p class="channel-lead">
       Categorias globais usadas no formulário do Canal de Denúncia.
     </p>
@@ -15,10 +15,31 @@
       />
     </div>
 
+    <UiFilterPanel :notice="countLabel" :selected-filters="selectedFilters">
+      <q-input
+        v-model="filters.name"
+        outlined
+        dense
+        clearable
+        label="Nome"
+      />
+      <q-select
+        v-model="filters.status"
+        :options="statusOptions"
+        outlined
+        dense
+        clearable
+        emit-value
+        map-options
+        label="Situação"
+      />
+    </UiFilterPanel>
+
     <q-table
       flat
       bordered
-      :data="categories"
+      no-data-label="Nenhuma categoria encontrada."
+      :data="filteredCategories"
       :columns="columns"
       row-key="id"
       :loading="loading"
@@ -70,15 +91,23 @@
 
 <script>
 import { showError, showSuccess } from "src/global";
+import UiFilterPanel from "../../general/ui/UiFilterPanel.vue";
 import { ensureProfile, getAllPages, sendJson } from "./whistleblowingApi";
+import { filterCategories } from "./whistleblowingFilters";
 
 export default {
+  components: { UiFilterPanel },
   data() {
     return {
       loading: false,
       saving: false,
       dialogOpen: false,
       categories: [],
+      filters: { name: "", status: null },
+      statusOptions: [
+        { label: "Ativa", value: "ACTIVE" },
+        { label: "Inativa", value: "INACTIVE" },
+      ],
       form: { id: null, name: "" },
       columns: [
         { name: "name", label: "Nome", field: "name", align: "left" },
@@ -86,6 +115,23 @@ export default {
         { name: "actions", label: "Ações", field: "id", align: "right" },
       ],
     };
+  },
+  computed: {
+    filteredCategories() {
+      return filterCategories(this.categories, this.filters);
+    },
+    countLabel() {
+      return `${this.filteredCategories.length} de ${this.categories.length} categorias`;
+    },
+    selectedFilters() {
+      const status = this.statusOptions.find(
+        (option) => option.value === this.filters.status
+      );
+      return [
+        this.filters.name && `Nome: ${this.filters.name}`,
+        status && `Situação: ${status.label}`,
+      ].filter(Boolean);
+    },
   },
   methods: {
     async load() {

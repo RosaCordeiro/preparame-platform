@@ -51,8 +51,8 @@ Painel com filtros para refinar visualizações de respostas e dados operacionai
 | Materiais Gratuitos | Conteúdos educativos |
 | Ver Produtos do Usuário | Acompanhamento de entregas |
 | Ver Objetivos dos Clientes | Planilha externa |
-| Categorias do Canal | Cadastro global de categorias do Canal de Denúncias |
-| Registros do Canal | Lista e detalhe dos registros, com autor e empresa |
+| Categorias de Canal de Denúncias | Cadastro global de categorias do Canal de Denúncias |
+| Registro de Canal de Denúncias | Lista e detalhe dos registros, com autor e empresa |
 
 ## Como funciona
 

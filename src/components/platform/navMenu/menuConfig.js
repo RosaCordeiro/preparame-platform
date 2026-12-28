@@ -74,12 +74,12 @@ export const menuByUserType = {
           },
           {
             icon: "mdi-shape-outline",
-            label: "Categorias do Canal",
+            label: "Categorias de Canal de Denúncias",
             url: "whistleblowing-categories",
           },
           {
             icon: "mdi-alert-octagon-outline",
-            label: "Registros do Canal",
+            label: "Registro de Canal de Denúncias",
             url: "whistleblowing-reports",
           },
         ],

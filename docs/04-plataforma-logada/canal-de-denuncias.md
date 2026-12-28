@@ -21,8 +21,8 @@ A plataforma usa rotas com `#`. Depois do login:
 | Perfil | Menu | Página |
 |---|---|---|
 | USER | Canal de Denúncia | `/#/canal-denuncia` |
-| ADMIN | Categorias do Canal | `/#/whistleblowing-categories` |
-| ADMIN | Registros do Canal | `/#/whistleblowing-reports` |
+| ADMIN | Categorias de Canal de Denúncias | `/#/whistleblowing-categories` |
+| ADMIN | Registro de Canal de Denúncias | `/#/whistleblowing-reports` |
 | COMPANY_ADMIN | Gestão de Conflitos e Canal de Denúncias | `/#/rh/canal-denuncias` |
 
 No Painel Executivo do RH, os cards de gestão de conflitos, canal de denúncias e redução de risco trabalhista também abrem o relatório por categoria.
