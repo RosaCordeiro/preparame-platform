@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepara.me Orchestrator"
+  short_description: "Conduza demandas do Linear ao código do Prepara.me"
+  default_prompt: "Use $preparame-orchestrator para analisar a PRE-37 e identificar o que falta implementar."
