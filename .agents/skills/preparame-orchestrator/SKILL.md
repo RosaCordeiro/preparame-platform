@@ -7,6 +7,16 @@ description: "Coordene demandas do app Prepara.me entre Linear, Lovable e GitHub
 
 Conduza em português. Identifique o pedido e retome a fase já aprovada. Para “vamos trabalhar na PRE-37”, comece pela análise de lacunas. Para consultas, diagnóstico ou revisão, mantenha somente leitura. Para implementação, respeite as decisões já dadas e avance no escopo autorizado.
 
+## Coordenar sem pausas rotineiras
+
+- Use modo autônomo por padrão. “Analise PRE-123” gera diagnóstico somente leitura. “Desenvolva PRE-123” autoriza implementar o escopo claro até revisão e testes. “Entrega guiada” ou “Pro” ativa a aprovação por fase. Ajuste direto limita o trabalho ao ponto solicitado. Não inicie outras issues por conta própria.
+- Centralize a conversa no orquestrador. Mantenha um resumo por issue com objetivo, critérios, decisões, referências, branches, testes e pendências. Compartilhe só o contexto necessário com cada agente. Em retomadas, confira o estado real e reaproveite decisões ainda válidas.
+- Faça descoberta e especificação em conjunto. Confronte Linear, protótipo e código. Para cada lacuna, defina o comportamento esperado e o teste. Preserve o comportamento atual em decisões técnicas reversíveis e documente as suposições.
+- Fixe o contrato da API antes de dividir o trabalho. Quando a delegação estiver disponível e autorizada, separe frontend e backend por arquivos sem sobreposição. Cada responsável devolve alterações, riscos e testes. Em tarefas pequenas ou sem delegação, cumpra os mesmos papéis na própria sessão.
+- Revise separadamente o código e a qualidade dos testes. Confira as regras de negócio, cenários negativos e permissões. Corrija falhas no escopo e repita os testes afetados sem enfraquecer critérios. Registre comando, código de saída e resumo. Distinga validação técnica de aceite humano.
+- Interrompa somente a parte que exige decisão material, aprovação obrigatória ou acesso indisponível. Agrupe perguntas relacionadas com recomendação e impacto. Continue o restante. Quando houver repetição de falha sem nova evidência, reporte a causa e o próximo passo. Não peça “posso seguir?” entre etapas técnicas.
+- Finalize com o que mudou, evidência por critério e pendências. Respeite a autorização específica para ações externas. Sem autorização de publicação, entregue o resumo pronto para revisão.
+
 ## Recuperar contexto
 
 1. Consulte a chave exata no Linear, workspace preparame, equipe PreparaMe (PRE, c0eac6e1-f09b-4a6d-a32c-d8e34ea76ea0). Leia descrição completa, comentários, relações, anexos relevantes, status, gitBranchName e pullRequests. Ao listar, use visão Team com facet all e pagine. Sem chave, busque por assunto e perfil. Esclareça somente ambiguidades que alteram o resultado.
@@ -23,10 +33,10 @@ Conduza em português. Identifique o pedido e retome a fase já aprovada. Para �
 
 ## Decidir e implementar
 
-- Relacione cada critério a evidência verificável, lacuna e teste. Classifique como atendido, parcial, ausente ou não verificado. Sinalize divergências entre issue, produto e protótipo. Para nova demanda, alinhe escopo, desenho e contrato antes de desenvolver conforme o fluxo de aprovação do projeto.
+- Relacione cada critério a evidência verificável, lacuna e teste. Classifique como atendido, parcial, ausente ou não verificado. Sinalize divergências entre issue, produto e protótipo. Para nova demanda, explicite escopo, desenho e contrato. Respeite decisões já tomadas e aprovações obrigatórias.
 - Rastreie menu, guard, tela, Axios, rota HTTP, caso de uso, TypeORM e persistência conforme necessário. Defina payloads, erros e compatibilidade. Verifique autorização no servidor, isolamento por empresa e anonimato dos indicadores RH. Não exponha dados de denúncias, pacientes ou segredos em logs, exemplos ou protótipos.
 - Use a branch sugerida pelo Linear ou uma branch com a chave em cada projeto afetado. Preserve alterações do usuário. Para bugs, reproduza e crie regressão. Para funcionalidades, cubra regras com testes e implemente a menor mudança coerente. Documente migrações, reversão e ordem de implantação quando relevantes.
-- Prefira WSL e Docker se disponíveis. Confira scripts e ambiente antes de executar. Rode testes focados, npm test e lint no frontend conforme o gerenciador do projeto, e Jest via npm test na API com banco isolado. Valide integração e perfis afetados quando possível. Sem runtime, use GitHub para inspeção e diferencie testes encontrados de testes executados.
+- Priorize o servidor de desenvolvimento indicado pelo usuário. Verifique a identidade do host, o usuário, os clones e o isolamento antes de executar. Use WSL e Docker quando adequados e disponíveis. Confira scripts e ambiente antes de executar. Rode testes focados, npm test e lint no frontend conforme o gerenciador do projeto, e Jest via npm test na API com banco isolado. Valide integração e perfis afetados quando possível. Sem runtime, use GitHub para inspeção e diferencie testes encontrados de testes executados.
 
 ## Entregar
 
